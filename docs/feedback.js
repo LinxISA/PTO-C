@@ -1,6 +1,6 @@
 (() => {
   const link = document.getElementById('feedback-page');
-  const site = 'https://linxisa.github.io/Linx-TileOP-API/';
+  const site = document.querySelector('link[rel="canonical"]').href;
 
   function updateFeedback() {
     let target;

@@ -5,7 +5,7 @@ from pathlib import Path
 def render(source):
     html = source.read_text(encoding='utf-8')
     replacements = {
-        '</head>': '  <link rel="stylesheet" href="feedback.css">\n</head>',
+        '</head>': '  <link rel="canonical" href="https://linxisa.github.io/PTO-C/">\n  <link rel="stylesheet" href="feedback.css">\n</head>',
         '<main id="content">': '''<main id="content">
       <nav class="feedback" aria-label="文档反馈">
         <a id="feedback-page" href="https://github.com/LinxISA/Linx-TileOP-API/issues/new?title=%5BTileOP%20%E6%96%87%E6%A1%A3%5D%5B0.59%5D%20%E6%93%8D%E4%BD%9C%E6%80%BB%E8%A7%88">反馈本页</a>
