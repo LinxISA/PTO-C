@@ -1,6 +1,7 @@
 (() => {
   const link = document.getElementById('feedback-page');
   const site = document.querySelector('link[rel="canonical"]').href;
+  const version = document.querySelector('meta[name="pto-c-version"]').content;
 
   function updateFeedback() {
     let target;
@@ -14,9 +15,9 @@
     const reference = new URL(site);
     reference.hash = target?.closest('article') ? target.id : article.id;
     const issue = new URL('https://github.com/LinxISA/Linx-TileOP-API/issues/new');
-    issue.searchParams.set('title', `[TileOP 文档][0.59] ${pageName}：`);
+    issue.searchParams.set('title', `[TileOP 文档][${version}] ${pageName}：`);
     issue.searchParams.set('body', [
-      `手册版本：0.59`,
+      `手册版本：${version}`,
       `接口或章节：${pageName}`,
       `页面链接：${reference.href}`,
       '',

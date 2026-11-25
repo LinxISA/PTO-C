@@ -1,11 +1,12 @@
-# PTO-C TileOP 接口参考 · GitHub Pages
+# PTO-C TileOP 接口规范 · GitHub Pages
 
-本仓库发布 [0.59 在线手册](https://linxisa.github.io/PTO-C/)。各接口页的“反馈本页”会打开 `LinxISA/Linx-TileOP-API` 的 GitHub Issue 表单，填入版本、接口名和当前章节链接；读者登录 GitHub 后确认提交。使用 `[TileOP 文档][0.59]` 标题前缀跟踪反馈。
+- [Reader / Writer 接口规范](https://linxisa.github.io/PTO-C/)：依据 [#335](https://github.com/LinxISA/Linx-TileOP-API/issues/335)，定义后续库与编译器实现的目标接口。
+- [0.59 实现手册](https://linxisa.github.io/PTO-C/0.59/)：归档原主站页面，保留操作正文和章节锚点。
+
+“反馈本页”打开 `LinxISA/Linx-TileOP-API` 的 Issue 表单，按当前版本预填接口名和章节链接。
 
 ## 更新手册
 
-1. 在 `LinxISA/Linx-TileOP-API` 仓库的 `0.59` 分支中维护 `docs/tileop-reference/` 下的 Markdown。使用页面反馈里附带的操作名定位 `ops/<操作名>_zh.md`；总览、变体和辅助接口分别在 `README.md`、`variants_zh.md`、`helpers_zh.md`。
-2. 在检出的 `0.59` 源码中运行 `python3 docs/tileop-reference/build_html.py --output /tmp/tileop-059.html`（需要 Pandoc）。也可以使用已生成的新版单文件手册。
-3. 在 `LinxISA/PTO-C` 的 `main` 分支根目录运行 `python3 build_pages.py /tmp/tileop-059.html`，提交更新后的 `docs/index.html` 并推送至 `main`。GitHub Pages 从该分支的 `/docs` 自动发布。
-
-首次发布使用用户提供的 0.59 HTML。发布脚本会保留手册正文、搜索和锚点，仅添加在线反馈所需的资源和入口。
+1. `reference/TileOpReference/` 保存 [#335 固定快照](https://github.com/mouliangyu/Linx-TileOP-API/tree/9301e7bb40bfd1de497b33917674c9a381903dcf/docs/reader-writer-design) 的操作及公共参考 Markdown；各操作的声明只在各自文件维护。改动声明或参数时同时检查 `reference/TileOpContractLedger.json` 的逐重载记录。
+2. `reference/encoding.tsv` 来自锁定的 [PTO ISA 0.59.1 catalog](https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/spec/catalog/tile-operations.json)，列为操作名、命令、引擎、Mode、Function 和 selector。
+3. 安装 Pandoc 后运行 `python3 -B build_pages.py` 生成 `docs/index.html`。GitHub Pages 从 `main:/docs` 发布；新版生成过程不改写 `docs/0.59/index.html`。
