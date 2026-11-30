@@ -14,7 +14,7 @@ SNAPSHOT = ('https://github.com/mouliangyu/Linx-TileOP-API/blob/'
             '9301e7bb40bfd1de497b33917674c9a381903dcf/docs/reader-writer-design/LinxISA/')
 COMMON = {
     'Reader': 'Reader · 分片输入', 'Writer': 'Writer · 组装输出',
-    'OperandRoles': '参数角色', 'FragmentGeometry': '分片几何',
+    'OperandRoles': '参数角色', 'FragmentGeometry': '片段位置与范围',
     'StorageBoundaries': '存储与发布', 'CommonTypes': '公共类型',
     'Options': 'Options', 'Predicate': '谓词', 'Numerics': '数值规则',
     'ElementwiseRules': '逐元素规则', 'ScalarRules': '标量规则',
@@ -123,7 +123,7 @@ def operation(text, name, records, encoding):
         '## 示例\n' + sections['示例'].strip(),
         '## Bundle 对照\n' + bundle(name, records, encoding),
         '## 参考\n' + sections['公共规则与相关接口'].strip(),
-        '公共协议：[Reader](Reader.md) · [Writer](Writer.md) · [参数角色](OperandRoles.md) · [分片几何](FragmentGeometry.md)。',
+        '公共协议：[Reader](Reader.md) · [Writer](Writer.md) · [参数角色](OperandRoles.md) · [片段位置与范围](FragmentGeometry.md)。',
     ])
 
 
@@ -136,12 +136,12 @@ def render():
     ))
     groups = categories((PAGES / 'README.md').read_text(), ledger)
     home = (ROOT / 'home.md').read_text() + '\n## 操作索引\n'
-    titles = {'home': '操作总览', 'variants': '变体索引', 'helpers': '辅助接口', **COMMON}
+    titles = {'home': '操作总览', 'ProgrammingModel': '编程模型', 'variants': '变体索引', 'helpers': '辅助接口', **COMMON}
     docs = {'home': home, 'variants': variants(ledger, ledger), 'helpers': (ROOT / 'helpers.md').read_text()}
-    docs.update({key: (PAGES / f'{key}.md').read_text() for key in COMMON})
+    docs.update({key: (PAGES / f'{key}.md').read_text() for key in ('ProgrammingModel', *COMMON)})
     docs['Reader'] += '\n## 支持的操作\n\n在[操作索引](README.md#操作索引)选择操作，检查参数角色中的 Reader 片段一列。\n'
     docs['Writer'] += '\n## 支持的操作\n\n通过[变体索引](variants.md#writer-输出)查找使用 Writer 的操作，再检查该页的重载及参数角色。\n'
-    sidebar = '<ul class="overview">' + ''.join(nav_link(key, titles[key]) for key in ('home', 'variants', 'helpers')) + '</ul>'
+    sidebar = '<ul class="overview">' + ''.join(nav_link(key, titles[key]) for key in ('home', 'ProgrammingModel', 'variants', 'helpers')) + '</ul>'
     sidebar += '<details class="category"><summary>公共参考</summary><ul>'
     sidebar += ''.join(nav_link(key, title, (docs[key].split('\n', 1)[0])) for key, title in COMMON.items()) + '</ul></details>'
     for group, names in groups:
@@ -160,6 +160,8 @@ def render():
         body = subprocess.check_output([
             'pandoc', '-f', 'gfm-raw_html', '-t', 'html5', '--no-highlight', f'--id-prefix={key}--',
         ], input=text, text=True)
+        if key == 'FragmentGeometry':
+            body = re.sub(r'^(<h1 id=")[^"]+', r'\g<1>FragmentGeometry--分片几何与局部坐标', body, count=1)
         body = re.sub(r'<table>(.*?)</table>', r'<div class="table-wrap" tabindex="0"><table>\1</table></div>', body, flags=re.S)
 
         def rewrite(match):

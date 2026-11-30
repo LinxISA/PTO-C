@@ -76,7 +76,7 @@
         <div class="directory-scroll">
           <input type="search" id="filter" aria-label="搜索接口" placeholder="搜索接口，如 TADD、Writer" hidden>
           <p id="empty" role="status" hidden>未找到匹配的接口。</p>
-          <nav id="navigation" aria-label="操作索引"><ul class="overview"><li><a href="#home" data-search="">操作总览</a></li><li><a href="#variants" data-search="">变体索引</a></li><li><a href="#helpers" data-search="">辅助接口</a></li></ul><details class="category"><summary>公共参考</summary><ul><li><a href="#Reader" data-search="# TileReader">Reader · 分片输入</a></li><li><a href="#Writer" data-search="# TileWriter">Writer · 组装输出</a></li><li><a href="#OperandRoles" data-search="# Tile、Readable 与 Writable">参数角色</a></li><li><a href="#FragmentGeometry" data-search="# 分片几何与局部坐标">分片几何</a></li><li><a href="#StorageBoundaries" data-search="# Shared 与矩阵的存储合同">存储与发布</a></li><li><a href="#CommonTypes" data-search="# 公共类型与单位">公共类型</a></li><li><a href="#Options" data-search="# 矩阵 Options 参考">Options</a></li><li><a href="#Predicate" data-search="# Predicate 类型与分片">谓词</a></li><li><a href="#Numerics" data-search="# 数值、舍入与编码参考">数值规则</a></li><li><a href="#ElementwiseRules" data-search="# 逐元素算术、逻辑与数学函数：公共规则">逐元素规则</a></li><li><a href="#ScalarRules" data-search="# Tile 与标量运算：公共规则">标量规则</a></li><li><a href="#ReductionRules" data-search="# 行列归约与索引归约：公共规则">归约规则</a></li><li><a href="#BroadcastRules" data-search="# 行列广播：公共规则">广播规则</a></li><li><a href="#CompareConvertRules" data-search="# 比较与类型转换：公共规则">比较与转换规则</a></li><li><a href="#LayoutRules" data-search="# CUBE 字节与 word 重排：公共规则">布局规则</a></li><li><a href="#TransportRules" data-search="# 存储、复制与预取：公共规则">传输规则</a></li><li><a href="#IndexedMemoryRules" data-search="# 索引 GM 读写：公共规则">索引访存规则</a></li><li><a href="#AtomicsRules" data-search="# GM 原子更新与归约：公共规则">原子规则</a></li><li><a href="#MatrixRules" data-search="# 矩阵、MX 与 GEMV：公共规则">矩阵规则</a></li><li><a href="#IrregularRules" data-search="# 序列、三角矩阵与 Local 索引重排：公共规则">不规则操作规则</a></li></ul></details><details class="category"><summary>逐元素</summary><ul><li><a href="#TABS" data-search="逐元素计算 `dst[r,c] = abs(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL VEC">TABS</a></li><li><a href="#TADD" data-search="将两个 Local Tile 的对应有效元素相加，写入目标 Tile。 BSTART.TEPL VEC">TADD</a></li><li><a href="#TAND" data-search="对有效区域逐元素计算 `dst[r,c] = x &amp; y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TAND</a></li><li><a href="#TDIV" data-search="对有效区域逐元素计算 `dst[r,c] = x/y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL SFU">TDIV</a></li><li><a href="#TEXP" data-search="逐元素计算 `dst[r,c] = exp(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL SFU">TEXP</a></li><li><a href="#TEXPDIF" data-search="逐元素计算 `dst[r,c] = exp(src0[r,c]-src1[r,c])`，不读取旧 dst。 BSTART.TEPL SFU">TEXPDIF</a></li><li><a href="#TFMA" data-search="逐元素计算 `dst[r,c] = src0[r,c]*src1[r,c]+src2[r,c]`，不读取旧 dst。 BSTART.TEPL VEC">TFMA</a></li><li><a href="#TLOG" data-search="逐元素计算 `dst[r,c] = log(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL SFU">TLOG</a></li><li><a href="#TMAX" data-search="对有效区域逐元素计算 `dst[r,c] = max(x,y)`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TMAX</a></li><li><a href="#TMIN" data-search="对有效区域逐元素计算 `dst[r,c] = min(x,y)`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TMIN</a></li><li><a href="#TMUL" data-search="对有效区域逐元素计算 `dst[r,c] = x*y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TMUL</a></li><li><a href="#TNEG" data-search="逐元素计算 `dst[r,c] = -x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL VEC">TNEG</a></li><li><a href="#TNOT" data-search="逐元素计算 `dst[r,c] = ~x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL VEC">TNOT</a></li><li><a href="#TOR" data-search="对有效区域逐元素计算 `dst[r,c] = x | y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TOR</a></li><li><a href="#TRECIP" data-search="逐元素计算 `dst[r,c] = 1/x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL SFU">TRECIP</a></li><li><a href="#TRELU" data-search="逐元素计算 `dst[r,c] = max(x,0)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL VEC">TRELU</a></li><li><a href="#TREM" data-search="对有效区域逐元素计算 `dst[r,c] = mod(x, y)`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL SFU">TREM</a></li><li><a href="#TRSQRT" data-search="逐元素计算 `dst[r,c] = 1/sqrt(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL SFU">TRSQRT</a></li><li><a href="#TSEL" data-search="`dst[r,c] = mask[r,c] ? when_true[r,c] : when_false[r,c]`。 BSTART.TEPL VEC">TSEL</a></li><li><a href="#TSHL" data-search="对有效区域逐元素计算 `dst[r,c] = x &lt;&lt; y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TSHL</a></li><li><a href="#TSHR" data-search="对有效区域逐元素计算 `dst[r,c] = x &gt;&gt; y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TSHR</a></li><li><a href="#TSQRT" data-search="逐元素计算 `dst[r,c] = sqrt(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL SFU">TSQRT</a></li><li><a href="#TSUB" data-search="对有效区域逐元素计算 `dst[r,c] = x-y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TSUB</a></li><li><a href="#TXOR" data-search="对有效区域逐元素计算 `dst[r,c] = x ^ y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TXOR</a></li></ul></details><details class="category"><summary>标量</summary><ul><li><a href="#TADDS" data-search="计算 `dst[r,c] = x+s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TADDS</a></li><li><a href="#TANDS" data-search="计算 `dst[r,c] = x &amp; s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TANDS</a></li><li><a href="#TDIVS" data-search="计算 `dst[r,c] = x/s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL SFU">TDIVS</a></li><li><a href="#TEXPANDS" data-search="将目标有效区域的每个元素设为 s，不读取旧 dst；这是标量填充。 BSTART.TEPL VEC">TEXPANDS</a></li><li><a href="#TMAXS" data-search="计算 `dst[r,c] = max(x,s)`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TMAXS</a></li><li><a href="#TMINS" data-search="计算 `dst[r,c] = min(x,s)`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TMINS</a></li><li><a href="#TMULS" data-search="计算 `dst[r,c] = x*s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TMULS</a></li><li><a href="#TORS" data-search="计算 `dst[r,c] = x | s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TORS</a></li><li><a href="#TREMS" data-search="计算 `dst[r,c] = mod(x, s)`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL SFU">TREMS</a></li><li><a href="#TSELS" data-search="计算 `dst[r,c] = predicate[r,c] ? src_true[r,c] : false_scalar`，不读取旧 dst。 BSTART.TEPL VEC">TSELS</a></li><li><a href="#TSHLS" data-search="计算 `dst[r,c] = x &lt;&lt; s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TSHLS</a></li><li><a href="#TSHRS" data-search="计算 `dst[r,c] = x &gt;&gt; s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TSHRS</a></li><li><a href="#TSUBS" data-search="计算 `dst[r,c] = x-s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TSUBS</a></li><li><a href="#TXORS" data-search="计算 `dst[r,c] = x ^ s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TXORS</a></li></ul></details><details class="category"><summary>规约</summary><ul><li><a href="#TCOLARGMAX" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存最大值的索引。 BSTART.TEPL SFU">TCOLARGMAX</a></li><li><a href="#TCOLARGMIN" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存最小值的索引。 BSTART.TEPL SFU">TCOLARGMIN</a></li><li><a href="#TCOLMAX" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存最大值。 BSTART.TEPL SFU">TCOLMAX</a></li><li><a href="#TCOLMIN" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存最小值。 BSTART.TEPL SFU">TCOLMIN</a></li><li><a href="#TCOLPROD" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存积。 BSTART.TEPL SFU">TCOLPROD</a></li><li><a href="#TCOLSUM" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存和。 BSTART.TEPL SFU">TCOLSUM</a></li><li><a href="#TROWARGMAX" data-search="沿列归约 src[r,0..C−1]，输出有效形状为 R×1；dst[r,0] 保存最大值的索引。 BSTART.TEPL SFU">TROWARGMAX</a></li><li><a href="#TROWARGMIN" data-search="沿列归约 src[r,0..C−1]，输出有效形状为 R×1；dst[r,0] 保存最小值的索引。 BSTART.TEPL SFU">TROWARGMIN</a></li><li><a href="#TROWMAX" data-search="沿列归约 src[r,0..C−1]，输出有效形状为 R×1；dst[r,0] 保存最大值。 BSTART.TEPL SFU">TROWMAX</a></li><li><a href="#TROWMIN" data-search="沿列归约 src[r,0..C−1]，输出有效形状为 R×1；dst[r,0] 保存最小值。 BSTART.TEPL SFU">TROWMIN</a></li><li><a href="#TROWPROD" data-search="沿列归约 src[r,0..C−1]，输出有效形状为 R×1；dst[r,0] 保存积。 BSTART.TEPL SFU">TROWPROD</a></li><li><a href="#TROWSUM" data-search="将输入 Tile 的每一行沿列方向求和，产生每行一个结果。 BSTART.TEPL SFU">TROWSUM</a></li></ul></details><details class="category"><summary>广播</summary><ul><li><a href="#TCOLEXPAND" data-search="计算 `dst[r,c] = v`；v=src[0,c]。 BSTART.TEPL SFU">TCOLEXPAND</a></li><li><a href="#TCOLEXPANDADD" data-search="计算 `dst[r,c] = x+v`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDADD</a></li><li><a href="#TCOLEXPANDDIV" data-search="计算 `dst[r,c] = x/v`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDDIV</a></li><li><a href="#TCOLEXPANDEXPDIF" data-search="计算 `dst[r,c] = exp(x-v)`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDEXPDIF</a></li><li><a href="#TCOLEXPANDMAX" data-search="计算 `dst[r,c] = max(x,v)`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDMAX</a></li><li><a href="#TCOLEXPANDMIN" data-search="计算 `dst[r,c] = min(x,v)`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDMIN</a></li><li><a href="#TCOLEXPANDMUL" data-search="计算 `dst[r,c] = x*v`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDMUL</a></li><li><a href="#TCOLEXPANDSUB" data-search="计算 `dst[r,c] = x-v`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDSUB</a></li><li><a href="#TROWEXPAND" data-search="计算 `dst[r,c] = v`；v=src[r,slot]。 BSTART.TEPL SFU">TROWEXPAND</a></li><li><a href="#TROWEXPANDADD" data-search="计算 `dst[r,c] = x+v`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDADD</a></li><li><a href="#TROWEXPANDDIV" data-search="计算 `dst[r,c] = x/v`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDDIV</a></li><li><a href="#TROWEXPANDEXPDIF" data-search="计算 `dst[r,c] = exp(x-v)`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDEXPDIF</a></li><li><a href="#TROWEXPANDMAX" data-search="计算 `dst[r,c] = max(x,v)`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDMAX</a></li><li><a href="#TROWEXPANDMIN" data-search="计算 `dst[r,c] = min(x,v)`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDMIN</a></li><li><a href="#TROWEXPANDMUL" data-search="计算 `dst[r,c] = x*v`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDMUL</a></li><li><a href="#TROWEXPANDSUB" data-search="计算 `dst[r,c] = x-v`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDSUB</a></li></ul></details><details class="category"><summary>比较与转换</summary><ul><li><a href="#TCMP" data-search="对每个有效位置按 Mode 比较 src0 与 src1，将布尔结果写入 Predicate 输出。 BSTART.TEPL VEC">TCMP</a></li><li><a href="#TCMPS" data-search="对每个有效位置按 Mode 比较 src 与标量 s；Tile 重载产生 Predicate 输出，GPR 重载返回编码后的 uint64_t 掩码。 BSTART.TEPL VEC">TCMPS</a></li><li><a href="#TCVT" data-search="按 RMode 将 src 的元素数值转换为目标 dtype；同类型浮点的显式舍入模式按舍入到整数值的专用规则执行。 BSTART.TEPL VEC">TCVT</a></li></ul></details><details class="category"><summary>序列与 Local 索引</summary><ul><li><a href="#TCI" data-search="生成序列 `dst[r,c] = s+c（descending=0）或 s-c（descending=1）`，不读取旧 dst。 BSTART.TEPL SFU">TCI</a></li><li><a href="#TCI_2D" data-search="生成序列 `dst[r,c] = s+r*row_step+c*col_step`，不读取旧 dst。">TCI_2D</a></li><li><a href="#TCI_COL" data-search="生成序列 `dst[r,c] = s+c`，不读取旧 dst。">TCI_COL</a></li><li><a href="#TCI_ROW" data-search="生成序列 `dst[r,c] = s+r`，不读取旧 dst。">TCI_ROW</a></li><li><a href="#TGATHER" data-search="计算 `dst[r,c] = src[off[r,c],c]`；off 的单位是 Local 逻辑行号。 BSTART.TEPL SFU">TGATHER</a></li><li><a href="#TSCATTER" data-search="先将目标物理存储初始化为全零位，再执行 `dst[off[r,c],c] = src[r,c]`；不读取旧 dst。 BSTART.TEPL SFU">TSCATTER</a></li><li><a href="#TTRI" data-search="生成下三角矩阵 `dst[r,c] = (c &lt;= r ? 1 : 0)`，对角线偏移为 0。 BSTART.TEPL SFU">TTRI</a></li></ul></details><details class="category"><summary>重排</summary><ul><li><a href="#TGPR2T" data-search="将四个 GPR 中的谓词位按行打包为 U8 Tile。 BSTART.TEPL SFU">TGPR2T</a></li><li><a href="#TPACK" data-search="对每个 raw 32-bit word，从 src0 的低位取 W0 字节，再在更高位置拼接 src1 的低 W1 字节，其余高位清零。 BSTART.TEPL SFU">TPACK</a></li><li><a href="#TPERMUTE" data-search="按局部字节表索引，从两个 CUBE 输入选择字节组成输出。 BSTART.TEPL SFU">TPERMUTE</a></li><li><a href="#TSHUF" data-search="按 controls 和 control 在每个行 segment 内选择来源行，列及 word 位置不变；越界按 SELF 或 ZERO 处理。 BSTART.TEPL SFU">TSHUF</a></li><li><a href="#TUNPACK" data-search="从每个源 raw word 的 byte offset 处取 byte count 个字节，右对齐并零扩展到输出 word。 BSTART.TEPL SFU">TUNPACK</a></li></ul></details><details class="category"><summary>传输</summary><ul><li><a href="#GMOV" data-search="从当前 Core 的 peer_tid 所指定 PE 读取其 Local 源片段，复制到当前参与 PE 的目标；四个 PE 共同提供输入。 BSTART.GMOV TLSU">GMOV</a></li><li><a href="#TLOAD" data-search="将 GM 数据加载到 Local 或 Shared Tile；目标为 Local CUBE 时同时完成 ND→CELL 布局转换。 BSTART.TLOAD TLSU">TLOAD</a></li><li><a href="#TLOAD_CUBE" data-search="将 GM 数据加载为 Local CUBE Tile，支持选择 padding，默认 Zero。">TLOAD_CUBE</a></li><li><a href="#TMOV" data-search="复制源 payload 及 definedness 到新目标；Local 与 Shared 方向按对应重载执行布局转换及发布。 BSTART.TMOV TLSU">TMOV</a></li><li><a href="#TMOV_CUBE_TO_SHARED_ND" data-search="将 Local CUBE_M16/M32 按逻辑元素转换为 Shared RowMajor ND，不进行数值转换。">TMOV_CUBE_TO_SHARED_ND</a></li><li><a href="#TMOV_SHARED_ND_TO_CUBE" data-search="将已发布的 Shared RowMajor ND 转换为 Local CUBE_M16/M32；每个参与 PE 得到独立的完整结果。">TMOV_SHARED_ND_TO_CUBE</a></li><li><a href="#TPREFETCH" data-search="请求 GM 矩形预取，不产生 Tile，不代替加载或同步。 BSTART.TPREFETCH TLSU">TPREFETCH</a></li><li><a href="#TSTORE" data-search="把已定义 Local 或已发布 Shared 源的有效矩形写入 GM；CUBE 源按逻辑元素转换为 GM ND 排列。 BSTART.TSTORE TLSU">TSTORE</a></li><li><a href="#TSTORE_PART" data-search="由 PEMask 指定的参与 PE 将已发布 Shared 源的有效矩形写入 GM。">TSTORE_PART</a></li></ul></details><details class="category"><summary>索引 GM</summary><ul><li><a href="#MGATHER" data-search="对每个活动索引，将 `src.base + offset[r,c]` 处的元素读入 dst。 BSTART.MGATHER TLSU">MGATHER</a></li><li><a href="#MGATHER_MASK" data-search="对每个活动索引，将 `src.base + offset[r,c]` 处的元素读入 dst。 BSTART.MGATHER.MASK TLSU">MGATHER_MASK</a></li><li><a href="#MSCATTER" data-search="对每个活动索引，将 src[r,c] 写入 `dst.base + offset[r,c]`。 BSTART.MSCATTER TLSU">MSCATTER</a></li><li><a href="#MSCATTER_MASK" data-search="对每个活动索引，将 src[r,c] 写入 `dst.base + offset[r,c]`。 BSTART.MSCATTER.MASK TLSU">MSCATTER_MASK</a></li></ul></details><details class="category"><summary>原子</summary><ul><li><a href="#MGATHER_ADD" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old + value`。old 输出更新前的 GM 值。 BSTART.MGATHER.ADD TLSU">MGATHER_ADD</a></li><li><a href="#MGATHER_AND" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old &amp; value`。old 输出更新前的 GM 值。 BSTART.MGATHER.AND TLSU">MGATHER_AND</a></li><li><a href="#MGATHER_CAS" data-search="在每个 lane 指定的 GM 地址执行原子比较交换，将观察到的旧值写入结果 Tile。 BSTART.MGATHER.CAS TLSU">MGATHER_CAS</a></li><li><a href="#MGATHER_DEC" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 || old &gt; limit) ? limit : old-1`。old 输出更新前的 GM 值。 BSTART.MGATHER.DEC TLSU">MGATHER_DEC</a></li><li><a href="#MGATHER_EXCH" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = value`。old 输出更新前的 GM 值。 BSTART.MGATHER.EXCH TLSU">MGATHER_EXCH</a></li><li><a href="#MGATHER_INC" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old &gt;= limit ? 0 : old+1`。old 输出更新前的 GM 值。 BSTART.MGATHER.INC TLSU">MGATHER_INC</a></li><li><a href="#MGATHER_MAX" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = max(old,value)`。old 输出更新前的 GM 值。 BSTART.MGATHER.MAX TLSU">MGATHER_MAX</a></li><li><a href="#MGATHER_MIN" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = min(old,value)`。old 输出更新前的 GM 值。 BSTART.MGATHER.MIN TLSU">MGATHER_MIN</a></li><li><a href="#MGATHER_OR" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old | value`。old 输出更新前的 GM 值。 BSTART.MGATHER.OR TLSU">MGATHER_OR</a></li><li><a href="#MGATHER_XOR" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old ^ value`。old 输出更新前的 GM 值。 BSTART.MGATHER.XOR TLSU">MGATHER_XOR</a></li><li><a href="#MSCATTER_ADD" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old + value`。不产生 Local 旧值输出。 BSTART.MSCATTER.ADD TLSU">MSCATTER_ADD</a></li><li><a href="#MSCATTER_AND" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old &amp; value`。不产生 Local 旧值输出。 BSTART.MSCATTER.AND TLSU">MSCATTER_AND</a></li><li><a href="#MSCATTER_DEC" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 || old &gt; limit) ? limit : old-1`。不产生 Local 旧值输出。 BSTART.MSCATTER.DEC TLSU">MSCATTER_DEC</a></li><li><a href="#MSCATTER_INC" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old &gt;= limit ? 0 : old+1`。不产生 Local 旧值输出。 BSTART.MSCATTER.INC TLSU">MSCATTER_INC</a></li><li><a href="#MSCATTER_MAX" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = max(old,value)`。不产生 Local 旧值输出。 BSTART.MSCATTER.MAX TLSU">MSCATTER_MAX</a></li><li><a href="#MSCATTER_MIN" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = min(old,value)`。不产生 Local 旧值输出。 BSTART.MSCATTER.MIN TLSU">MSCATTER_MIN</a></li><li><a href="#MSCATTER_OR" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old | value`。不产生 Local 旧值输出。 BSTART.MSCATTER.OR TLSU">MSCATTER_OR</a></li><li><a href="#MSCATTER_POPC" data-search="按每个活动索引对目标 U32 原子加一，不返回旧值。 BSTART.MSCATTER.POPC TLSU">MSCATTER_POPC</a></li><li><a href="#MSCATTER_XOR" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old ^ value`。不产生 Local 旧值输出。 BSTART.MSCATTER.XOR TLSU">MSCATTER_XOR</a></li></ul></details><details class="category"><summary>矩阵</summary><ul><li><a href="#TGEMV" data-search="以零为初值，加上乘积之和，再执行 options 选定的后处理。 BSTART.TGEMV CUBE">TGEMV</a></li><li><a href="#TGEMV_ACC" data-search="以C为初值，加上乘积之和，再执行 options 选定的后处理。 BSTART.TGEMV.ACC CUBE">TGEMV_ACC</a></li><li><a href="#TGEMV_BIAS" data-search="先从零累加乘积，再按列加上 bias，最后执行 options 选定的后处理。 BSTART.TGEMV.BIAS CUBE">TGEMV_BIAS</a></li><li><a href="#TGEMV_MX" data-search="以零为初值，加上按组缩放后的乘积之和，再执行 options 选定的后处理。 BSTART.TGEMVMX CUBE">TGEMV_MX</a></li><li><a href="#TGEMV_MX_ACC" data-search="以C为初值，加上按组缩放后的乘积之和，再执行 options 选定的后处理。 BSTART.TGEMVMX.ACC CUBE">TGEMV_MX_ACC</a></li><li><a href="#TGEMV_MX_BIAS" data-search="以零为初值累加按组缩放后的乘积，在 K 累加完成后加上按列广播的 bias，再执行 options 选定的后处理。 BSTART.TGEMVMX.BIAS CUBE">TGEMV_MX_BIAS</a></li><li><a href="#TMATMUL" data-search="以零为初值，加上乘积之和，再执行 options 选定的后处理。 BSTART.TMATMUL CUBE">TMATMUL</a></li><li><a href="#TMATMUL_ACC" data-search="计算显式累加输入 C 与 A×B 之和，经所选后处理产生独立输出 D。 BSTART.TMATMUL.ACC CUBE">TMATMUL_ACC</a></li><li><a href="#TMATMUL_BIAS" data-search="先从零累加乘积，再按列加上 bias，最后执行 options 选定的后处理。 BSTART.TMATMUL.BIAS CUBE">TMATMUL_BIAS</a></li><li><a href="#TMATMUL_MX" data-search="以零为初值，加上按组缩放后的乘积之和，再执行 options 选定的后处理。 BSTART.TMATMULMX CUBE">TMATMUL_MX</a></li><li><a href="#TMATMUL_MX_ACC" data-search="以C为初值，加上按组缩放后的乘积之和，再执行 options 选定的后处理。 BSTART.TMATMULMX.ACC CUBE">TMATMUL_MX_ACC</a></li><li><a href="#TMATMUL_MX_BIAS" data-search="以零为初值累加按组缩放后的乘积，在 K 累加完成后加上按列广播的 bias，再执行 options 选定的后处理。 BSTART.TMATMULMX.BIAS CUBE">TMATMUL_MX_BIAS</a></li></ul></details><details class="category"><summary>地址与块操作</summary><ul><li><a href="#TLEA" data-search="将元素索引转换为 64 位字节位移，不访问 GM。 BSTART.TEPL VEC">TLEA</a></li><li><a href="#TIMG2COL" data-search="从 GM feature-map 提取卷积窗口，输出 Local CUBE 或 Shared ND。">TIMG2COL</a></li></ul></details><details class="category"><summary>规则地址原子写回</summary><ul><li><a href="#TSTORE_ATOMIC_ADD" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_ADD</a></li><li><a href="#TSTORE_ATOMIC_AND" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_AND</a></li><li><a href="#TSTORE_ATOMIC_DEC" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_DEC</a></li><li><a href="#TSTORE_ATOMIC_INC" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_INC</a></li><li><a href="#TSTORE_ATOMIC_MAX" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_MAX</a></li><li><a href="#TSTORE_ATOMIC_MIN" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_MIN</a></li><li><a href="#TSTORE_ATOMIC_OR" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_OR</a></li><li><a href="#TSTORE_ATOMIC_XOR" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_XOR</a></li></ul></details></nav>
+          <nav id="navigation" aria-label="操作索引"><ul class="overview"><li><a href="#home" data-search="">操作总览</a></li><li><a href="#ProgrammingModel" data-search="">编程模型</a></li><li><a href="#variants" data-search="">变体索引</a></li><li><a href="#helpers" data-search="">辅助接口</a></li></ul><details class="category"><summary>公共参考</summary><ul><li><a href="#Reader" data-search="# TileReader">Reader · 分片输入</a></li><li><a href="#Writer" data-search="# TileWriter">Writer · 组装输出</a></li><li><a href="#OperandRoles" data-search="# Tile、Readable 与 Writable">参数角色</a></li><li><a href="#FragmentGeometry" data-search="# Reader/Writer 的片段位置与范围">片段位置与范围</a></li><li><a href="#StorageBoundaries" data-search="# Shared 与矩阵的存储合同">存储与发布</a></li><li><a href="#CommonTypes" data-search="# 公共类型与单位">公共类型</a></li><li><a href="#Options" data-search="# 矩阵 Options 参考">Options</a></li><li><a href="#Predicate" data-search="# Predicate 类型与分片">谓词</a></li><li><a href="#Numerics" data-search="# 数值、舍入与编码参考">数值规则</a></li><li><a href="#ElementwiseRules" data-search="# 逐元素算术、逻辑与数学函数：公共规则">逐元素规则</a></li><li><a href="#ScalarRules" data-search="# Tile 与标量运算：公共规则">标量规则</a></li><li><a href="#ReductionRules" data-search="# 行列归约与索引归约：公共规则">归约规则</a></li><li><a href="#BroadcastRules" data-search="# 行列广播：公共规则">广播规则</a></li><li><a href="#CompareConvertRules" data-search="# 比较与类型转换：公共规则">比较与转换规则</a></li><li><a href="#LayoutRules" data-search="# CUBE 字节与 word 重排：公共规则">布局规则</a></li><li><a href="#TransportRules" data-search="# 存储、复制与预取：公共规则">传输规则</a></li><li><a href="#IndexedMemoryRules" data-search="# 索引 GM 读写：公共规则">索引访存规则</a></li><li><a href="#AtomicsRules" data-search="# GM 原子更新与归约：公共规则">原子规则</a></li><li><a href="#MatrixRules" data-search="# 矩阵、MX 与 GEMV：公共规则">矩阵规则</a></li><li><a href="#IrregularRules" data-search="# 序列、三角矩阵与 Local 索引重排：公共规则">不规则操作规则</a></li></ul></details><details class="category"><summary>逐元素</summary><ul><li><a href="#TABS" data-search="逐元素计算 `dst[r,c] = abs(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL VEC">TABS</a></li><li><a href="#TADD" data-search="将两个 Local Tile 的对应有效元素相加，写入目标 Tile。 BSTART.TEPL VEC">TADD</a></li><li><a href="#TAND" data-search="对有效区域逐元素计算 `dst[r,c] = x &amp; y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TAND</a></li><li><a href="#TDIV" data-search="对有效区域逐元素计算 `dst[r,c] = x/y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL SFU">TDIV</a></li><li><a href="#TEXP" data-search="逐元素计算 `dst[r,c] = exp(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL SFU">TEXP</a></li><li><a href="#TEXPDIF" data-search="逐元素计算 `dst[r,c] = exp(src0[r,c]-src1[r,c])`，不读取旧 dst。 BSTART.TEPL SFU">TEXPDIF</a></li><li><a href="#TFMA" data-search="逐元素计算 `dst[r,c] = src0[r,c]*src1[r,c]+src2[r,c]`，不读取旧 dst。 BSTART.TEPL VEC">TFMA</a></li><li><a href="#TLOG" data-search="逐元素计算 `dst[r,c] = log(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL SFU">TLOG</a></li><li><a href="#TMAX" data-search="对有效区域逐元素计算 `dst[r,c] = max(x,y)`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TMAX</a></li><li><a href="#TMIN" data-search="对有效区域逐元素计算 `dst[r,c] = min(x,y)`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TMIN</a></li><li><a href="#TMUL" data-search="对有效区域逐元素计算 `dst[r,c] = x*y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TMUL</a></li><li><a href="#TNEG" data-search="逐元素计算 `dst[r,c] = -x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL VEC">TNEG</a></li><li><a href="#TNOT" data-search="逐元素计算 `dst[r,c] = ~x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL VEC">TNOT</a></li><li><a href="#TOR" data-search="对有效区域逐元素计算 `dst[r,c] = x | y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TOR</a></li><li><a href="#TRECIP" data-search="逐元素计算 `dst[r,c] = 1/x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL SFU">TRECIP</a></li><li><a href="#TRELU" data-search="逐元素计算 `dst[r,c] = max(x,0)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL VEC">TRELU</a></li><li><a href="#TREM" data-search="对有效区域逐元素计算 `dst[r,c] = mod(x, y)`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL SFU">TREM</a></li><li><a href="#TRSQRT" data-search="逐元素计算 `dst[r,c] = 1/sqrt(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL SFU">TRSQRT</a></li><li><a href="#TSEL" data-search="`dst[r,c] = mask[r,c] ? when_true[r,c] : when_false[r,c]`。 BSTART.TEPL VEC">TSEL</a></li><li><a href="#TSHL" data-search="对有效区域逐元素计算 `dst[r,c] = x &lt;&lt; y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TSHL</a></li><li><a href="#TSHR" data-search="对有效区域逐元素计算 `dst[r,c] = x &gt;&gt; y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TSHR</a></li><li><a href="#TSQRT" data-search="逐元素计算 `dst[r,c] = sqrt(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 BSTART.TEPL SFU">TSQRT</a></li><li><a href="#TSUB" data-search="对有效区域逐元素计算 `dst[r,c] = x-y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TSUB</a></li><li><a href="#TXOR" data-search="对有效区域逐元素计算 `dst[r,c] = x ^ y`，其中 x=src0[r,c]、y=src1[r,c]。 BSTART.TEPL VEC">TXOR</a></li></ul></details><details class="category"><summary>标量</summary><ul><li><a href="#TADDS" data-search="计算 `dst[r,c] = x+s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TADDS</a></li><li><a href="#TANDS" data-search="计算 `dst[r,c] = x &amp; s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TANDS</a></li><li><a href="#TDIVS" data-search="计算 `dst[r,c] = x/s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL SFU">TDIVS</a></li><li><a href="#TEXPANDS" data-search="将目标有效区域的每个元素设为 s，不读取旧 dst；这是标量填充。 BSTART.TEPL VEC">TEXPANDS</a></li><li><a href="#TMAXS" data-search="计算 `dst[r,c] = max(x,s)`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TMAXS</a></li><li><a href="#TMINS" data-search="计算 `dst[r,c] = min(x,s)`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TMINS</a></li><li><a href="#TMULS" data-search="计算 `dst[r,c] = x*s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TMULS</a></li><li><a href="#TORS" data-search="计算 `dst[r,c] = x | s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TORS</a></li><li><a href="#TREMS" data-search="计算 `dst[r,c] = mod(x, s)`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL SFU">TREMS</a></li><li><a href="#TSELS" data-search="计算 `dst[r,c] = predicate[r,c] ? src_true[r,c] : false_scalar`，不读取旧 dst。 BSTART.TEPL VEC">TSELS</a></li><li><a href="#TSHLS" data-search="计算 `dst[r,c] = x &lt;&lt; s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TSHLS</a></li><li><a href="#TSHRS" data-search="计算 `dst[r,c] = x &gt;&gt; s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TSHRS</a></li><li><a href="#TSUBS" data-search="计算 `dst[r,c] = x-s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TSUBS</a></li><li><a href="#TXORS" data-search="计算 `dst[r,c] = x ^ s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 BSTART.TEPL VEC">TXORS</a></li></ul></details><details class="category"><summary>规约</summary><ul><li><a href="#TCOLARGMAX" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存最大值的索引。 BSTART.TEPL SFU">TCOLARGMAX</a></li><li><a href="#TCOLARGMIN" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存最小值的索引。 BSTART.TEPL SFU">TCOLARGMIN</a></li><li><a href="#TCOLMAX" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存最大值。 BSTART.TEPL SFU">TCOLMAX</a></li><li><a href="#TCOLMIN" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存最小值。 BSTART.TEPL SFU">TCOLMIN</a></li><li><a href="#TCOLPROD" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存积。 BSTART.TEPL SFU">TCOLPROD</a></li><li><a href="#TCOLSUM" data-search="沿行归约 src[0..R−1,c]，输出有效形状为 1×C；dst[0,c] 保存和。 BSTART.TEPL SFU">TCOLSUM</a></li><li><a href="#TROWARGMAX" data-search="沿列归约 src[r,0..C−1]，输出有效形状为 R×1；dst[r,0] 保存最大值的索引。 BSTART.TEPL SFU">TROWARGMAX</a></li><li><a href="#TROWARGMIN" data-search="沿列归约 src[r,0..C−1]，输出有效形状为 R×1；dst[r,0] 保存最小值的索引。 BSTART.TEPL SFU">TROWARGMIN</a></li><li><a href="#TROWMAX" data-search="沿列归约 src[r,0..C−1]，输出有效形状为 R×1；dst[r,0] 保存最大值。 BSTART.TEPL SFU">TROWMAX</a></li><li><a href="#TROWMIN" data-search="沿列归约 src[r,0..C−1]，输出有效形状为 R×1；dst[r,0] 保存最小值。 BSTART.TEPL SFU">TROWMIN</a></li><li><a href="#TROWPROD" data-search="沿列归约 src[r,0..C−1]，输出有效形状为 R×1；dst[r,0] 保存积。 BSTART.TEPL SFU">TROWPROD</a></li><li><a href="#TROWSUM" data-search="将输入 Tile 的每一行沿列方向求和，产生每行一个结果。 BSTART.TEPL SFU">TROWSUM</a></li></ul></details><details class="category"><summary>广播</summary><ul><li><a href="#TCOLEXPAND" data-search="计算 `dst[r,c] = v`；v=src[0,c]。 BSTART.TEPL SFU">TCOLEXPAND</a></li><li><a href="#TCOLEXPANDADD" data-search="计算 `dst[r,c] = x+v`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDADD</a></li><li><a href="#TCOLEXPANDDIV" data-search="计算 `dst[r,c] = x/v`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDDIV</a></li><li><a href="#TCOLEXPANDEXPDIF" data-search="计算 `dst[r,c] = exp(x-v)`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDEXPDIF</a></li><li><a href="#TCOLEXPANDMAX" data-search="计算 `dst[r,c] = max(x,v)`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDMAX</a></li><li><a href="#TCOLEXPANDMIN" data-search="计算 `dst[r,c] = min(x,v)`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDMIN</a></li><li><a href="#TCOLEXPANDMUL" data-search="计算 `dst[r,c] = x*v`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDMUL</a></li><li><a href="#TCOLEXPANDSUB" data-search="计算 `dst[r,c] = x-v`；x=src0[r,c]，v=src1[0,c]。 BSTART.TEPL SFU">TCOLEXPANDSUB</a></li><li><a href="#TROWEXPAND" data-search="计算 `dst[r,c] = v`；v=src[r,slot]。 BSTART.TEPL SFU">TROWEXPAND</a></li><li><a href="#TROWEXPANDADD" data-search="计算 `dst[r,c] = x+v`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDADD</a></li><li><a href="#TROWEXPANDDIV" data-search="计算 `dst[r,c] = x/v`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDDIV</a></li><li><a href="#TROWEXPANDEXPDIF" data-search="计算 `dst[r,c] = exp(x-v)`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDEXPDIF</a></li><li><a href="#TROWEXPANDMAX" data-search="计算 `dst[r,c] = max(x,v)`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDMAX</a></li><li><a href="#TROWEXPANDMIN" data-search="计算 `dst[r,c] = min(x,v)`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDMIN</a></li><li><a href="#TROWEXPANDMUL" data-search="计算 `dst[r,c] = x*v`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDMUL</a></li><li><a href="#TROWEXPANDSUB" data-search="计算 `dst[r,c] = x-v`；x=src0[r,c]，v=src1[r,slot]。 BSTART.TEPL SFU">TROWEXPANDSUB</a></li></ul></details><details class="category"><summary>比较与转换</summary><ul><li><a href="#TCMP" data-search="对每个有效位置按 Mode 比较 src0 与 src1，将布尔结果写入 Predicate 输出。 BSTART.TEPL VEC">TCMP</a></li><li><a href="#TCMPS" data-search="对每个有效位置按 Mode 比较 src 与标量 s；Tile 重载产生 Predicate 输出，GPR 重载返回编码后的 uint64_t 掩码。 BSTART.TEPL VEC">TCMPS</a></li><li><a href="#TCVT" data-search="按 RMode 将 src 的元素数值转换为目标 dtype；同类型浮点的显式舍入模式按舍入到整数值的专用规则执行。 BSTART.TEPL VEC">TCVT</a></li></ul></details><details class="category"><summary>序列与 Local 索引</summary><ul><li><a href="#TCI" data-search="生成序列 `dst[r,c] = s+c（descending=0）或 s-c（descending=1）`，不读取旧 dst。 BSTART.TEPL SFU">TCI</a></li><li><a href="#TCI_2D" data-search="生成序列 `dst[r,c] = s+r*row_step+c*col_step`，不读取旧 dst。">TCI_2D</a></li><li><a href="#TCI_COL" data-search="生成序列 `dst[r,c] = s+c`，不读取旧 dst。">TCI_COL</a></li><li><a href="#TCI_ROW" data-search="生成序列 `dst[r,c] = s+r`，不读取旧 dst。">TCI_ROW</a></li><li><a href="#TGATHER" data-search="计算 `dst[r,c] = src[off[r,c],c]`；off 的单位是 Local 逻辑行号。 BSTART.TEPL SFU">TGATHER</a></li><li><a href="#TSCATTER" data-search="先将目标物理存储初始化为全零位，再执行 `dst[off[r,c],c] = src[r,c]`；不读取旧 dst。 BSTART.TEPL SFU">TSCATTER</a></li><li><a href="#TTRI" data-search="生成下三角矩阵 `dst[r,c] = (c &lt;= r ? 1 : 0)`，对角线偏移为 0。 BSTART.TEPL SFU">TTRI</a></li></ul></details><details class="category"><summary>重排</summary><ul><li><a href="#TGPR2T" data-search="将四个 GPR 中的谓词位按行打包为 U8 Tile。 BSTART.TEPL SFU">TGPR2T</a></li><li><a href="#TPACK" data-search="对每个 raw 32-bit word，从 src0 的低位取 W0 字节，再在更高位置拼接 src1 的低 W1 字节，其余高位清零。 BSTART.TEPL SFU">TPACK</a></li><li><a href="#TPERMUTE" data-search="按局部字节表索引，从两个 CUBE 输入选择字节组成输出。 BSTART.TEPL SFU">TPERMUTE</a></li><li><a href="#TSHUF" data-search="按 controls 和 control 在每个行 segment 内选择来源行，列及 word 位置不变；越界按 SELF 或 ZERO 处理。 BSTART.TEPL SFU">TSHUF</a></li><li><a href="#TUNPACK" data-search="从每个源 raw word 的 byte offset 处取 byte count 个字节，右对齐并零扩展到输出 word。 BSTART.TEPL SFU">TUNPACK</a></li></ul></details><details class="category"><summary>传输</summary><ul><li><a href="#GMOV" data-search="从当前 Core 的 peer_tid 所指定 PE 读取其 Local 源片段，复制到当前参与 PE 的目标；四个 PE 共同提供输入。 BSTART.GMOV TLSU">GMOV</a></li><li><a href="#TLOAD" data-search="将 GM 数据加载到 Local 或 Shared Tile；目标为 Local CUBE 时同时完成 ND→CELL 布局转换。 BSTART.TLOAD TLSU">TLOAD</a></li><li><a href="#TLOAD_CUBE" data-search="将 GM 数据加载为 Local CUBE Tile，支持选择 padding，默认 Zero。">TLOAD_CUBE</a></li><li><a href="#TMOV" data-search="复制源 payload 及 definedness 到新目标；Local 与 Shared 方向按对应重载执行布局转换及发布。 BSTART.TMOV TLSU">TMOV</a></li><li><a href="#TMOV_CUBE_TO_SHARED_ND" data-search="将 Local CUBE_M16/M32 按逻辑元素转换为 Shared RowMajor ND，不进行数值转换。">TMOV_CUBE_TO_SHARED_ND</a></li><li><a href="#TMOV_SHARED_ND_TO_CUBE" data-search="将已发布的 Shared RowMajor ND 转换为 Local CUBE_M16/M32；每个参与 PE 得到独立的完整结果。">TMOV_SHARED_ND_TO_CUBE</a></li><li><a href="#TPREFETCH" data-search="请求 GM 矩形预取，不产生 Tile，不代替加载或同步。 BSTART.TPREFETCH TLSU">TPREFETCH</a></li><li><a href="#TSTORE" data-search="把已定义 Local 或已发布 Shared 源的有效矩形写入 GM；CUBE 源按逻辑元素转换为 GM ND 排列。 BSTART.TSTORE TLSU">TSTORE</a></li><li><a href="#TSTORE_PART" data-search="由 PEMask 指定的参与 PE 将已发布 Shared 源的有效矩形写入 GM。">TSTORE_PART</a></li></ul></details><details class="category"><summary>索引 GM</summary><ul><li><a href="#MGATHER" data-search="对每个活动索引，将 `src.base + offset[r,c]` 处的元素读入 dst。 BSTART.MGATHER TLSU">MGATHER</a></li><li><a href="#MGATHER_MASK" data-search="对每个活动索引，将 `src.base + offset[r,c]` 处的元素读入 dst。 BSTART.MGATHER.MASK TLSU">MGATHER_MASK</a></li><li><a href="#MSCATTER" data-search="对每个活动索引，将 src[r,c] 写入 `dst.base + offset[r,c]`。 BSTART.MSCATTER TLSU">MSCATTER</a></li><li><a href="#MSCATTER_MASK" data-search="对每个活动索引，将 src[r,c] 写入 `dst.base + offset[r,c]`。 BSTART.MSCATTER.MASK TLSU">MSCATTER_MASK</a></li></ul></details><details class="category"><summary>原子</summary><ul><li><a href="#MGATHER_ADD" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old + value`。old 输出更新前的 GM 值。 BSTART.MGATHER.ADD TLSU">MGATHER_ADD</a></li><li><a href="#MGATHER_AND" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old &amp; value`。old 输出更新前的 GM 值。 BSTART.MGATHER.AND TLSU">MGATHER_AND</a></li><li><a href="#MGATHER_CAS" data-search="在每个 lane 指定的 GM 地址执行原子比较交换，将观察到的旧值写入结果 Tile。 BSTART.MGATHER.CAS TLSU">MGATHER_CAS</a></li><li><a href="#MGATHER_DEC" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 || old &gt; limit) ? limit : old-1`。old 输出更新前的 GM 值。 BSTART.MGATHER.DEC TLSU">MGATHER_DEC</a></li><li><a href="#MGATHER_EXCH" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = value`。old 输出更新前的 GM 值。 BSTART.MGATHER.EXCH TLSU">MGATHER_EXCH</a></li><li><a href="#MGATHER_INC" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old &gt;= limit ? 0 : old+1`。old 输出更新前的 GM 值。 BSTART.MGATHER.INC TLSU">MGATHER_INC</a></li><li><a href="#MGATHER_MAX" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = max(old,value)`。old 输出更新前的 GM 值。 BSTART.MGATHER.MAX TLSU">MGATHER_MAX</a></li><li><a href="#MGATHER_MIN" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = min(old,value)`。old 输出更新前的 GM 值。 BSTART.MGATHER.MIN TLSU">MGATHER_MIN</a></li><li><a href="#MGATHER_OR" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old | value`。old 输出更新前的 GM 值。 BSTART.MGATHER.OR TLSU">MGATHER_OR</a></li><li><a href="#MGATHER_XOR" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old ^ value`。old 输出更新前的 GM 值。 BSTART.MGATHER.XOR TLSU">MGATHER_XOR</a></li><li><a href="#MSCATTER_ADD" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old + value`。不产生 Local 旧值输出。 BSTART.MSCATTER.ADD TLSU">MSCATTER_ADD</a></li><li><a href="#MSCATTER_AND" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old &amp; value`。不产生 Local 旧值输出。 BSTART.MSCATTER.AND TLSU">MSCATTER_AND</a></li><li><a href="#MSCATTER_DEC" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 || old &gt; limit) ? limit : old-1`。不产生 Local 旧值输出。 BSTART.MSCATTER.DEC TLSU">MSCATTER_DEC</a></li><li><a href="#MSCATTER_INC" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old &gt;= limit ? 0 : old+1`。不产生 Local 旧值输出。 BSTART.MSCATTER.INC TLSU">MSCATTER_INC</a></li><li><a href="#MSCATTER_MAX" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = max(old,value)`。不产生 Local 旧值输出。 BSTART.MSCATTER.MAX TLSU">MSCATTER_MAX</a></li><li><a href="#MSCATTER_MIN" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = min(old,value)`。不产生 Local 旧值输出。 BSTART.MSCATTER.MIN TLSU">MSCATTER_MIN</a></li><li><a href="#MSCATTER_OR" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old | value`。不产生 Local 旧值输出。 BSTART.MSCATTER.OR TLSU">MSCATTER_OR</a></li><li><a href="#MSCATTER_POPC" data-search="按每个活动索引对目标 U32 原子加一，不返回旧值。 BSTART.MSCATTER.POPC TLSU">MSCATTER_POPC</a></li><li><a href="#MSCATTER_XOR" data-search="对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old ^ value`。不产生 Local 旧值输出。 BSTART.MSCATTER.XOR TLSU">MSCATTER_XOR</a></li></ul></details><details class="category"><summary>矩阵</summary><ul><li><a href="#TGEMV" data-search="以零为初值，加上乘积之和，再执行 options 选定的后处理。 BSTART.TGEMV CUBE">TGEMV</a></li><li><a href="#TGEMV_ACC" data-search="以C为初值，加上乘积之和，再执行 options 选定的后处理。 BSTART.TGEMV.ACC CUBE">TGEMV_ACC</a></li><li><a href="#TGEMV_BIAS" data-search="先从零累加乘积，再按列加上 bias，最后执行 options 选定的后处理。 BSTART.TGEMV.BIAS CUBE">TGEMV_BIAS</a></li><li><a href="#TGEMV_MX" data-search="以零为初值，加上按组缩放后的乘积之和，再执行 options 选定的后处理。 BSTART.TGEMVMX CUBE">TGEMV_MX</a></li><li><a href="#TGEMV_MX_ACC" data-search="以C为初值，加上按组缩放后的乘积之和，再执行 options 选定的后处理。 BSTART.TGEMVMX.ACC CUBE">TGEMV_MX_ACC</a></li><li><a href="#TGEMV_MX_BIAS" data-search="以零为初值累加按组缩放后的乘积，在 K 累加完成后加上按列广播的 bias，再执行 options 选定的后处理。 BSTART.TGEMVMX.BIAS CUBE">TGEMV_MX_BIAS</a></li><li><a href="#TMATMUL" data-search="以零为初值，加上乘积之和，再执行 options 选定的后处理。 BSTART.TMATMUL CUBE">TMATMUL</a></li><li><a href="#TMATMUL_ACC" data-search="计算显式累加输入 C 与 A×B 之和，经所选后处理产生独立输出 D。 BSTART.TMATMUL.ACC CUBE">TMATMUL_ACC</a></li><li><a href="#TMATMUL_BIAS" data-search="先从零累加乘积，再按列加上 bias，最后执行 options 选定的后处理。 BSTART.TMATMUL.BIAS CUBE">TMATMUL_BIAS</a></li><li><a href="#TMATMUL_MX" data-search="以零为初值，加上按组缩放后的乘积之和，再执行 options 选定的后处理。 BSTART.TMATMULMX CUBE">TMATMUL_MX</a></li><li><a href="#TMATMUL_MX_ACC" data-search="以C为初值，加上按组缩放后的乘积之和，再执行 options 选定的后处理。 BSTART.TMATMULMX.ACC CUBE">TMATMUL_MX_ACC</a></li><li><a href="#TMATMUL_MX_BIAS" data-search="以零为初值累加按组缩放后的乘积，在 K 累加完成后加上按列广播的 bias，再执行 options 选定的后处理。 BSTART.TMATMULMX.BIAS CUBE">TMATMUL_MX_BIAS</a></li></ul></details><details class="category"><summary>地址与块操作</summary><ul><li><a href="#TLEA" data-search="将元素索引转换为 64 位字节位移，不访问 GM。 BSTART.TEPL VEC">TLEA</a></li><li><a href="#TIMG2COL" data-search="从 GM feature-map 提取卷积窗口，输出 Local CUBE 或 Shared ND。">TIMG2COL</a></li></ul></details><details class="category"><summary>规则地址原子写回</summary><ul><li><a href="#TSTORE_ATOMIC_ADD" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_ADD</a></li><li><a href="#TSTORE_ATOMIC_AND" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_AND</a></li><li><a href="#TSTORE_ATOMIC_DEC" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_DEC</a></li><li><a href="#TSTORE_ATOMIC_INC" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_INC</a></li><li><a href="#TSTORE_ATOMIC_MAX" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_MAX</a></li><li><a href="#TSTORE_ATOMIC_MIN" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_MIN</a></li><li><a href="#TSTORE_ATOMIC_OR" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_OR</a></li><li><a href="#TSTORE_ATOMIC_XOR" data-search="按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。">TSTORE_ATOMIC_XOR</a></li></ul></details></nav>
         </div>
       </details>
     </aside>
@@ -118,10 +118,18 @@
 <td>公开声明、动态形状、迭代器和完整示例。</td>
 </tr>
 <tr class="odd">
+<td><a href="#ProgrammingModel">编程模型</a></td>
+<td>单 PE 算子、四 PE 协作、CUBE 矩阵乘和 FP4 Attention 分片。</td>
+</tr>
+<tr class="even">
+<td><a href="#CommonTypes">公共类型与单位</a> · <a
+href="#FragmentGeometry">片段位置与范围</a></td>
+<td>Tile 形状、存储容量、CELL 偏移和 Reader/Writer 范围。</td>
+</tr>
+<tr class="odd">
 <td><a href="#OperandRoles">操作数协议</a> · <a
-href="#FragmentGeometry">分片几何</a> · <a
 href="#StorageBoundaries">存储边界</a></td>
-<td>参数角色、容量、生命周期和 Shared 发布合同。</td>
+<td>参数角色、生命周期和 Shared 发布合同。</td>
 </tr>
 </tbody>
 </table></div>
@@ -139,6 +147,9 @@ href="https://github.com/LinxISA/linx-isa/tree/7c658a8ce0ff89c1a7e0dd6ca47c9858a
 href="https://github.com/PTO-ISA/pto-spec/tree/a89a53d48f5708328be609fe2e6296ac8bdb4bc2">PTO
 ISA</a>，数值依据 <a
 href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/spec/hardware-conformance-profile.json">pto-hardware-numeric-0.59.1-ieee-v1</a>。</p>
+<p>形状、容量、片段范围和编程模型按 <a
+href="https://github.com/LinxISA/Linx-TileOP-API/issues/347">#347</a>
+的文档修订更新。</p>
 <h2 id="home--核对与反馈">核对与反馈</h2>
 <p>逐重载的语义核对记录见 <a
 href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b33917674c9a381903dcf/docs/reader-writer-design/LinxISA/TileOpContractLedger.md">合同台账</a>。声明和示例通过文档或
@@ -1058,7 +1069,7 @@ Parent。</td>
 <td>查询普通 Tile、Reader 输入和 Writer 输出的可用角色。</td>
 </tr>
 <tr class="even">
-<td><a href="#FragmentGeometry">分片几何</a></td>
+<td><a href="#FragmentGeometry">片段位置与范围</a></td>
 <td>查询有效维度、物理容量、对齐和尾片规则。</td>
 </tr>
 </tbody>
@@ -1076,6 +1087,228 @@ href="#TIMG2COL">TIMG2COL</a>。</p>
 <a href="#MatrixRules">矩阵公共规则</a>。Tile、GM 视图与数值格式见 <a
 href="#CommonTypes">公共类型</a> 和 <a
 href="#Numerics">数值规则</a>。</p>
+</article>
+<article id="ProgrammingModel" data-title="编程模型">
+<h1 id="ProgrammingModel--tileop-编程模型">TileOP 编程模型</h1><nav class="sections" aria-label="本页目录"><a href="#ProgrammingModel--一个-pe-计算一块数据">一个 PE
+计算一块数据</a><a href="#ProgrammingModel--四个-pe-共同产生一个-shared-tile">四个 PE
+共同产生一个 Shared Tile</a><a href="#ProgrammingModel--用-cube-计算矩阵乘">用 CUBE 计算矩阵乘</a></nav>
+<p>这些示例依据 Reader/Writer 目标接口编写。Reader/Writer 示例的 SDK
+编译及硬件验证待完成。各操作支持的重载、参数和约束见对应操作页。</p>
+<h2 id="ProgrammingModel--一个-pe-计算一块数据">一个 PE
+计算一块数据</h2>
+<p>下面的设备函数将 GM（全局内存）中两个 32×32 的 FP32
+矩阵逐元素相加，并把结果写回
+GM。调用者提供两个已初始化的输入区域和一个独立的可写区域，每个区域容纳
+1024 个 float。</p>
+<pre class="cpp"><code>#include &lt;common/pto_tileop.hpp&gt;
+using namespace pto;
+using AddTile = Tile&lt;Location::Vec, float, 32, 32, BLayout::RowMajor&gt;;
+using AddGM = global_tensor&lt;float, RowMajor&lt;32, 32&gt;&gt;;
+using AddGMInput = global_tensor&lt;const float, RowMajor&lt;32, 32&gt;&gt;;
+
+void add32(float *out, const float *left, const float *right) {
+  AddGMInput gx(left), gy(right);
+  AddGM gz(out);
+  AddTile x, y, z;
+  TLOAD(x, gx);
+  TLOAD(y, gy);
+  TADD(z, x, y);
+  TSTORE(gz, z);
+}</code></pre>
+<p><code>gx</code>、<code>gy</code> 和 <code>gz</code> 描述 GM
+区域的位置、形状和布局。声明 <code>x</code>、<code>y</code> 和
+<code>z</code> 则给出了当前 PE（处理单元）的 Local Tile
+类型。第一次加载前，输入值在 GM 中。两次 TLOAD 分别产生可供 TADD 读取的
+x 和 y，TADD 产生 z，最后的 TSTORE 读取 z 并更新 out。若 left 全为
+1、right 全为 2，写回的 1024 个元素均为 3。<a href="#TLOAD">TLOAD</a>
+· <a href="#TADD">TADD</a> · <a href="#TSTORE">TSTORE</a></p>
+<p>四个 PE 可以各自执行这个函数。假设三个 GM 数组各有 4096
+个元素，调用者已取得当前 PE 的编号 <code>pe</code>（0 至 3）。各 PE 调用
+<code>add32(out + 1024 * pe, left + 1024 * pe, right + 1024 * pe)</code>，便会写入四段不重叠的
+GM 输出。每个 PE 使用自己的 x、y 和 z。GM
+分块由调用者传入的指针决定。</p>
+<h2 id="ProgrammingModel--四个-pe-共同产生一个-shared-tile">四个 PE
+共同产生一个 Shared Tile</h2>
+<p>下面是设备函数体内的一段 Local→Shared 搬运代码。同一 core 的四个 PE
+执行到同一个 <code>TMOV&lt;15&gt;</code> 调用位置，各自持有已初始化的
+<code>local</code>（类型为 <code>Shape</code>）和编号 <code>pe</code>（0
+至 3）。四次提交写入同一轮的同一个 Shared 目标。</p>
+<pre class="cpp"><code>using Shape = Tile&lt;Location::Vec, uint64_t, 4, 16, BLayout::RowMajor, 4, 8&gt;;
+using Row = Tile&lt;Location::Vec, uint64_t, 1, 16, BLayout::RowMajor, 1, 8&gt;;
+
+TileWriter&lt;SharedTile&lt;Shape&gt;&gt; writer;
+TMOV&lt;15&gt;(writer.single&lt;Row&gt;(pe), local);
+auto shared = writer.finish();</code></pre>
+<p>每个 PE 提供自己 Local Tile 的第一行。一行占 16 个 uint64_t，即一个
+128 B CELL，其中前 8 个元素有效。<code>pe</code> 在这里用作目标 CELL
+偏移，因此 PE2 提供的 8 个值落在 Shared 结果第 2 行（从 0
+计数）。模板实参 15 选中四个
+PE，四个参与者在同一调用位置各提交一次。</p>
+<p>收齐参与者并满足覆盖条件后，这一轮写入的 Shared
+结果发布。先到达的参与者在该操作的 STOP
+处等待完成。<code>finish()</code> 返回句柄
+<code>shared</code>，指向这次协作产生的 Shared Tile。此后，参与 PE
+可以通过 Shared→Local 的 TMOV 读取已发布的结果，分别得到自己的 Local
+副本。具体参与掩码、发布时机和源目标形状按传输方向查询。<a
+href="#TMOV">TMOV</a> · <a href="#StorageBoundaries">Shared
+存储合同</a></p>
+<h2 id="ProgrammingModel--用-cube-计算矩阵乘">用 CUBE 计算矩阵乘</h2>
+<p>CUBE 执行矩阵乘。对于逻辑形状为 M×K 的 A 和 K×N 的 B，输出 D 为
+M×N，每个输出元素沿 K 维累加乘积。Local 输入分别用 Left 和 Right
+角色指定存储布局。下面的函数接收已经加载的四个输入块，将 K=32 分成两次
+K=16 的计算。每块 A 有 16 行 16 列，每块 B 有 16 行 8
+列，两次调用都计算结果中的同一组 16×8 个位置。</p>
+<pre class="cpp"><code>#include &lt;common/pto_tileop.hpp&gt;
+using namespace pto;
+using Left  = CubeTileM16&lt;float, 16, 16&gt;;
+using Right = CubeTileN8&lt;float, 16, 8&gt;;
+using Acc   = CubeAccumulatorM16&lt;float, 16, 8&gt;;
+
+void multiply(Acc &amp;result, Left &amp;a0, Right &amp;b0, Left &amp;a1, Right &amp;b1) {
+    Acc partial;
+    TMATMUL(partial, a0, b0, fixp::keep_acc().raw_acc());
+    TMATMUL_ACC(result, partial, a1, b1, fixp::keep_acc().acc_hint());
+}</code></pre>
+<p>第一笔计算得到 FP32 累加结果
+<code>partial = a0 × b0</code>，<code>raw_acc()</code>
+使它作为原始累加器输出。第二笔显式读取 partial，得到
+<code>result = partial + a1 × b1</code>。<code>acc_hint()</code>
+提示硬件可重用缓存中的累加值。若四块输入全为 1，每个输出位置先得到
+16，最终得到 32。最后一笔可按目标类型选择 FIXP 转换或激活。含 GM
+加载和写回的例子见 <a
+href="#TMATMUL_ACC">TMATMUL_ACC</a>，后处理组合见 <a
+href="#Options">矩阵 Options</a>。</p>
+<h3 id="ProgrammingModel--四个-pe-共同完成一次矩阵乘">四个 PE
+共同完成一次矩阵乘</h3>
+<p>读 <code>TMATMUL(d, a, b)</code> 时，先看 a、b 的声明。两个输入都是
+Local 时，每个执行调用的 PE 用自己的 A、B 计算自己的 D。B 使用
+SharedTile 时（A 可为 Local 或 Shared），该重载选择四 PE
+协作矩阵乘。调用者须让同一 core 的四个 PE 到达同一协作调用位置。</p>
+<p>取 M=64、N=8、K=32，计算 C=A×B。A 和 B 均为已发布的 Shared
+Tile，同一个 core 的四个 PE
+在同一协作调用位置执行下面的设备函数，使用同一组 Shared 输入身份。每个
+PE 提供自己的 Local 输出 d。</p>
+<pre class="cpp"><code>#include &lt;common/pto_tileop.hpp&gt;
+using namespace pto;
+namespace cooperative_matmul {
+using A = SharedTile&lt;SharedMatrixLeft&lt;__half, 64, 32, 64, 32&gt;&gt;;
+using B = SharedTile&lt;SharedMatrixRight&lt;__half, 8, 32, 8, 32&gt;&gt;;
+using D = CubeAccumulatorM16&lt;float, 16, 8&gt;;
+
+void product(D &amp;d, A &amp;a, B &amp;b) {
+    TMATMUL(d, a, b, fixp::keep_acc());
+}
+}</code></pre>
+<p>A 的有效形状为 64×32。B 的数学形状为
+K×N，在默认转置设置下，SharedMatrixRight 按 N×K 存储，因此其类型写为
+8×32。此重载从 Shared A 推导整个 core 的 groupM=64。四个 PE
+共同参加同一次矩阵操作，结果沿 M 维分配到各 PE 的 Local M16 输出。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>PE</th>
+<th>在完整 C 中的行号（从 0 计数）</th>
+<th>本 PE 的 d 有效形状</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PE0</td>
+<td>0～15</td>
+<td>16×8</td>
+</tr>
+<tr class="even">
+<td>PE1</td>
+<td>16～31</td>
+<td>16×8</td>
+</tr>
+<tr class="odd">
+<td>PE2</td>
+<td>32～47</td>
+<td>16×8</td>
+</tr>
+<tr class="even">
+<td>PE3</td>
+<td>48～63</td>
+<td>16×8</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个结果元素累加 32 项乘积。若 A/B 全为 1，四个 PE 各自得到 128
+个值为 32 的 FP32 元素。后续可由各 PE 使用 TSTORE 写入 C 对应的 GM
+行块；按连续行存储时，每块的起点为输出基址加 128×pe 个 float。Shared
+输入由前序加载或协作搬运发布，发布和就绪条件须在消费时满足，见 <a
+href="#StorageBoundaries">Shared 存储合同</a>。</p>
+<p>尾部 M=20 时，仍由四个 PE
+参加调用，使用动态有效行数的输出类型，四个输出的有效行数依次为
+16、4、0、0。零行参与者继续履行协作协议。完整类型及 Local A/Shared B
+的显式 groupM 重载见 <a href="#TMATMUL">TMATMUL</a>。</p>
+<p>在 LinxISA 汇编中，两种形式都从 BSTART.TMATMUL 开始。协作形式用 B.IOS
+绑定 Shared 矩阵输入，所有操作数绑定使用 PE_MASK=1111，B.DIM 的 LB0
+表示四个 PE 合计的 groupM。判断协作形式可直接看这个矩阵 bundle 中的
+B.IOS。<a
+href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/docs/block/execution/BSTART.TMATMUL.md#L83">LinxISA
+指令定义</a></p>
+<h2
+id="ProgrammingModel--从已有-tile-读一片把多个结果组装为一个-tile">从已有
+Tile 读一片，把多个结果组装为一个 Tile</h2>
+<p>SuperNPUBench 的 FP4 Attention kernel 在每轮 KV 循环中，把 softmax
+产生的 BF16 数据分成四个 32×32 片段。每片分别求量化 scale 并转换成
+FP4，后续矩阵乘使用组装完成的 FP4
+Tile。这里沿不同输出位置放置四个量化片段，每个位置由对应的生产操作写入一次。采用
+Reader/Writer 接口时，数据按下表流动。<a
+href="https://github.com/LinxISA/SuperNPUBench/blob/e64df9aecd0db9784cbfb5f3ad62e35ee30c3ad3/benchmark/one-level-arch/kernels/basic_op/fa/fa_mxfp4_opt.hpp#L315-L405">原
+kernel</a></p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th>数据位置和读取时机</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reader 选取输入片段</td>
+<td>从已完成的 BF16 Tile 借用片段。每片占 2048 B，四个起点依次为
+0、16、32、48 CELL。消费这份描述的操作读取片段数据。</td>
+</tr>
+<tr class="even">
+<td>量化并写入 Writer</td>
+<td>每片 FP4 结果占 512 B。最后的 TCVT 将结果直接写入目标的 0、4、8、12
+CELL 处。四次生产操作依次使用 first、middle、middle、last
+输出描述。</td>
+</tr>
+<tr class="odd">
+<td>交出 FP4 结果</td>
+<td>LAST 完成组装后，finish 返回完整的 FP4 Tile <code>p</code>。</td>
+</tr>
+<tr class="even">
+<td>压紧 scale</td>
+<td>四组 scale code 分别转换成 U32 Tile，经三次 TPACK 得到
+<code>packedScaleWords</code>，每个字内的字节顺序为
+group0、group1、group2、group3。</td>
+</tr>
+<tr class="odd">
+<td>取得 E8M0 scale Tile</td>
+<td>用 TSTORE_CUBE 将 <code>packedScaleWords</code> 的 128 B 存入 GM
+临时区，再用 TLOAD_CUBE 从同一地址按 E8M0 加载为有效形状 32×4 的
+<code>pScale</code>。这一步保留 scale 字节，并建立 TMATMUL_MX 所需的
+E8M0 Tile 描述。</td>
+</tr>
+<tr class="even">
+<td>计算 P×V</td>
+<td>TMATMUL_MX 读取 <code>p</code>、<code>pScale</code>，以及已加载的 V
+数据 <code>v</code> 和对应 scale
+<code>vScale</code>，产生本轮矩阵乘结果。</td>
+</tr>
+</tbody>
+</table></div>
+<p>分片偏移使用 128 B CELL，有效行列使用元素数。输入和输出 dtype
+不同时，两侧迭代器可以遍历相同数量的片段，每次按各自的物理容量推进。完整的显式调用和迭代器写法见<a
+href="https://github.com/LinxISA/Linx-TileOP-API/issues/340">该 kernel
+的接口迁移示例</a>。<a href="#Reader">Reader</a> · <a
+href="#Writer">Writer</a> · <a
+href="#FragmentGeometry">片段位置与范围</a></p>
 </article>
 <article id="Reader" data-title="Reader · 分片输入">
 <h1 id="Reader--tilereader">TileReader</h1><nav class="sections" aria-label="本页目录"><a href="#Reader--声明">声明</a><a href="#Reader--输入输出角色">输入输出角色</a><a href="#Reader--顺序迭代器">顺序迭代器</a><a href="#Reader--示例重读片段">示例：重读片段</a><a href="#Reader--动态有效形状">动态有效形状</a><a href="#Reader--单片容量">单片容量</a><a href="#Reader--输入类型解释">输入类型解释</a><a href="#Reader--支持的操作">支持的操作</a></nav>
@@ -1158,8 +1391,8 @@ CELL 偏移猜测 Part 形状。显式维度的合法性由 subview
 和消费操作检查，不额外要求与模板中的有效维度逐轴相等。物理容量、布局和迭代步长仍由
 Part 类型决定。</p>
 <h2 id="Reader--单片容量">单片容量</h2>
-<p>Part 的容量编码、范围和 Parent 边界统一见 <a
-href="#FragmentGeometry--%E5%8D%95%E7%89%87%E5%AE%B9%E9%87%8F">分片几何：单片容量</a>。</p>
+<p>偏移、Part 容量和有效行列的对应关系见<a
+href="#FragmentGeometry--%E8%AF%BB%E5%8F%96%E4%B8%80%E4%B8%AA%E7%89%87%E6%AE%B5">片段调用示例</a>。</p>
 <h2 id="Reader--输入类型解释">输入类型解释</h2>
 <p>对选出的 Local 数值片段调用 <a
 href="#CommonTypes--reinterpret_tile">reinterpret_tile</a>，可保留
@@ -1386,8 +1619,8 @@ WriterSizeCode 均来自相同 Part 物理容量。换成按目标选区的 Loca
 容量与偏移进入范围修饰；Parent 身份由 INIT 保存并供后续阶段及 finish
 使用。</p>
 <h2 id="Writer--单片容量">单片容量</h2>
-<p>Part 的容量编码、范围和 Parent 边界统一见 <a
-href="#FragmentGeometry--%E5%8D%95%E7%89%87%E5%AE%B9%E9%87%8F">分片几何：单片容量</a>。</p>
+<p>偏移、Part 容量和有效行列的对应关系见<a
+href="#FragmentGeometry--%E8%AF%BB%E5%8F%96%E4%B8%80%E4%B8%AA%E7%89%87%E6%AE%B5">片段调用示例</a>。</p>
 <h2 id="Writer--支持的操作">支持的操作</h2>
 <p>通过<a href="#variants--writer-%E8%BE%93%E5%87%BA">变体索引</a>查找使用 Writer
 的操作，再检查该页的重载及参数角色。</p>
@@ -1476,77 +1709,67 @@ CUBE_M16/M32 的 Numeric U8 或 PredicateCell 普通对象/Reader
 dtype。mask 与 index 的布局类和有效形状一致。RowMajor packed Predicate
 使用其独立位存储协议。Writer 和输出阶段描述均不能作为此协议的输入。</p>
 </article>
-<article id="FragmentGeometry" data-title="分片几何">
-<h1 id="FragmentGeometry--分片几何与局部坐标">分片几何与局部坐标</h1><nav class="sections" aria-label="本页目录"><a href="#FragmentGeometry--序列三角形和-local-索引">序列、三角形和 Local
-索引</a><a href="#FragmentGeometry--单片容量">单片容量</a></nav>
-<p>本页补充 Readable/Writable 协议。支持分片的算子将 Part
-作为本次操作的计算视图，不把 CELL
-偏移当作逻辑行列。调用者负责选择正确的片段；偏移必须满足 Reader/Writer
-的容量、布局和对齐合同。输入与输出分别推导物理容量，均不得越出
-Parent。</p>
+<article id="FragmentGeometry" data-title="片段位置与范围">
+<h1 id="FragmentGeometry--分片几何与局部坐标">Reader/Writer
+的片段位置与范围</h1><nav class="sections" aria-label="本页目录"><a href="#FragmentGeometry--读取一个片段">读取一个片段</a><a href="#FragmentGeometry--偏移范围与布局边界">偏移、范围与布局边界</a><a href="#FragmentGeometry--写入同一位置">写入同一位置</a><a href="#FragmentGeometry--单片容量">单片容量</a><a href="#FragmentGeometry--序列三角形和-local-索引">序列、三角形和 Local
+索引</a><a href="#FragmentGeometry--按操作查询片段约束">按操作查询片段约束</a></nav>
+<h2 id="FragmentGeometry--读取一个片段">读取一个片段</h2>
+<p><code>Parent</code> 是完整 Tile 的类型，<code>Part</code>
+是本次读取的片段类型。以下调用使用已完成且有效元素已定义的
+<code>parent</code>。</p>
+<pre class="cpp"><code>using namespace pto;
+using Parent = VecTileM32&lt;float, 32, 8&gt;; // 1024 B
+using Part   = VecTileM32&lt;float, 32, 2&gt;; // 256 B
+// parent 是调用者提供的 Parent 左值
+TileReader&lt;Parent&gt; reader(parent);
+auto tail = reader.read&lt;Part&gt;(6, 32, 1);</code></pre>
 <div class="table-wrap" tabindex="0"><table>
 <thead>
 <tr class="header">
-<th>算子族</th>
-<th>输入与输出 Part 的合同</th>
+<th>调用中的值</th>
+<th>含义</th>
+<th>本次读取</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>逐元素、标量</td>
-<td>相同计算几何，dtype 配对符合该算子；各输入可选不同 CELL 偏移</td>
+<td>6</td>
+<td>从 Parent 起点计数的 CELL 偏移，每个 CELL 为 128 B</td>
+<td>从字节偏移 768 开始</td>
 </tr>
 <tr class="even">
-<td>行归约</td>
-<td>输入 R×C，输出 R×1；仅归约选中片段的 C 列</td>
+<td>Part</td>
+<td>片段的 dtype、物理布局及容量</td>
+<td>M32 FP32，覆盖字节范围 [768, 1024)</td>
 </tr>
 <tr class="odd">
-<td>列归约</td>
-<td>输入 R×C，输出 1×C；仅归约选中片段的 R 行</td>
-</tr>
-<tr class="even">
-<td>ARG 归约</td>
-<td>返回片段内从 0 开始的元素索引；库不推导全 parent 坐标</td>
-</tr>
-<tr class="odd">
-<td>ROW 广播</td>
-<td>矩形 R×C 配广播源 R×Cb（Cb≥1），按 BroadcastByteOffset 选列，输出
-R×C</td>
-</tr>
-<tr class="even">
-<td>COL 广播</td>
-<td>矩形 R×C 配广播源 Rb×C（Rb≥1），读取第0行，输出 R×C</td>
-</tr>
-<tr class="odd">
-<td>TCVT</td>
-<td>输入/输出相同逻辑有效 R×C；各自按 dtype 推导物理容量和
-SizeCode，满足该布局的转换规则</td>
-</tr>
-<tr class="even">
-<td>TPERMUTE</td>
-<td>每个源表在 Part 内建立；U8
-索引按输出元素字节数扩展；不得索引选中表外的 parent 数据</td>
-</tr>
-<tr class="odd">
-<td>TSHUF</td>
-<td>lane/segment 从 Part 的第 0 行计，边界处理相对于 Part 有效区域；完整
-segment 和控制 word 映射须保留</td>
-</tr>
-<tr class="even">
-<td>TPACK / TUNPACK</td>
-<td>按 Part 内 raw-word 配对和选中字节有效范围校验；尾 word 与 U64
-配对条件见操作页；输出列数按目标 dtype 换算</td>
-</tr>
-<tr class="odd">
-<td>TGPR2T</td>
-<td>Writer Part 固定为 U8 M32 32×4 或 M16 16×8；无 Reader 输入</td>
+<td>32, 1</td>
+<td>本次片段的有效行数、列数，单位为元素</td>
+<td>物理形状为 32×2，有效形状为 32×1</td>
 </tr>
 </tbody>
 </table></div>
-<p>沿归约轴分片得到部分归约，finish
-只组装结果，不自动求和或合并极值。广播源和矩形源须由调用者选择匹配的逻辑区域，相同
-CELL
-偏移不保证逻辑对应。所有更严格的布局、dtype、固定形状和物理行对齐要求仍适用。</p>
+<h2 id="FragmentGeometry--偏移范围与布局边界">偏移、范围与布局边界</h2>
+<p>以 CELL 计数，起点加上 Part 的物理 CELL 数须小于等于 Parent 的 CELL
+数。上例的 Parent 占 8 个 CELL，Part 占 2 个。偏移 6 刚好满足
+<code>6 + 2 = 8</code>，偏移 7 会越界。将有效列数从 2 改为 1，片段仍占 2
+个 CELL。运行时偏移遵守相同的范围要求，计算区间时须避免整数溢出。</p>
+<p>布局还决定片段可以从哪些 CELL 开始。例如 M32 的 64 位元素用两个 CELL
+表示一列，片段的起点和跨度均须以两个 CELL 为单位。Reader 对 Parent
+的借用条件及省略有效维度时的取值见 <a href="#Reader">Reader</a>。</p>
+<h2 id="FragmentGeometry--写入同一位置">写入同一位置</h2>
+<p>对同类型的 Parent 和
+Part，<code>writer.first&lt;Part&gt;(6, 32, 1)</code> 选择相同的 256 B
+目的范围，并提供 32×1 的片段有效形状。将该描述传给支持 Writer
+输出的生产操作，首笔操作执行 INIT 并写入偏移 6
+处。本次计算的维度来源见生产操作页。后续写入和最终覆盖见 <a
+href="#Writer">Writer</a>。</p>
+<p>顺序遍历 <code>fragments&lt;Part&gt;(count)</code> 时，从 CELL 0
+开始，每次自增推进 Part 的物理 CELL 数。使用上例 Part
+时，连续四项的起点依次为 0、2、4、6。</p>
+<h2 id="FragmentGeometry--单片容量">单片容量</h2>
+<p>Part 的存储类别决定可用的容量编码。Local 和 Shared 的容量表见<a
+href="#CommonTypes--local-%E4%B8%8E-shared-%E5%88%86%E9%85%8D%E5%AE%B9%E9%87%8F">公共类型</a>。</p>
 <h2 id="FragmentGeometry--序列三角形和-local-索引">序列、三角形和 Local
 索引</h2>
 <p>TCI/TCI_2D/TCI_ROW/TCI_COL 的 r/c 从输出 Part 的 0 开始；每个片段的 s
@@ -1558,13 +1781,70 @@ Parent 的整体三角形。</p>
 内的行号；零初始化仅作用于本次目标 Part，不清除其他 Writer
 片段。重复目标检查作用于本次调用，Writer
 的各物理片段仍须互不重叠。索引不会因 CELL 偏移自动加减 Parent 行号。</p>
-<h2 id="FragmentGeometry--单片容量">单片容量</h2>
-<p>Reader 的 Part（B.SUBVIEW）和 Writer 的
-Part（B.ASSEMBLE）均使用以下单片容量范围：Local 为 SizeCode 1..10，即
-128 B～64 KiB；Shared 为 SizeCode 1..12，即 128 B～256
-KiB。容量按二次幂编码，且须满足该操作的布局和对齐要求。Local完整parent也受B.IOT的SizeCode
-1..10限制；Shared parent上限为256KiB。偏移加 Part 容量仍须落在 Parent
-内。</p>
+<h2 id="FragmentGeometry--按操作查询片段约束">按操作查询片段约束</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>算子族</th>
+<th>输入与输出 Part 的合同</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#ElementwiseRules">逐元素、标量</a></td>
+<td>相同计算几何，dtype 配对符合该算子；各输入可选不同 CELL 偏移</td>
+</tr>
+<tr class="even">
+<td><a href="#ReductionRules">行归约</a></td>
+<td>输入 R×C，输出 R×1；仅归约选中片段的 C 列</td>
+</tr>
+<tr class="odd">
+<td><a href="#ReductionRules">列归约</a></td>
+<td>输入 R×C，输出 1×C；仅归约选中片段的 R 行</td>
+</tr>
+<tr class="even">
+<td><a href="#ReductionRules">ARG 归约</a></td>
+<td>返回片段内从 0 开始的元素索引；库不推导全 parent 坐标</td>
+</tr>
+<tr class="odd">
+<td><a href="#BroadcastRules">ROW 广播</a></td>
+<td>矩形 R×C 配广播源 R×Cb（Cb≥1），按 BroadcastByteOffset 选列，输出
+R×C</td>
+</tr>
+<tr class="even">
+<td><a href="#BroadcastRules">COL 广播</a></td>
+<td>矩形 R×C 配广播源 Rb×C（Rb≥1），读取第0行，输出 R×C</td>
+</tr>
+<tr class="odd">
+<td><a href="#TCVT">TCVT</a></td>
+<td>输入/输出相同逻辑有效 R×C；各自按 dtype 推导物理容量和
+SizeCode，满足该布局的转换规则</td>
+</tr>
+<tr class="even">
+<td><a href="#TPERMUTE">TPERMUTE</a></td>
+<td>每个源表在 Part 内建立；U8
+索引按输出元素字节数扩展；不得索引选中表外的 parent 数据</td>
+</tr>
+<tr class="odd">
+<td><a href="#TSHUF">TSHUF</a></td>
+<td>lane/segment 从 Part 的第 0 行计，边界处理相对于 Part 有效区域；完整
+segment 和控制 word 映射须保留</td>
+</tr>
+<tr class="even">
+<td><a href="#TPACK">TPACK / TUNPACK</a></td>
+<td>按 Part 内 raw-word 配对和选中字节有效范围校验；尾 word 与 U64
+配对条件见操作页；输出列数按目标 dtype 换算</td>
+</tr>
+<tr class="odd">
+<td><a href="#TGPR2T">TGPR2T</a></td>
+<td>Writer Part 固定为 U8 M32 32×4 或 M16 16×8；无 Reader 输入</td>
+</tr>
+</tbody>
+</table></div>
+<p>沿归约轴分片得到部分归约，finish
+只组装结果，不自动求和或合并极值。广播源和矩形源须由调用者选择匹配的逻辑区域，相同
+CELL
+偏移不保证逻辑对应。所有更严格的布局、dtype、固定形状和物理行对齐要求仍适用。</p>
 </article>
 <article id="StorageBoundaries" data-title="存储与发布">
 <h1 id="StorageBoundaries--shared-与矩阵的存储合同">Shared
@@ -1694,7 +1974,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 </ul>
 </article>
 <article id="CommonTypes" data-title="公共类型">
-<h1 id="CommonTypes--公共类型与单位">公共类型与单位</h1><nav class="sections" aria-label="本页目录"><a href="#CommonTypes--tile">Tile</a><a href="#CommonTypes--reinterpret_tile">reinterpret_tile</a><a href="#CommonTypes--常用-cube-别名">常用 CUBE 别名</a><a href="#CommonTypes--shared-与-gm">Shared 与 GM</a><a href="#CommonTypes--单位padding-与掩码">单位、padding 与掩码</a><a href="#CommonTypes--readerwriter">Reader/Writer</a><a href="#CommonTypes--globalmemoryview">GlobalMemoryView</a><a href="#CommonTypes--计算视图类型查询">计算视图类型查询</a><a href="#CommonTypes--有效维度与输出元数据">有效维度与输出元数据</a><a href="#CommonTypes--gm-视图构造与子区域">GM 视图构造与子区域</a><a href="#CommonTypes--shared-操作数协议">Shared 操作数协议</a><a href="#CommonTypes--物理列覆写">物理列覆写</a></nav>
+<h1 id="CommonTypes--公共类型与单位">公共类型与单位</h1><nav class="sections" aria-label="本页目录"><a href="#CommonTypes--tile">Tile</a><a href="#CommonTypes--形状与容量">形状与容量</a><a href="#CommonTypes--类型与调用检查">类型与调用检查</a><a href="#CommonTypes--reinterpret_tile">reinterpret_tile</a><a href="#CommonTypes--常用-cube-别名">常用 CUBE 别名</a><a href="#CommonTypes--shared-与-gm">Shared 与 GM</a><a href="#CommonTypes--单位padding-与掩码">单位、padding 与掩码</a><a href="#CommonTypes--readerwriter">Reader/Writer</a><a href="#CommonTypes--globalmemoryview">GlobalMemoryView</a><a href="#CommonTypes--计算视图类型查询">计算视图类型查询</a><a href="#CommonTypes--有效维度与输出元数据">有效维度与输出元数据</a><a href="#CommonTypes--gm-视图构造与子区域">GM 视图构造与子区域</a><a href="#CommonTypes--shared-操作数协议">Shared 操作数协议</a><a href="#CommonTypes--物理列覆写">物理列覆写</a></nav>
 <p>公开入口 <code>&lt;common/pto_tileop.hpp&gt;</code>，命名空间
 <code>pto</code>。Tile 是编译器管理的 Tile 值及几何描述。本手册不为
 <code>tile[i]</code>、取 payload 地址或跨普通函数 ABI
@@ -1747,6 +2027,81 @@ struct Tile;</code></pre>
 </tr>
 </tbody>
 </table></div>
+<h2 id="CommonTypes--形状与容量">形状与容量</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>量</th>
+<th>来源</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>物理形状</td>
+<td>Rows、Cols 和布局。CUBE 的物理映射按 CELL 和布局推导</td>
+<td>确定元素位置和所需存储</td>
+</tr>
+<tr class="even">
+<td>有效形状</td>
+<td>静态有效维，或动态轴在对象中保存的值</td>
+<td>描述有效矩形。操作页规定本次计算取哪个操作数的维度</td>
+</tr>
+<tr class="odd">
+<td>分配容量</td>
+<td>根据元素类型、布局及物理形状选择可编码的容量</td>
+<td>确定 Tile 占用的存储字节数</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，以下 RowMajor FP32 类型采用允许非二次幂物理列数的形状规则。</p>
+<pre class="cpp"><code>using V = pto::Tile&lt;pto::Location::Vec, float, 85, 12,
+                    pto::BLayout::RowMajor, 80, 10&gt;;</code></pre>
+<p>每行存储 12 个 FP32，占 48 B。85 行共需 4080 B，分配容量为 4096
+B，容量尾部剩余 16 B。有效区有 80 行，每行 10
+个元素，相邻两行的起点仍相距 48 B。</p>
+<h3 id="CommonTypes--按布局查约束">按布局查约束</h3>
+<p>RowMajor 物理形状按以下规则匹配容量：</p>
+<ul>
+<li>二次幂物理列数按容量和 dtype
+推导完整物理行数，描述符的物理行数须与推导结果相符。</li>
+<li>FP32、FP16、BF16 及架构允许按行成对存储的 packed
+类型具有非二次幂物理列数路径，完整行存储须装入容量。各操作页进一步规定可用的类型配对。</li>
+<li>packed 类型按各行的存储单元分别取整。例如 17 个四位元素的一行占 9
+B；32 行占 288 B，选择 512 B 容量。</li>
+</ul>
+<p>CUBE 的物理几何按布局独立推导。M16/M32 使用其 CELL
+映射和容量确定物理行列；N8 使用对应矩阵角色的几何规则。参见 <a
+href="#LayoutRules">布局规则</a> 与 <a
+href="#MatrixRules">矩阵规则</a>。有效形状改变时，既有分配容量和物理映射保持不变。</p>
+<h3 id="CommonTypes--local-与-shared-分配容量">Local 与 Shared
+分配容量</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>存储</th>
+<th>单对象分配容量</th>
+<th>编码</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Local</td>
+<td>128 B～64 KiB</td>
+<td>B.IOT SizeCode 1..10</td>
+</tr>
+<tr class="even">
+<td>Shared</td>
+<td>128 B～256 KiB</td>
+<td>B.IOS SizeCode 1..12</td>
+</tr>
+</tbody>
+</table></div>
+<p>容量按二次幂选择。库根据
+dtype、布局和物理形状计算所需存储，向上选择至少 128 B
+的最小可用容量。例如需要 384 B 存储时选择 512
+B。单对象容量与同时存活对象占用的存储池总量分别受架构限制；运行时分配还须有足够资源。</p>
+<h3 id="CommonTypes--有效维度查询">有效维度查询</h3>
 <p>静态 Tile 默认构造只建立载体，不能视为已初始化。动态形状构造的
 <code>(valid_rows, valid_cols)</code>
 按行、列顺序；许多算子的维度实参反而是列、行，必须按声明使用。<code>GetValidRow()</code>
@@ -1755,6 +2110,72 @@ struct Tile;</code></pre>
 描述符，也不因硬件产生尾片而自动改变返回值；操作若更新库侧元数据，须在该操作页明确规定。payload
 的已定义范围由 producer
 的执行合同确定。修改有效区不改变物理布局或容量。</p>
+<h2 id="CommonTypes--类型与调用检查">类型与调用检查</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>检查对象</th>
+<th>应满足的条件</th>
+<th>查询位置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tile 类型</td>
+<td>物理维度为正；静态有效维在物理范围内；dtype
+与存储配置匹配；容量可编码</td>
+<td>本页及布局规则</td>
+</tr>
+<tr class="even">
+<td>操作数角色</td>
+<td>Local、Shared、Predicate、矩阵输入和累加器采用该参数接受的类型</td>
+<td>操作页的参数角色表</td>
+</tr>
+<tr class="odd">
+<td>操作组合</td>
+<td>dtype 配对、布局组合、源目标几何关系符合操作定义</td>
+<td>操作页“约束与默认值”</td>
+</tr>
+<tr class="even">
+<td>调用维度</td>
+<td>按操作选取默认来源；显式值满足计算区域及编码范围</td>
+<td>本页“有效维度与输出元数据”及操作页</td>
+</tr>
+<tr class="odd">
+<td>输入内容</td>
+<td>本次读取的元素已由 producer 定义，借用对象保持有效</td>
+<td><a href="#Reader">Reader</a>、<a
+href="#OperandRoles">操作数角色</a>及操作页</td>
+</tr>
+<tr class="even">
+<td>分片范围</td>
+<td>CELL 偏移、Part 容量、布局边界及 Parent 覆盖符合要求</td>
+<td><a href="#FragmentGeometry--%E5%81%8F%E7%A7%BB%E8%8C%83%E5%9B%B4%E4%B8%8E%E5%B8%83%E5%B1%80%E8%BE%B9%E7%95%8C">Reader/Writer
+的片段位置与范围</a>、<a href="#Writer">Writer</a></td>
+</tr>
+<tr class="odd">
+<td>GM 访问</td>
+<td>地址、跨度、步长、对齐和权限满足具体访问形式</td>
+<td><a href="#IndexedMemoryRules">索引访存</a>、<a
+href="#AtomicsRules">原子操作</a></td>
+</tr>
+<tr class="even">
+<td>Shared 使用</td>
+<td>参与 PE、generation 发布、就绪及同步条件成立</td>
+<td><a href="#StorageBoundaries">Shared 存储合同</a>及操作页</td>
+</tr>
+</tbody>
+</table></div>
+<p>编译期已知的类型与常量条件可在实例化时检查；运行时维度、偏移、地址及资源状态由调用者满足相应调用合同。具体操作的异常条件见相应操作页。</p>
+<p>Layout 与 SubLayout 共同描述存储。外层 ColMajor 与内层 RowMajor
+可组合为 boxed
+矩阵布局。查询操作支持情况时使用完整布局组合与操作数角色。行归约的普通
+RowMajor 结果使用物理单列；M16/M32 的结果按对应 CUBE 规则存储，见 <a
+href="#ReductionRules">归约规则</a>。</p>
+<p>容量和 RowMajor 形状依据：<a
+href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/docs/block/operands/B.IOT.md">B.IOT</a>、<a
+href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/docs/block/operands/B.IOS.md">B.IOS</a>、<a
+href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/asl/tile/model/shape/rows-columns.asl">物理行列规则</a>。</p>
 <h2 id="CommonTypes--reinterpret_tile">reinterpret_tile</h2>
 <p><code>reinterpret_tile</code> 创建借用输入视图，消费操作按 NewDType
 解释原始元素位。它保留 backing dtype、物理字节、布局、有效维度及 parent
@@ -1957,16 +2378,9 @@ href="#Predicate">Predicate</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>Local单PE完整Tile、Reader/Writer的Part及Local Writer
-parent容量均为128 B..64 KiB（SizeCode 1..10）。Shared完整对象及Part为128
-B..256 KiB（SizeCode 1..12）；均按二次幂编码，详见 <a
-href="#FragmentGeometry--%E5%8D%95%E7%89%87%E5%AE%B9%E9%87%8F">分片几何</a>。有效形状不决定分配容量；CUBE
-的物理映射可能使容量大于有效元素字节数。</p>
-<p>对于<a
-href="#TCVT--%E7%BA%A6%E6%9D%9F%E4%B8%8E%E9%BB%98%E8%AE%A4%E5%80%BC">TCVT允许的RowMajor非二次幂列数</a>，完整Tile的库容量选择为：每行按
-<code>ceil(Cols × 元素位宽 / 8)</code>
-字节存储，乘以Rows后向上取到至少128B的最小合法二次幂容量。Rows/Cols保留模板物理形状，容量空余字节不增加物理行数。这是库的容量选择规则，依据为该ISA
-profile允许存储量小于TSize；其他操作及Reader/Writer仍按各自合同检查。</p>
+<p>容量选择见<a
+href="#CommonTypes--形状与容量">形状与容量</a>，源和目标的转换约束见 <a
+href="#TCVT--%E7%BA%A6%E6%9D%9F%E4%B8%8E%E9%BB%98%E8%AE%A4%E5%80%BC">TCVT</a>。</p>
 <p>TmaPadValue 的枚举为 Zero=0、Max=1、Min=2、Null=3。具体操作对 Null
 和非有效区的 definedness 可以不同；索引 gather 及原子输出的 Null
 写已定义零位模式，不应推广到所有普通 load。输入 padding
@@ -3712,7 +4126,7 @@ Readable，但广播源必须保留其行/列语义。沿行切分 ROW
 操作时必须选取对应行的广播值；沿列切分时仍需要相同的每行值。COL
 操作相反。不能给所有参数同一个 CELL offset
 就假定选中了对应逻辑区域。分片各轴及坐标合同见 <a
-href="#FragmentGeometry">分片几何</a>。</p>
+href="#FragmentGeometry">Reader/Writer 的片段位置与范围</a>。</p>
 <h2 id="BroadcastRules--广播偏移">广播偏移</h2>
 <p>ROW
 族八个入口（TROWEXPAND、ADD、SUB、MUL、DIV、MAX、MIN、EXPDIF）均使用首个模板参数
@@ -3827,7 +4241,7 @@ dtype 不决定字段宽度。TPERMUTE/TSHUF 的局部表和行 segment 不因 R
 offset 自动变成全 parent 坐标。TGPR2T
 的固定输出几何也不能任意裁片。Local 输入和输出支持 Reader/Writer；上述
 shape/control 条件在各自 Part 上检查，详见 <a
-href="#FragmentGeometry">分片几何</a>。</p>
+href="#FragmentGeometry">Reader/Writer 的片段位置与范围</a>。</p>
 </article>
 <article id="TransportRules" data-title="传输规则">
 <h1
@@ -4635,7 +5049,8 @@ void reorder(Data &amp;gathered, Data &amp;scattered, Data &amp;x, Index &amp;ro
 <h2 id="IrregularRules--readerwriter">Reader/Writer</h2>
 <p>TCI/TTRI 只有 Writable 输出角色。TGATHER/TSCATTER 的输入为
 Readable、目标为 Writable；坐标、初始化及索引边界见 <a
-href="#FragmentGeometry--%E5%BA%8F%E5%88%97%E4%B8%89%E8%A7%92%E5%BD%A2%E5%92%8C-local-%E7%B4%A2%E5%BC%95">分片几何</a>。</p>
+href="#FragmentGeometry--%E5%BA%8F%E5%88%97%E4%B8%89%E8%A7%92%E5%BD%A2%E5%92%8C-local-%E7%B4%A2%E5%BC%95">Reader/Writer
+的片段位置与范围</a>。</p>
 <p>b64 CUBE 序列使用 M32 的双 CELL 映射；M16 支持 16/32 位序列。</p>
 </article>
 <article id="TABS" data-title="TABS">
@@ -4778,7 +5193,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TADD" data-title="TADD">
 <h1 id="TADD--tadd">TADD</h1><nav class="sections" aria-label="本页目录"><a href="#TADD--简介">简介</a><a href="#TADD--数学语义">数学语义</a><a href="#TADD--c-接口">C++ 接口</a><a href="#TADD--约束与默认值">约束与默认值</a><a href="#TADD--示例">示例</a><a href="#TADD--bundle-对照">Bundle 对照</a><a href="#TADD--参考">参考</a></nav>
@@ -5017,7 +5432,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TAND" data-title="TAND">
 <h1 id="TAND--tand">TAND</h1><nav class="sections" aria-label="本页目录"><a href="#TAND--简介">简介</a><a href="#TAND--数学语义">数学语义</a><a href="#TAND--c-接口">C++ 接口</a><a href="#TAND--约束与默认值">约束与默认值</a><a href="#TAND--示例">示例</a><a href="#TAND--bundle-对照">Bundle 对照</a><a href="#TAND--参考">参考</a></nav>
@@ -5283,7 +5698,7 @@ href="#OperandRoles">操作数协议</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TDIV" data-title="TDIV">
 <h1 id="TDIV--tdiv">TDIV</h1><nav class="sections" aria-label="本页目录"><a href="#TDIV--简介">简介</a><a href="#TDIV--数学语义">数学语义</a><a href="#TDIV--c-接口">C++ 接口</a><a href="#TDIV--约束与默认值">约束与默认值</a><a href="#TDIV--示例">示例</a><a href="#TDIV--bundle-对照">Bundle 对照</a><a href="#TDIV--参考">参考</a></nav>
@@ -5462,7 +5877,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TEXP" data-title="TEXP">
 <h1 id="TEXP--texp">TEXP</h1><nav class="sections" aria-label="本页目录"><a href="#TEXP--简介">简介</a><a href="#TEXP--数学语义">数学语义</a><a href="#TEXP--c-接口">C++ 接口</a><a href="#TEXP--约束与默认值">约束与默认值</a><a href="#TEXP--示例">示例</a><a href="#TEXP--bundle-对照">Bundle 对照</a><a href="#TEXP--参考">参考</a></nav>
@@ -5604,7 +6019,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TEXPDIF" data-title="TEXPDIF">
 <h1 id="TEXPDIF--texpdif">TEXPDIF</h1><nav class="sections" aria-label="本页目录"><a href="#TEXPDIF--简介">简介</a><a href="#TEXPDIF--数学语义">数学语义</a><a href="#TEXPDIF--c-接口">C++ 接口</a><a href="#TEXPDIF--约束与默认值">约束与默认值</a><a href="#TEXPDIF--示例">示例</a><a href="#TEXPDIF--bundle-对照">Bundle 对照</a><a href="#TEXPDIF--参考">参考</a></nav>
@@ -5764,7 +6179,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TFMA" data-title="TFMA">
 <h1 id="TFMA--tfma">TFMA</h1><nav class="sections" aria-label="本页目录"><a href="#TFMA--简介">简介</a><a href="#TFMA--数学语义">数学语义</a><a href="#TFMA--c-接口">C++ 接口</a><a href="#TFMA--约束与默认值">约束与默认值</a><a href="#TFMA--示例">示例</a><a href="#TFMA--bundle-对照">Bundle 对照</a><a href="#TFMA--参考">参考</a></nav>
@@ -5942,7 +6357,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TLOG" data-title="TLOG">
 <h1 id="TLOG--tlog">TLOG</h1><nav class="sections" aria-label="本页目录"><a href="#TLOG--简介">简介</a><a href="#TLOG--数学语义">数学语义</a><a href="#TLOG--c-接口">C++ 接口</a><a href="#TLOG--约束与默认值">约束与默认值</a><a href="#TLOG--示例">示例</a><a href="#TLOG--bundle-对照">Bundle 对照</a><a href="#TLOG--参考">参考</a></nav>
@@ -6084,7 +6499,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMAX" data-title="TMAX">
 <h1 id="TMAX--tmax">TMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TMAX--简介">简介</a><a href="#TMAX--数学语义">数学语义</a><a href="#TMAX--c-接口">C++ 接口</a><a href="#TMAX--约束与默认值">约束与默认值</a><a href="#TMAX--示例">示例</a><a href="#TMAX--bundle-对照">Bundle 对照</a><a href="#TMAX--参考">参考</a></nav>
@@ -6264,7 +6679,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMIN" data-title="TMIN">
 <h1 id="TMIN--tmin">TMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TMIN--简介">简介</a><a href="#TMIN--数学语义">数学语义</a><a href="#TMIN--c-接口">C++ 接口</a><a href="#TMIN--约束与默认值">约束与默认值</a><a href="#TMIN--示例">示例</a><a href="#TMIN--bundle-对照">Bundle 对照</a><a href="#TMIN--参考">参考</a></nav>
@@ -6444,7 +6859,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMUL" data-title="TMUL">
 <h1 id="TMUL--tmul">TMUL</h1><nav class="sections" aria-label="本页目录"><a href="#TMUL--简介">简介</a><a href="#TMUL--数学语义">数学语义</a><a href="#TMUL--c-接口">C++ 接口</a><a href="#TMUL--约束与默认值">约束与默认值</a><a href="#TMUL--示例">示例</a><a href="#TMUL--bundle-对照">Bundle 对照</a><a href="#TMUL--参考">参考</a></nav>
@@ -6623,7 +7038,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TNEG" data-title="TNEG">
 <h1 id="TNEG--tneg">TNEG</h1><nav class="sections" aria-label="本页目录"><a href="#TNEG--简介">简介</a><a href="#TNEG--数学语义">数学语义</a><a href="#TNEG--c-接口">C++ 接口</a><a href="#TNEG--约束与默认值">约束与默认值</a><a href="#TNEG--示例">示例</a><a href="#TNEG--bundle-对照">Bundle 对照</a><a href="#TNEG--参考">参考</a></nav>
@@ -6765,7 +7180,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TNOT" data-title="TNOT">
 <h1 id="TNOT--tnot">TNOT</h1><nav class="sections" aria-label="本页目录"><a href="#TNOT--简介">简介</a><a href="#TNOT--数学语义">数学语义</a><a href="#TNOT--c-接口">C++ 接口</a><a href="#TNOT--约束与默认值">约束与默认值</a><a href="#TNOT--示例">示例</a><a href="#TNOT--bundle-对照">Bundle 对照</a><a href="#TNOT--参考">参考</a></nav>
@@ -6907,7 +7322,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TOR" data-title="TOR">
 <h1 id="TOR--tor">TOR</h1><nav class="sections" aria-label="本页目录"><a href="#TOR--简介">简介</a><a href="#TOR--数学语义">数学语义</a><a href="#TOR--c-接口">C++ 接口</a><a href="#TOR--约束与默认值">约束与默认值</a><a href="#TOR--示例">示例</a><a href="#TOR--bundle-对照">Bundle 对照</a><a href="#TOR--参考">参考</a></nav>
@@ -7173,7 +7588,7 @@ href="#OperandRoles">操作数协议</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TRECIP" data-title="TRECIP">
 <h1 id="TRECIP--trecip">TRECIP</h1><nav class="sections" aria-label="本页目录"><a href="#TRECIP--简介">简介</a><a href="#TRECIP--数学语义">数学语义</a><a href="#TRECIP--c-接口">C++ 接口</a><a href="#TRECIP--约束与默认值">约束与默认值</a><a href="#TRECIP--示例">示例</a><a href="#TRECIP--bundle-对照">Bundle 对照</a><a href="#TRECIP--参考">参考</a></nav>
@@ -7315,7 +7730,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TRELU" data-title="TRELU">
 <h1 id="TRELU--trelu">TRELU</h1><nav class="sections" aria-label="本页目录"><a href="#TRELU--简介">简介</a><a href="#TRELU--数学语义">数学语义</a><a href="#TRELU--c-接口">C++ 接口</a><a href="#TRELU--约束与默认值">约束与默认值</a><a href="#TRELU--示例">示例</a><a href="#TRELU--bundle-对照">Bundle 对照</a><a href="#TRELU--参考">参考</a></nav>
@@ -7457,7 +7872,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TREM" data-title="TREM">
 <h1 id="TREM--trem">TREM</h1><nav class="sections" aria-label="本页目录"><a href="#TREM--简介">简介</a><a href="#TREM--数学语义">数学语义</a><a href="#TREM--c-接口">C++ 接口</a><a href="#TREM--约束与默认值">约束与默认值</a><a href="#TREM--示例">示例</a><a href="#TREM--bundle-对照">Bundle 对照</a><a href="#TREM--参考">参考</a></nav>
@@ -7618,7 +8033,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TRSQRT" data-title="TRSQRT">
 <h1 id="TRSQRT--trsqrt">TRSQRT</h1><nav class="sections" aria-label="本页目录"><a href="#TRSQRT--简介">简介</a><a href="#TRSQRT--数学语义">数学语义</a><a href="#TRSQRT--c-接口">C++ 接口</a><a href="#TRSQRT--约束与默认值">约束与默认值</a><a href="#TRSQRT--示例">示例</a><a href="#TRSQRT--bundle-对照">Bundle 对照</a><a href="#TRSQRT--参考">参考</a></nav>
@@ -7760,7 +8175,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSEL" data-title="TSEL">
 <h1 id="TSEL--tsel">TSEL</h1><nav class="sections" aria-label="本页目录"><a href="#TSEL--简介">简介</a><a href="#TSEL--数学语义">数学语义</a><a href="#TSEL--c-接口">C++ 接口</a><a href="#TSEL--约束与默认值">约束与默认值</a><a href="#TSEL--示例">示例</a><a href="#TSEL--bundle-对照">Bundle 对照</a><a href="#TSEL--参考">参考</a></nav>
@@ -8061,7 +8476,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSHL" data-title="TSHL">
 <h1 id="TSHL--tshl">TSHL</h1><nav class="sections" aria-label="本页目录"><a href="#TSHL--简介">简介</a><a href="#TSHL--数学语义">数学语义</a><a href="#TSHL--c-接口">C++ 接口</a><a href="#TSHL--约束与默认值">约束与默认值</a><a href="#TSHL--示例">示例</a><a href="#TSHL--bundle-对照">Bundle 对照</a><a href="#TSHL--参考">参考</a></nav>
@@ -8240,7 +8655,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSHR" data-title="TSHR">
 <h1 id="TSHR--tshr">TSHR</h1><nav class="sections" aria-label="本页目录"><a href="#TSHR--简介">简介</a><a href="#TSHR--数学语义">数学语义</a><a href="#TSHR--c-接口">C++ 接口</a><a href="#TSHR--约束与默认值">约束与默认值</a><a href="#TSHR--示例">示例</a><a href="#TSHR--bundle-对照">Bundle 对照</a><a href="#TSHR--参考">参考</a></nav>
@@ -8419,7 +8834,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSQRT" data-title="TSQRT">
 <h1 id="TSQRT--tsqrt">TSQRT</h1><nav class="sections" aria-label="本页目录"><a href="#TSQRT--简介">简介</a><a href="#TSQRT--数学语义">数学语义</a><a href="#TSQRT--c-接口">C++ 接口</a><a href="#TSQRT--约束与默认值">约束与默认值</a><a href="#TSQRT--示例">示例</a><a href="#TSQRT--bundle-对照">Bundle 对照</a><a href="#TSQRT--参考">参考</a></nav>
@@ -8561,7 +8976,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSUB" data-title="TSUB">
 <h1 id="TSUB--tsub">TSUB</h1><nav class="sections" aria-label="本页目录"><a href="#TSUB--简介">简介</a><a href="#TSUB--数学语义">数学语义</a><a href="#TSUB--c-接口">C++ 接口</a><a href="#TSUB--约束与默认值">约束与默认值</a><a href="#TSUB--示例">示例</a><a href="#TSUB--bundle-对照">Bundle 对照</a><a href="#TSUB--参考">参考</a></nav>
@@ -8740,7 +9155,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TXOR" data-title="TXOR">
 <h1 id="TXOR--txor">TXOR</h1><nav class="sections" aria-label="本页目录"><a href="#TXOR--简介">简介</a><a href="#TXOR--数学语义">数学语义</a><a href="#TXOR--c-接口">C++ 接口</a><a href="#TXOR--约束与默认值">约束与默认值</a><a href="#TXOR--示例">示例</a><a href="#TXOR--bundle-对照">Bundle 对照</a><a href="#TXOR--参考">参考</a></nav>
@@ -9006,7 +9421,7 @@ href="#OperandRoles">操作数协议</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TADDS" data-title="TADDS">
 <h1 id="TADDS--tadds">TADDS</h1><nav class="sections" aria-label="本页目录"><a href="#TADDS--简介">简介</a><a href="#TADDS--数学语义">数学语义</a><a href="#TADDS--c-接口">C++ 接口</a><a href="#TADDS--约束与默认值">约束与默认值</a><a href="#TADDS--示例">示例</a><a href="#TADDS--bundle-对照">Bundle 对照</a><a href="#TADDS--参考">参考</a></nav>
@@ -9152,7 +9567,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TANDS" data-title="TANDS">
 <h1 id="TANDS--tands">TANDS</h1><nav class="sections" aria-label="本页目录"><a href="#TANDS--简介">简介</a><a href="#TANDS--数学语义">数学语义</a><a href="#TANDS--c-接口">C++ 接口</a><a href="#TANDS--约束与默认值">约束与默认值</a><a href="#TANDS--示例">示例</a><a href="#TANDS--bundle-对照">Bundle 对照</a><a href="#TANDS--参考">参考</a></nav>
@@ -9299,7 +9714,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TDIVS" data-title="TDIVS">
 <h1 id="TDIVS--tdivs">TDIVS</h1><nav class="sections" aria-label="本页目录"><a href="#TDIVS--简介">简介</a><a href="#TDIVS--数学语义">数学语义</a><a href="#TDIVS--c-接口">C++ 接口</a><a href="#TDIVS--约束与默认值">约束与默认值</a><a href="#TDIVS--示例">示例</a><a href="#TDIVS--bundle-对照">Bundle 对照</a><a href="#TDIVS--参考">参考</a></nav>
@@ -9445,7 +9860,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TEXPANDS" data-title="TEXPANDS">
 <h1 id="TEXPANDS--texpands">TEXPANDS</h1><nav class="sections" aria-label="本页目录"><a href="#TEXPANDS--简介">简介</a><a href="#TEXPANDS--数学语义">数学语义</a><a href="#TEXPANDS--c-接口">C++ 接口</a><a href="#TEXPANDS--约束与默认值">约束与默认值</a><a href="#TEXPANDS--示例">示例</a><a href="#TEXPANDS--bundle-对照">Bundle 对照</a><a href="#TEXPANDS--参考">参考</a></nav>
@@ -9590,7 +10005,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMAXS" data-title="TMAXS">
 <h1 id="TMAXS--tmaxs">TMAXS</h1><nav class="sections" aria-label="本页目录"><a href="#TMAXS--简介">简介</a><a href="#TMAXS--数学语义">数学语义</a><a href="#TMAXS--c-接口">C++ 接口</a><a href="#TMAXS--约束与默认值">约束与默认值</a><a href="#TMAXS--示例">示例</a><a href="#TMAXS--bundle-对照">Bundle 对照</a><a href="#TMAXS--参考">参考</a></nav>
@@ -9737,7 +10152,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMINS" data-title="TMINS">
 <h1 id="TMINS--tmins">TMINS</h1><nav class="sections" aria-label="本页目录"><a href="#TMINS--简介">简介</a><a href="#TMINS--数学语义">数学语义</a><a href="#TMINS--c-接口">C++ 接口</a><a href="#TMINS--约束与默认值">约束与默认值</a><a href="#TMINS--示例">示例</a><a href="#TMINS--bundle-对照">Bundle 对照</a><a href="#TMINS--参考">参考</a></nav>
@@ -9884,7 +10299,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMULS" data-title="TMULS">
 <h1 id="TMULS--tmuls">TMULS</h1><nav class="sections" aria-label="本页目录"><a href="#TMULS--简介">简介</a><a href="#TMULS--数学语义">数学语义</a><a href="#TMULS--c-接口">C++ 接口</a><a href="#TMULS--约束与默认值">约束与默认值</a><a href="#TMULS--示例">示例</a><a href="#TMULS--bundle-对照">Bundle 对照</a><a href="#TMULS--参考">参考</a></nav>
@@ -10030,7 +10445,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TORS" data-title="TORS">
 <h1 id="TORS--tors">TORS</h1><nav class="sections" aria-label="本页目录"><a href="#TORS--简介">简介</a><a href="#TORS--数学语义">数学语义</a><a href="#TORS--c-接口">C++ 接口</a><a href="#TORS--约束与默认值">约束与默认值</a><a href="#TORS--示例">示例</a><a href="#TORS--bundle-对照">Bundle 对照</a><a href="#TORS--参考">参考</a></nav>
@@ -10177,7 +10592,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TREMS" data-title="TREMS">
 <h1 id="TREMS--trems">TREMS</h1><nav class="sections" aria-label="本页目录"><a href="#TREMS--简介">简介</a><a href="#TREMS--数学语义">数学语义</a><a href="#TREMS--c-接口">C++ 接口</a><a href="#TREMS--约束与默认值">约束与默认值</a><a href="#TREMS--示例">示例</a><a href="#TREMS--bundle-对照">Bundle 对照</a><a href="#TREMS--参考">参考</a></nav>
@@ -10326,7 +10741,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSELS" data-title="TSELS">
 <h1 id="TSELS--tsels">TSELS</h1><nav class="sections" aria-label="本页目录"><a href="#TSELS--简介">简介</a><a href="#TSELS--数学语义">数学语义</a><a href="#TSELS--c-接口">C++ 接口</a><a href="#TSELS--约束与默认值">约束与默认值</a><a href="#TSELS--示例">示例</a><a href="#TSELS--bundle-对照">Bundle 对照</a><a href="#TSELS--参考">参考</a></nav>
@@ -10508,7 +10923,7 @@ href="#Predicate">Predicate</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSHLS" data-title="TSHLS">
 <h1 id="TSHLS--tshls">TSHLS</h1><nav class="sections" aria-label="本页目录"><a href="#TSHLS--简介">简介</a><a href="#TSHLS--数学语义">数学语义</a><a href="#TSHLS--c-接口">C++ 接口</a><a href="#TSHLS--约束与默认值">约束与默认值</a><a href="#TSHLS--示例">示例</a><a href="#TSHLS--bundle-对照">Bundle 对照</a><a href="#TSHLS--参考">参考</a></nav>
@@ -10654,7 +11069,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSHRS" data-title="TSHRS">
 <h1 id="TSHRS--tshrs">TSHRS</h1><nav class="sections" aria-label="本页目录"><a href="#TSHRS--简介">简介</a><a href="#TSHRS--数学语义">数学语义</a><a href="#TSHRS--c-接口">C++ 接口</a><a href="#TSHRS--约束与默认值">约束与默认值</a><a href="#TSHRS--示例">示例</a><a href="#TSHRS--bundle-对照">Bundle 对照</a><a href="#TSHRS--参考">参考</a></nav>
@@ -10800,7 +11215,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSUBS" data-title="TSUBS">
 <h1 id="TSUBS--tsubs">TSUBS</h1><nav class="sections" aria-label="本页目录"><a href="#TSUBS--简介">简介</a><a href="#TSUBS--数学语义">数学语义</a><a href="#TSUBS--c-接口">C++ 接口</a><a href="#TSUBS--约束与默认值">约束与默认值</a><a href="#TSUBS--示例">示例</a><a href="#TSUBS--bundle-对照">Bundle 对照</a><a href="#TSUBS--参考">参考</a></nav>
@@ -10946,7 +11361,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TXORS" data-title="TXORS">
 <h1 id="TXORS--txors">TXORS</h1><nav class="sections" aria-label="本页目录"><a href="#TXORS--简介">简介</a><a href="#TXORS--数学语义">数学语义</a><a href="#TXORS--c-接口">C++ 接口</a><a href="#TXORS--约束与默认值">约束与默认值</a><a href="#TXORS--示例">示例</a><a href="#TXORS--bundle-对照">Bundle 对照</a><a href="#TXORS--参考">参考</a></nav>
@@ -11093,7 +11508,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLARGMAX" data-title="TCOLARGMAX">
 <h1 id="TCOLARGMAX--tcolargmax">TCOLARGMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLARGMAX--简介">简介</a><a href="#TCOLARGMAX--数学语义">数学语义</a><a href="#TCOLARGMAX--c-接口">C++ 接口</a><a href="#TCOLARGMAX--约束与默认值">约束与默认值</a><a href="#TCOLARGMAX--示例">示例</a><a href="#TCOLARGMAX--bundle-对照">Bundle 对照</a><a href="#TCOLARGMAX--参考">参考</a></nav>
@@ -11234,7 +11649,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLARGMIN" data-title="TCOLARGMIN">
 <h1 id="TCOLARGMIN--tcolargmin">TCOLARGMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLARGMIN--简介">简介</a><a href="#TCOLARGMIN--数学语义">数学语义</a><a href="#TCOLARGMIN--c-接口">C++ 接口</a><a href="#TCOLARGMIN--约束与默认值">约束与默认值</a><a href="#TCOLARGMIN--示例">示例</a><a href="#TCOLARGMIN--bundle-对照">Bundle 对照</a><a href="#TCOLARGMIN--参考">参考</a></nav>
@@ -11375,7 +11790,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLMAX" data-title="TCOLMAX">
 <h1 id="TCOLMAX--tcolmax">TCOLMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLMAX--简介">简介</a><a href="#TCOLMAX--数学语义">数学语义</a><a href="#TCOLMAX--c-接口">C++ 接口</a><a href="#TCOLMAX--约束与默认值">约束与默认值</a><a href="#TCOLMAX--示例">示例</a><a href="#TCOLMAX--bundle-对照">Bundle 对照</a><a href="#TCOLMAX--参考">参考</a></nav>
@@ -11515,7 +11930,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLMIN" data-title="TCOLMIN">
 <h1 id="TCOLMIN--tcolmin">TCOLMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLMIN--简介">简介</a><a href="#TCOLMIN--数学语义">数学语义</a><a href="#TCOLMIN--c-接口">C++ 接口</a><a href="#TCOLMIN--约束与默认值">约束与默认值</a><a href="#TCOLMIN--示例">示例</a><a href="#TCOLMIN--bundle-对照">Bundle 对照</a><a href="#TCOLMIN--参考">参考</a></nav>
@@ -11655,7 +12070,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLPROD" data-title="TCOLPROD">
 <h1 id="TCOLPROD--tcolprod">TCOLPROD</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLPROD--简介">简介</a><a href="#TCOLPROD--数学语义">数学语义</a><a href="#TCOLPROD--c-接口">C++ 接口</a><a href="#TCOLPROD--约束与默认值">约束与默认值</a><a href="#TCOLPROD--示例">示例</a><a href="#TCOLPROD--bundle-对照">Bundle 对照</a><a href="#TCOLPROD--参考">参考</a></nav>
@@ -11795,7 +12210,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLSUM" data-title="TCOLSUM">
 <h1 id="TCOLSUM--tcolsum">TCOLSUM</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLSUM--简介">简介</a><a href="#TCOLSUM--数学语义">数学语义</a><a href="#TCOLSUM--c-接口">C++ 接口</a><a href="#TCOLSUM--约束与默认值">约束与默认值</a><a href="#TCOLSUM--示例">示例</a><a href="#TCOLSUM--bundle-对照">Bundle 对照</a><a href="#TCOLSUM--参考">参考</a></nav>
@@ -11935,7 +12350,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWARGMAX" data-title="TROWARGMAX">
 <h1 id="TROWARGMAX--trowargmax">TROWARGMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TROWARGMAX--简介">简介</a><a href="#TROWARGMAX--数学语义">数学语义</a><a href="#TROWARGMAX--c-接口">C++ 接口</a><a href="#TROWARGMAX--约束与默认值">约束与默认值</a><a href="#TROWARGMAX--示例">示例</a><a href="#TROWARGMAX--bundle-对照">Bundle 对照</a><a href="#TROWARGMAX--参考">参考</a></nav>
@@ -12076,7 +12491,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWARGMIN" data-title="TROWARGMIN">
 <h1 id="TROWARGMIN--trowargmin">TROWARGMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TROWARGMIN--简介">简介</a><a href="#TROWARGMIN--数学语义">数学语义</a><a href="#TROWARGMIN--c-接口">C++ 接口</a><a href="#TROWARGMIN--约束与默认值">约束与默认值</a><a href="#TROWARGMIN--示例">示例</a><a href="#TROWARGMIN--bundle-对照">Bundle 对照</a><a href="#TROWARGMIN--参考">参考</a></nav>
@@ -12217,7 +12632,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWMAX" data-title="TROWMAX">
 <h1 id="TROWMAX--trowmax">TROWMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TROWMAX--简介">简介</a><a href="#TROWMAX--数学语义">数学语义</a><a href="#TROWMAX--c-接口">C++ 接口</a><a href="#TROWMAX--约束与默认值">约束与默认值</a><a href="#TROWMAX--示例">示例</a><a href="#TROWMAX--bundle-对照">Bundle 对照</a><a href="#TROWMAX--参考">参考</a></nav>
@@ -12357,7 +12772,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWMIN" data-title="TROWMIN">
 <h1 id="TROWMIN--trowmin">TROWMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TROWMIN--简介">简介</a><a href="#TROWMIN--数学语义">数学语义</a><a href="#TROWMIN--c-接口">C++ 接口</a><a href="#TROWMIN--约束与默认值">约束与默认值</a><a href="#TROWMIN--示例">示例</a><a href="#TROWMIN--bundle-对照">Bundle 对照</a><a href="#TROWMIN--参考">参考</a></nav>
@@ -12497,7 +12912,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWPROD" data-title="TROWPROD">
 <h1 id="TROWPROD--trowprod">TROWPROD</h1><nav class="sections" aria-label="本页目录"><a href="#TROWPROD--简介">简介</a><a href="#TROWPROD--数学语义">数学语义</a><a href="#TROWPROD--c-接口">C++ 接口</a><a href="#TROWPROD--约束与默认值">约束与默认值</a><a href="#TROWPROD--示例">示例</a><a href="#TROWPROD--bundle-对照">Bundle 对照</a><a href="#TROWPROD--参考">参考</a></nav>
@@ -12637,7 +13052,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWSUM" data-title="TROWSUM">
 <h1 id="TROWSUM--trowsum">TROWSUM</h1><nav class="sections" aria-label="本页目录"><a href="#TROWSUM--简介">简介</a><a href="#TROWSUM--数学语义">数学语义</a><a href="#TROWSUM--c-接口">C++ 接口</a><a href="#TROWSUM--约束与默认值">约束与默认值</a><a href="#TROWSUM--示例">示例</a><a href="#TROWSUM--bundle-对照">Bundle 对照</a><a href="#TROWSUM--参考">参考</a></nav>
@@ -12830,7 +13245,7 @@ WriterSizeCode、CELL 偏移及阶段。按操作选择实际计算维度；Shar
 href="#TLOAD">TLOAD</a>、<a
 href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b33917674c9a381903dcf/docs/reader-writer-design/LinxISA/TileReaderWriterDesign.md">Reader/Writer</a>。</p>
 <p><strong>分片坐标与形状：</strong> <a
-href="#FragmentGeometry">分片几何合同</a>。</p>
+href="#FragmentGeometry">Reader/Writer 的片段位置与范围</a>。</p>
 <p>依据：<a
 href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/asl/tile/reduce-and-expand/row-reduction/TROWSUM.asl">TROWSUM
 指令合同</a>（类型、形状、顺序、异常及数值状态）；C++
@@ -12838,7 +13253,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLEXPAND" data-title="TCOLEXPAND">
 <h1 id="TCOLEXPAND--tcolexpand">TCOLEXPAND</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPAND--简介">简介</a><a href="#TCOLEXPAND--数学语义">数学语义</a><a href="#TCOLEXPAND--c-接口">C++ 接口</a><a href="#TCOLEXPAND--约束与默认值">约束与默认值</a><a href="#TCOLEXPAND--示例">示例</a><a href="#TCOLEXPAND--bundle-对照">Bundle 对照</a><a href="#TCOLEXPAND--参考">参考</a></nav>
@@ -12979,7 +13394,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLEXPANDADD" data-title="TCOLEXPANDADD">
 <h1 id="TCOLEXPANDADD--tcolexpandadd">TCOLEXPANDADD</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDADD--简介">简介</a><a href="#TCOLEXPANDADD--数学语义">数学语义</a><a href="#TCOLEXPANDADD--c-接口">C++ 接口</a><a href="#TCOLEXPANDADD--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDADD--示例">示例</a><a href="#TCOLEXPANDADD--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDADD--参考">参考</a></nav>
@@ -13139,7 +13554,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLEXPANDDIV" data-title="TCOLEXPANDDIV">
 <h1 id="TCOLEXPANDDIV--tcolexpanddiv">TCOLEXPANDDIV</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDDIV--简介">简介</a><a href="#TCOLEXPANDDIV--数学语义">数学语义</a><a href="#TCOLEXPANDDIV--c-接口">C++ 接口</a><a href="#TCOLEXPANDDIV--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDDIV--示例">示例</a><a href="#TCOLEXPANDDIV--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDDIV--参考">参考</a></nav>
@@ -13299,7 +13714,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLEXPANDEXPDIF" data-title="TCOLEXPANDEXPDIF">
 <h1 id="TCOLEXPANDEXPDIF--tcolexpandexpdif">TCOLEXPANDEXPDIF</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDEXPDIF--简介">简介</a><a href="#TCOLEXPANDEXPDIF--数学语义">数学语义</a><a href="#TCOLEXPANDEXPDIF--c-接口">C++ 接口</a><a href="#TCOLEXPANDEXPDIF--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDEXPDIF--示例">示例</a><a href="#TCOLEXPANDEXPDIF--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDEXPDIF--参考">参考</a></nav>
@@ -13461,7 +13876,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLEXPANDMAX" data-title="TCOLEXPANDMAX">
 <h1 id="TCOLEXPANDMAX--tcolexpandmax">TCOLEXPANDMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDMAX--简介">简介</a><a href="#TCOLEXPANDMAX--数学语义">数学语义</a><a href="#TCOLEXPANDMAX--c-接口">C++ 接口</a><a href="#TCOLEXPANDMAX--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDMAX--示例">示例</a><a href="#TCOLEXPANDMAX--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDMAX--参考">参考</a></nav>
@@ -13621,7 +14036,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLEXPANDMIN" data-title="TCOLEXPANDMIN">
 <h1 id="TCOLEXPANDMIN--tcolexpandmin">TCOLEXPANDMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDMIN--简介">简介</a><a href="#TCOLEXPANDMIN--数学语义">数学语义</a><a href="#TCOLEXPANDMIN--c-接口">C++ 接口</a><a href="#TCOLEXPANDMIN--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDMIN--示例">示例</a><a href="#TCOLEXPANDMIN--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDMIN--参考">参考</a></nav>
@@ -13781,7 +14196,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLEXPANDMUL" data-title="TCOLEXPANDMUL">
 <h1 id="TCOLEXPANDMUL--tcolexpandmul">TCOLEXPANDMUL</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDMUL--简介">简介</a><a href="#TCOLEXPANDMUL--数学语义">数学语义</a><a href="#TCOLEXPANDMUL--c-接口">C++ 接口</a><a href="#TCOLEXPANDMUL--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDMUL--示例">示例</a><a href="#TCOLEXPANDMUL--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDMUL--参考">参考</a></nav>
@@ -13941,7 +14356,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCOLEXPANDSUB" data-title="TCOLEXPANDSUB">
 <h1 id="TCOLEXPANDSUB--tcolexpandsub">TCOLEXPANDSUB</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDSUB--简介">简介</a><a href="#TCOLEXPANDSUB--数学语义">数学语义</a><a href="#TCOLEXPANDSUB--c-接口">C++ 接口</a><a href="#TCOLEXPANDSUB--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDSUB--示例">示例</a><a href="#TCOLEXPANDSUB--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDSUB--参考">参考</a></nav>
@@ -14101,7 +14516,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWEXPAND" data-title="TROWEXPAND">
 <h1 id="TROWEXPAND--trowexpand">TROWEXPAND</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPAND--简介">简介</a><a href="#TROWEXPAND--数学语义">数学语义</a><a href="#TROWEXPAND--c-接口">C++ 接口</a><a href="#TROWEXPAND--约束与默认值">约束与默认值</a><a href="#TROWEXPAND--示例">示例</a><a href="#TROWEXPAND--bundle-对照">Bundle 对照</a><a href="#TROWEXPAND--参考">参考</a></nav>
@@ -14251,7 +14666,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWEXPANDADD" data-title="TROWEXPANDADD">
 <h1 id="TROWEXPANDADD--trowexpandadd">TROWEXPANDADD</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDADD--简介">简介</a><a href="#TROWEXPANDADD--数学语义">数学语义</a><a href="#TROWEXPANDADD--c-接口">C++ 接口</a><a href="#TROWEXPANDADD--约束与默认值">约束与默认值</a><a href="#TROWEXPANDADD--示例">示例</a><a href="#TROWEXPANDADD--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDADD--参考">参考</a></nav>
@@ -14419,7 +14834,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWEXPANDDIV" data-title="TROWEXPANDDIV">
 <h1 id="TROWEXPANDDIV--trowexpanddiv">TROWEXPANDDIV</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDDIV--简介">简介</a><a href="#TROWEXPANDDIV--数学语义">数学语义</a><a href="#TROWEXPANDDIV--c-接口">C++ 接口</a><a href="#TROWEXPANDDIV--约束与默认值">约束与默认值</a><a href="#TROWEXPANDDIV--示例">示例</a><a href="#TROWEXPANDDIV--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDDIV--参考">参考</a></nav>
@@ -14587,7 +15002,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWEXPANDEXPDIF" data-title="TROWEXPANDEXPDIF">
 <h1 id="TROWEXPANDEXPDIF--trowexpandexpdif">TROWEXPANDEXPDIF</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDEXPDIF--简介">简介</a><a href="#TROWEXPANDEXPDIF--数学语义">数学语义</a><a href="#TROWEXPANDEXPDIF--c-接口">C++ 接口</a><a href="#TROWEXPANDEXPDIF--约束与默认值">约束与默认值</a><a href="#TROWEXPANDEXPDIF--示例">示例</a><a href="#TROWEXPANDEXPDIF--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDEXPDIF--参考">参考</a></nav>
@@ -14759,7 +15174,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWEXPANDMAX" data-title="TROWEXPANDMAX">
 <h1 id="TROWEXPANDMAX--trowexpandmax">TROWEXPANDMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDMAX--简介">简介</a><a href="#TROWEXPANDMAX--数学语义">数学语义</a><a href="#TROWEXPANDMAX--c-接口">C++ 接口</a><a href="#TROWEXPANDMAX--约束与默认值">约束与默认值</a><a href="#TROWEXPANDMAX--示例">示例</a><a href="#TROWEXPANDMAX--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDMAX--参考">参考</a></nav>
@@ -14929,7 +15344,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWEXPANDMIN" data-title="TROWEXPANDMIN">
 <h1 id="TROWEXPANDMIN--trowexpandmin">TROWEXPANDMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDMIN--简介">简介</a><a href="#TROWEXPANDMIN--数学语义">数学语义</a><a href="#TROWEXPANDMIN--c-接口">C++ 接口</a><a href="#TROWEXPANDMIN--约束与默认值">约束与默认值</a><a href="#TROWEXPANDMIN--示例">示例</a><a href="#TROWEXPANDMIN--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDMIN--参考">参考</a></nav>
@@ -15099,7 +15514,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWEXPANDMUL" data-title="TROWEXPANDMUL">
 <h1 id="TROWEXPANDMUL--trowexpandmul">TROWEXPANDMUL</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDMUL--简介">简介</a><a href="#TROWEXPANDMUL--数学语义">数学语义</a><a href="#TROWEXPANDMUL--c-接口">C++ 接口</a><a href="#TROWEXPANDMUL--约束与默认值">约束与默认值</a><a href="#TROWEXPANDMUL--示例">示例</a><a href="#TROWEXPANDMUL--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDMUL--参考">参考</a></nav>
@@ -15267,7 +15682,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TROWEXPANDSUB" data-title="TROWEXPANDSUB">
 <h1 id="TROWEXPANDSUB--trowexpandsub">TROWEXPANDSUB</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDSUB--简介">简介</a><a href="#TROWEXPANDSUB--数学语义">数学语义</a><a href="#TROWEXPANDSUB--c-接口">C++ 接口</a><a href="#TROWEXPANDSUB--约束与默认值">约束与默认值</a><a href="#TROWEXPANDSUB--示例">示例</a><a href="#TROWEXPANDSUB--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDSUB--参考">参考</a></nav>
@@ -15435,7 +15850,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCMP" data-title="TCMP">
 <h1 id="TCMP--tcmp">TCMP</h1><nav class="sections" aria-label="本页目录"><a href="#TCMP--简介">简介</a><a href="#TCMP--数学语义">数学语义</a><a href="#TCMP--c-接口">C++ 接口</a><a href="#TCMP--约束与默认值">约束与默认值</a><a href="#TCMP--示例">示例</a><a href="#TCMP--bundle-对照">Bundle 对照</a><a href="#TCMP--参考">参考</a></nav>
@@ -15608,7 +16023,7 @@ href="#Predicate">Predicate</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCMPS" data-title="TCMPS">
 <h1 id="TCMPS--tcmps">TCMPS</h1><nav class="sections" aria-label="本页目录"><a href="#TCMPS--简介">简介</a><a href="#TCMPS--数学语义">数学语义</a><a href="#TCMPS--c-接口">C++ 接口</a><a href="#TCMPS--约束与默认值">约束与默认值</a><a href="#TCMPS--示例">示例</a><a href="#TCMPS--bundle-对照">Bundle 对照</a><a href="#TCMPS--参考">参考</a></nav>
@@ -15903,7 +16318,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCVT" data-title="TCVT">
 <h1 id="TCVT--tcvt">TCVT</h1><nav class="sections" aria-label="本页目录"><a href="#TCVT--简介">简介</a><a href="#TCVT--数学语义">数学语义</a><a href="#TCVT--c-接口">C++ 接口</a><a href="#TCVT--约束与默认值">约束与默认值</a><a href="#TCVT--示例">示例</a><a href="#TCVT--bundle-对照">Bundle 对照</a><a href="#TCVT--参考">参考</a></nav>
@@ -16327,14 +16742,14 @@ RHB按FloatingToInteger为half-up，平局向正无穷；与RNA的平局远零�
 <p>本接口同时遵守 <a href="#CompareConvertRules">CompareConvert
 公共参数、类型、形状、别名及示例</a>。该页中的规则与本页声明共同构成调用合同。</p>
 <p><strong>分片坐标与形状：</strong> <a
-href="#FragmentGeometry">分片几何合同</a>。</p>
+href="#FragmentGeometry">Reader/Writer 的片段位置与范围</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>固定依据：<a
 href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/asl/tile/model/legality/tcvt-value-operands.asl">TileOperandsLegal_TCVTToValue</a>。Local完整载体与Part分别经过B.IOT及范围字段的SizeCode
 1..10检查，上限均为64KiB。</p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCI" data-title="TCI">
 <h1 id="TCI--tci">TCI</h1><nav class="sections" aria-label="本页目录"><a href="#TCI--简介">简介</a><a href="#TCI--数学语义">数学语义</a><a href="#TCI--c-接口">C++ 接口</a><a href="#TCI--约束与默认值">约束与默认值</a><a href="#TCI--示例">示例</a><a href="#TCI--bundle-对照">Bundle 对照</a><a href="#TCI--参考">参考</a></nav>
@@ -16475,7 +16890,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCI_2D" data-title="TCI_2D">
 <h1 id="TCI_2D--tci_2d">TCI_2D</h1><nav class="sections" aria-label="本页目录"><a href="#TCI_2D--简介">简介</a><a href="#TCI_2D--数学语义">数学语义</a><a href="#TCI_2D--c-接口">C++ 接口</a><a href="#TCI_2D--约束与默认值">约束与默认值</a><a href="#TCI_2D--示例">示例</a><a href="#TCI_2D--bundle-对照">Bundle 对照</a><a href="#TCI_2D--参考">参考</a></nav>
@@ -16620,7 +17035,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCI_COL" data-title="TCI_COL">
 <h1 id="TCI_COL--tci_col">TCI_COL</h1><nav class="sections" aria-label="本页目录"><a href="#TCI_COL--简介">简介</a><a href="#TCI_COL--数学语义">数学语义</a><a href="#TCI_COL--c-接口">C++ 接口</a><a href="#TCI_COL--约束与默认值">约束与默认值</a><a href="#TCI_COL--示例">示例</a><a href="#TCI_COL--bundle-对照">Bundle 对照</a><a href="#TCI_COL--参考">参考</a></nav>
@@ -16752,7 +17167,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TCI_ROW" data-title="TCI_ROW">
 <h1 id="TCI_ROW--tci_row">TCI_ROW</h1><nav class="sections" aria-label="本页目录"><a href="#TCI_ROW--简介">简介</a><a href="#TCI_ROW--数学语义">数学语义</a><a href="#TCI_ROW--c-接口">C++ 接口</a><a href="#TCI_ROW--约束与默认值">约束与默认值</a><a href="#TCI_ROW--示例">示例</a><a href="#TCI_ROW--bundle-对照">Bundle 对照</a><a href="#TCI_ROW--参考">参考</a></nav>
@@ -16884,7 +17299,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TGATHER" data-title="TGATHER">
 <h1 id="TGATHER--tgather">TGATHER</h1><nav class="sections" aria-label="本页目录"><a href="#TGATHER--简介">简介</a><a href="#TGATHER--数学语义">数学语义</a><a href="#TGATHER--c-接口">C++ 接口</a><a href="#TGATHER--约束与默认值">约束与默认值</a><a href="#TGATHER--示例">示例</a><a href="#TGATHER--bundle-对照">Bundle 对照</a><a href="#TGATHER--参考">参考</a></nav>
@@ -17046,7 +17461,7 @@ WriterSizeCode、CELL 偏移及阶段。按操作选择实际计算维度；Shar
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSCATTER" data-title="TSCATTER">
 <h1 id="TSCATTER--tscatter">TSCATTER</h1><nav class="sections" aria-label="本页目录"><a href="#TSCATTER--简介">简介</a><a href="#TSCATTER--数学语义">数学语义</a><a href="#TSCATTER--c-接口">C++ 接口</a><a href="#TSCATTER--约束与默认值">约束与默认值</a><a href="#TSCATTER--示例">示例</a><a href="#TSCATTER--bundle-对照">Bundle 对照</a><a href="#TSCATTER--参考">参考</a></nav>
@@ -17210,7 +17625,7 @@ WriterSizeCode、CELL 偏移及阶段。按操作选择实际计算维度；Shar
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TTRI" data-title="TTRI">
 <h1 id="TTRI--ttri">TTRI</h1><nav class="sections" aria-label="本页目录"><a href="#TTRI--简介">简介</a><a href="#TTRI--数学语义">数学语义</a><a href="#TTRI--c-接口">C++ 接口</a><a href="#TTRI--约束与默认值">约束与默认值</a><a href="#TTRI--示例">示例</a><a href="#TTRI--bundle-对照">Bundle 对照</a><a href="#TTRI--参考">参考</a></nav>
@@ -17327,7 +17742,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TGPR2T" data-title="TGPR2T">
 <h1 id="TGPR2T--tgpr2t">TGPR2T</h1><nav class="sections" aria-label="本页目录"><a href="#TGPR2T--简介">简介</a><a href="#TGPR2T--数学语义">数学语义</a><a href="#TGPR2T--c-接口">C++ 接口</a><a href="#TGPR2T--约束与默认值">约束与默认值</a><a href="#TGPR2T--示例">示例</a><a href="#TGPR2T--bundle-对照">Bundle 对照</a><a href="#TGPR2T--参考">参考</a></nav>
@@ -17487,7 +17902,7 @@ bit63对应[31,0]的bit7。 此为固定规范推导；编译及硬件运行未�
 <p>本接口同时遵守 <a href="#LayoutRules">Layout
 公共参数、类型、形状、别名及示例</a>。该页中的规则与本页声明共同构成调用合同。</p>
 <p><strong>分片坐标与形状：</strong> <a
-href="#FragmentGeometry">分片几何合同</a>。</p>
+href="#FragmentGeometry">Reader/Writer 的片段位置与范围</a>。</p>
 <p>固定依据：<a
 href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/asl/tile/layout-and-rearrangement/layout/TGPR2T.asl">TGPR2T
 指令合同</a>；公共证据见 <a
@@ -17496,7 +17911,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TPACK" data-title="TPACK">
 <h1 id="TPACK--tpack">TPACK</h1><nav class="sections" aria-label="本页目录"><a href="#TPACK--简介">简介</a><a href="#TPACK--数学语义">数学语义</a><a href="#TPACK--c-接口">C++ 接口</a><a href="#TPACK--约束与默认值">约束与默认值</a><a href="#TPACK--示例">示例</a><a href="#TPACK--bundle-对照">Bundle 对照</a><a href="#TPACK--参考">参考</a></nav>
@@ -17663,7 +18078,7 @@ WriterSizeCode、CELL 偏移及阶段。按操作选择实际计算维度；Shar
 <p>本接口同时遵守 <a href="#LayoutRules">Layout
 公共参数、类型、形状、别名及示例</a>。该页中的规则与本页声明共同构成调用合同。</p>
 <p><strong>分片坐标与形状：</strong> <a
-href="#FragmentGeometry">分片几何合同</a>。</p>
+href="#FragmentGeometry">Reader/Writer 的片段位置与范围</a>。</p>
 <p>依据：<a
 href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/asl/tile/model/legality/layout-rearrangement.asl">TileOperandsLegal_TPACK</a>。</p>
 <p>固定依据：<a
@@ -17674,7 +18089,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TPERMUTE" data-title="TPERMUTE">
 <h1 id="TPERMUTE--tpermute">TPERMUTE</h1><nav class="sections" aria-label="本页目录"><a href="#TPERMUTE--简介">简介</a><a href="#TPERMUTE--数学语义">数学语义</a><a href="#TPERMUTE--c-接口">C++ 接口</a><a href="#TPERMUTE--约束与默认值">约束与默认值</a><a href="#TPERMUTE--示例">示例</a><a href="#TPERMUTE--bundle-对照">Bundle 对照</a><a href="#TPERMUTE--参考">参考</a></nav>
@@ -17850,7 +18265,7 @@ WriterSizeCode、CELL 偏移及阶段。按操作选择实际计算维度；Shar
 <p>本接口同时遵守 <a href="#LayoutRules">Layout
 公共参数、类型、形状、别名及示例</a>。该页中的规则与本页声明共同构成调用合同。</p>
 <p><strong>分片坐标与形状：</strong> <a
-href="#FragmentGeometry">分片几何合同</a>。</p>
+href="#FragmentGeometry">Reader/Writer 的片段位置与范围</a>。</p>
 <p>固定依据：<a
 href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/asl/tile/layout-and-rearrangement/layout/TPERMUTE.asl">TPERMUTE
 指令合同</a>；公共证据见 <a
@@ -17859,7 +18274,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSHUF" data-title="TSHUF">
 <h1 id="TSHUF--tshuf">TSHUF</h1><nav class="sections" aria-label="本页目录"><a href="#TSHUF--简介">简介</a><a href="#TSHUF--数学语义">数学语义</a><a href="#TSHUF--c-接口">C++ 接口</a><a href="#TSHUF--约束与默认值">约束与默认值</a><a href="#TSHUF--示例">示例</a><a href="#TSHUF--bundle-对照">Bundle 对照</a><a href="#TSHUF--参考">参考</a></nav>
@@ -18060,7 +18475,7 @@ code0..4为2..32，M16最大16，boundary0/1；controls低5位b。</td>
 <p>本接口同时遵守 <a href="#LayoutRules">Layout
 公共参数、类型、形状、别名及示例</a>。该页中的规则与本页声明共同构成调用合同。</p>
 <p><strong>分片坐标与形状：</strong> <a
-href="#FragmentGeometry">分片几何合同</a>。</p>
+href="#FragmentGeometry">Reader/Writer 的片段位置与范围</a>。</p>
 <p>固定依据：<a
 href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/asl/tile/layout-and-rearrangement/layout/TSHUF.asl">TSHUF
 指令合同</a>；公共证据见 <a
@@ -18069,7 +18484,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TUNPACK" data-title="TUNPACK">
 <h1 id="TUNPACK--tunpack">TUNPACK</h1><nav class="sections" aria-label="本页目录"><a href="#TUNPACK--简介">简介</a><a href="#TUNPACK--数学语义">数学语义</a><a href="#TUNPACK--c-接口">C++ 接口</a><a href="#TUNPACK--约束与默认值">约束与默认值</a><a href="#TUNPACK--示例">示例</a><a href="#TUNPACK--bundle-对照">Bundle 对照</a><a href="#TUNPACK--参考">参考</a></nav>
@@ -18219,7 +18634,7 @@ WriterSizeCode、CELL 偏移及阶段。按操作选择实际计算维度；Shar
 <p>本接口同时遵守 <a href="#LayoutRules">Layout
 公共参数、类型、形状、别名及示例</a>。该页中的规则与本页声明共同构成调用合同。</p>
 <p><strong>分片坐标与形状：</strong> <a
-href="#FragmentGeometry">分片几何合同</a>。</p>
+href="#FragmentGeometry">Reader/Writer 的片段位置与范围</a>。</p>
 <p>依据：<a
 href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8bdb4bc2/asl/tile/model/legality/layout-rearrangement.asl">TileOperandsLegal_TUNPACK</a>。</p>
 <p>固定依据：<a
@@ -18230,7 +18645,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="GMOV" data-title="GMOV">
 <h1 id="GMOV--gmov">GMOV</h1><nav class="sections" aria-label="本页目录"><a href="#GMOV--简介">简介</a><a href="#GMOV--数学语义">数学语义</a><a href="#GMOV--c-接口">C++ 接口</a><a href="#GMOV--约束与默认值">约束与默认值</a><a href="#GMOV--示例">示例</a><a href="#GMOV--bundle-对照">Bundle 对照</a><a href="#GMOV--参考">参考</a></nav>
@@ -18388,7 +18803,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TLOAD" data-title="TLOAD">
 <h1 id="TLOAD--tload">TLOAD</h1><nav class="sections" aria-label="本页目录"><a href="#TLOAD--简介">简介</a><a href="#TLOAD--数学语义">数学语义</a><a href="#TLOAD--c-接口">C++ 接口</a><a href="#TLOAD--约束与默认值">约束与默认值</a><a href="#TLOAD--示例">示例</a><a href="#TLOAD--bundle-对照">Bundle 对照</a><a href="#TLOAD--参考">参考</a></nav>
@@ -18834,7 +19249,7 @@ href="#MGATHER_CAS">MGATHER_CAS</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TLOAD_CUBE" data-title="TLOAD_CUBE">
 <h1 id="TLOAD_CUBE--tload_cube">TLOAD_CUBE</h1><nav class="sections" aria-label="本页目录"><a href="#TLOAD_CUBE--简介">简介</a><a href="#TLOAD_CUBE--数学语义">数学语义</a><a href="#TLOAD_CUBE--c-接口">C++ 接口</a><a href="#TLOAD_CUBE--约束与默认值">约束与默认值</a><a href="#TLOAD_CUBE--示例">示例</a><a href="#TLOAD_CUBE--bundle-对照">Bundle 对照</a><a href="#TLOAD_CUBE--参考">参考</a></nav>
@@ -18984,7 +19399,7 @@ href="#TransportRules">传输规则</a> · <a href="#Writer">Writer</a> ·
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMOV" data-title="TMOV">
 <h1 id="TMOV--tmov">TMOV</h1><nav class="sections" aria-label="本页目录"><a href="#TMOV--简介">简介</a><a href="#TMOV--数学语义">数学语义</a><a href="#TMOV--c-接口">C++ 接口</a><a href="#TMOV--约束与默认值">约束与默认值</a><a href="#TMOV--示例">示例</a><a href="#TMOV--bundle-对照">Bundle 对照</a><a href="#TMOV--参考">参考</a></nav>
@@ -19338,7 +19753,7 @@ mask一致；ND2M16/ND2M32，DTYPE_NONE，LB0/1绑定推导有效形状，LB2=1�
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMOV_CUBE_TO_SHARED_ND" data-title="TMOV_CUBE_TO_SHARED_ND">
 <h1
@@ -19496,7 +19911,7 @@ CELL偏移，WriterSizeCode按Part、ParentSize按parent，Shared大小1..12。�
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMOV_SHARED_ND_TO_CUBE" data-title="TMOV_SHARED_ND_TO_CUBE">
 <h1
@@ -19673,7 +20088,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TPREFETCH" data-title="TPREFETCH">
 <h1 id="TPREFETCH--tprefetch">TPREFETCH</h1><nav class="sections" aria-label="本页目录"><a href="#TPREFETCH--简介">简介</a><a href="#TPREFETCH--数学语义">数学语义</a><a href="#TPREFETCH--c-接口">C++ 接口</a><a href="#TPREFETCH--约束与默认值">约束与默认值</a><a href="#TPREFETCH--示例">示例</a><a href="#TPREFETCH--bundle-对照">Bundle 对照</a><a href="#TPREFETCH--参考">参考</a></nav>
@@ -19785,7 +20200,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSTORE" data-title="TSTORE">
 <h1 id="TSTORE--tstore">TSTORE</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE--简介">简介</a><a href="#TSTORE--数学语义">数学语义</a><a href="#TSTORE--c-接口">C++ 接口</a><a href="#TSTORE--约束与默认值">约束与默认值</a><a href="#TSTORE--示例">示例</a><a href="#TSTORE--bundle-对照">Bundle 对照</a><a href="#TSTORE--参考">参考</a></nav>
@@ -19962,7 +20377,7 @@ mask0/1/2/4/8/12/14/15，PE0对应8。</td>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSTORE_PART" data-title="TSTORE_PART">
 <h1 id="TSTORE_PART--tstore_part">TSTORE_PART</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE_PART--简介">简介</a><a href="#TSTORE_PART--数学语义">数学语义</a><a href="#TSTORE_PART--c-接口">C++ 接口</a><a href="#TSTORE_PART--约束与默认值">约束与默认值</a><a href="#TSTORE_PART--示例">示例</a><a href="#TSTORE_PART--bundle-对照">Bundle 对照</a><a href="#TSTORE_PART--参考">参考</a></nav>
@@ -20108,7 +20523,7 @@ mask0/1/2/4/8/12/14/15，PE0对应8。</td>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER" data-title="MGATHER">
 <h1 id="MGATHER--mgather">MGATHER</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER--简介">简介</a><a href="#MGATHER--数学语义">数学语义</a><a href="#MGATHER--c-接口">C++ 接口</a><a href="#MGATHER--约束与默认值">约束与默认值</a><a href="#MGATHER--示例">示例</a><a href="#MGATHER--bundle-对照">Bundle 对照</a><a href="#MGATHER--参考">参考</a></nav>
@@ -20305,7 +20720,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_MASK" data-title="MGATHER_MASK">
 <h1 id="MGATHER_MASK--mgather_mask">MGATHER_MASK</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_MASK--简介">简介</a><a href="#MGATHER_MASK--数学语义">数学语义</a><a href="#MGATHER_MASK--c-接口">C++ 接口</a><a href="#MGATHER_MASK--约束与默认值">约束与默认值</a><a href="#MGATHER_MASK--示例">示例</a><a href="#MGATHER_MASK--bundle-对照">Bundle 对照</a><a href="#MGATHER_MASK--参考">参考</a></nav>
@@ -20544,7 +20959,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER" data-title="MSCATTER">
 <h1 id="MSCATTER--mscatter">MSCATTER</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER--简介">简介</a><a href="#MSCATTER--数学语义">数学语义</a><a href="#MSCATTER--c-接口">C++ 接口</a><a href="#MSCATTER--约束与默认值">约束与默认值</a><a href="#MSCATTER--示例">示例</a><a href="#MSCATTER--bundle-对照">Bundle 对照</a><a href="#MSCATTER--参考">参考</a></nav>
@@ -20731,7 +21146,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER_MASK" data-title="MSCATTER_MASK">
 <h1 id="MSCATTER_MASK--mscatter_mask">MSCATTER_MASK</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_MASK--简介">简介</a><a href="#MSCATTER_MASK--数学语义">数学语义</a><a href="#MSCATTER_MASK--c-接口">C++ 接口</a><a href="#MSCATTER_MASK--约束与默认值">约束与默认值</a><a href="#MSCATTER_MASK--示例">示例</a><a href="#MSCATTER_MASK--bundle-对照">Bundle 对照</a><a href="#MSCATTER_MASK--参考">参考</a></nav>
@@ -20959,7 +21374,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_ADD" data-title="MGATHER_ADD">
 <h1 id="MGATHER_ADD--mgather_add">MGATHER_ADD</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_ADD--简介">简介</a><a href="#MGATHER_ADD--数学语义">数学语义</a><a href="#MGATHER_ADD--c-接口">C++ 接口</a><a href="#MGATHER_ADD--约束与默认值">约束与默认值</a><a href="#MGATHER_ADD--示例">示例</a><a href="#MGATHER_ADD--bundle-对照">Bundle 对照</a><a href="#MGATHER_ADD--参考">参考</a></nav>
@@ -21166,7 +21581,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_AND" data-title="MGATHER_AND">
 <h1 id="MGATHER_AND--mgather_and">MGATHER_AND</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_AND--简介">简介</a><a href="#MGATHER_AND--数学语义">数学语义</a><a href="#MGATHER_AND--c-接口">C++ 接口</a><a href="#MGATHER_AND--约束与默认值">约束与默认值</a><a href="#MGATHER_AND--示例">示例</a><a href="#MGATHER_AND--bundle-对照">Bundle 对照</a><a href="#MGATHER_AND--参考">参考</a></nav>
@@ -21372,7 +21787,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_CAS" data-title="MGATHER_CAS">
 <h1 id="MGATHER_CAS--mgather_cas">MGATHER_CAS</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_CAS--简介">简介</a><a href="#MGATHER_CAS--数学语义">数学语义</a><a href="#MGATHER_CAS--c-接口">C++ 接口</a><a href="#MGATHER_CAS--约束与默认值">约束与默认值</a><a href="#MGATHER_CAS--示例">示例</a><a href="#MGATHER_CAS--bundle-对照">Bundle 对照</a><a href="#MGATHER_CAS--参考">参考</a></nav>
@@ -21697,7 +22112,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_DEC" data-title="MGATHER_DEC">
 <h1 id="MGATHER_DEC--mgather_dec">MGATHER_DEC</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_DEC--简介">简介</a><a href="#MGATHER_DEC--数学语义">数学语义</a><a href="#MGATHER_DEC--c-接口">C++ 接口</a><a href="#MGATHER_DEC--约束与默认值">约束与默认值</a><a href="#MGATHER_DEC--示例">示例</a><a href="#MGATHER_DEC--bundle-对照">Bundle 对照</a><a href="#MGATHER_DEC--参考">参考</a></nav>
@@ -21904,7 +22319,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_EXCH" data-title="MGATHER_EXCH">
 <h1 id="MGATHER_EXCH--mgather_exch">MGATHER_EXCH</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_EXCH--简介">简介</a><a href="#MGATHER_EXCH--数学语义">数学语义</a><a href="#MGATHER_EXCH--c-接口">C++ 接口</a><a href="#MGATHER_EXCH--约束与默认值">约束与默认值</a><a href="#MGATHER_EXCH--示例">示例</a><a href="#MGATHER_EXCH--bundle-对照">Bundle 对照</a><a href="#MGATHER_EXCH--参考">参考</a></nav>
@@ -22108,7 +22523,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_INC" data-title="MGATHER_INC">
 <h1 id="MGATHER_INC--mgather_inc">MGATHER_INC</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_INC--简介">简介</a><a href="#MGATHER_INC--数学语义">数学语义</a><a href="#MGATHER_INC--c-接口">C++ 接口</a><a href="#MGATHER_INC--约束与默认值">约束与默认值</a><a href="#MGATHER_INC--示例">示例</a><a href="#MGATHER_INC--bundle-对照">Bundle 对照</a><a href="#MGATHER_INC--参考">参考</a></nav>
@@ -22315,7 +22730,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_MAX" data-title="MGATHER_MAX">
 <h1 id="MGATHER_MAX--mgather_max">MGATHER_MAX</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_MAX--简介">简介</a><a href="#MGATHER_MAX--数学语义">数学语义</a><a href="#MGATHER_MAX--c-接口">C++ 接口</a><a href="#MGATHER_MAX--约束与默认值">约束与默认值</a><a href="#MGATHER_MAX--示例">示例</a><a href="#MGATHER_MAX--bundle-对照">Bundle 对照</a><a href="#MGATHER_MAX--参考">参考</a></nav>
@@ -22521,7 +22936,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_MIN" data-title="MGATHER_MIN">
 <h1 id="MGATHER_MIN--mgather_min">MGATHER_MIN</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_MIN--简介">简介</a><a href="#MGATHER_MIN--数学语义">数学语义</a><a href="#MGATHER_MIN--c-接口">C++ 接口</a><a href="#MGATHER_MIN--约束与默认值">约束与默认值</a><a href="#MGATHER_MIN--示例">示例</a><a href="#MGATHER_MIN--bundle-对照">Bundle 对照</a><a href="#MGATHER_MIN--参考">参考</a></nav>
@@ -22727,7 +23142,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_OR" data-title="MGATHER_OR">
 <h1 id="MGATHER_OR--mgather_or">MGATHER_OR</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_OR--简介">简介</a><a href="#MGATHER_OR--数学语义">数学语义</a><a href="#MGATHER_OR--c-接口">C++ 接口</a><a href="#MGATHER_OR--约束与默认值">约束与默认值</a><a href="#MGATHER_OR--示例">示例</a><a href="#MGATHER_OR--bundle-对照">Bundle 对照</a><a href="#MGATHER_OR--参考">参考</a></nav>
@@ -22933,7 +23348,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MGATHER_XOR" data-title="MGATHER_XOR">
 <h1 id="MGATHER_XOR--mgather_xor">MGATHER_XOR</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_XOR--简介">简介</a><a href="#MGATHER_XOR--数学语义">数学语义</a><a href="#MGATHER_XOR--c-接口">C++ 接口</a><a href="#MGATHER_XOR--约束与默认值">约束与默认值</a><a href="#MGATHER_XOR--示例">示例</a><a href="#MGATHER_XOR--bundle-对照">Bundle 对照</a><a href="#MGATHER_XOR--参考">参考</a></nav>
@@ -23139,7 +23554,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER_ADD" data-title="MSCATTER_ADD">
 <h1 id="MSCATTER_ADD--mscatter_add">MSCATTER_ADD</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_ADD--简介">简介</a><a href="#MSCATTER_ADD--数学语义">数学语义</a><a href="#MSCATTER_ADD--c-接口">C++ 接口</a><a href="#MSCATTER_ADD--约束与默认值">约束与默认值</a><a href="#MSCATTER_ADD--示例">示例</a><a href="#MSCATTER_ADD--bundle-对照">Bundle 对照</a><a href="#MSCATTER_ADD--参考">参考</a></nav>
@@ -23325,7 +23740,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER_AND" data-title="MSCATTER_AND">
 <h1 id="MSCATTER_AND--mscatter_and">MSCATTER_AND</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_AND--简介">简介</a><a href="#MSCATTER_AND--数学语义">数学语义</a><a href="#MSCATTER_AND--c-接口">C++ 接口</a><a href="#MSCATTER_AND--约束与默认值">约束与默认值</a><a href="#MSCATTER_AND--示例">示例</a><a href="#MSCATTER_AND--bundle-对照">Bundle 对照</a><a href="#MSCATTER_AND--参考">参考</a></nav>
@@ -23510,7 +23925,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER_DEC" data-title="MSCATTER_DEC">
 <h1 id="MSCATTER_DEC--mscatter_dec">MSCATTER_DEC</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_DEC--简介">简介</a><a href="#MSCATTER_DEC--数学语义">数学语义</a><a href="#MSCATTER_DEC--c-接口">C++ 接口</a><a href="#MSCATTER_DEC--约束与默认值">约束与默认值</a><a href="#MSCATTER_DEC--示例">示例</a><a href="#MSCATTER_DEC--bundle-对照">Bundle 对照</a><a href="#MSCATTER_DEC--参考">参考</a></nav>
@@ -23696,7 +24111,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER_INC" data-title="MSCATTER_INC">
 <h1 id="MSCATTER_INC--mscatter_inc">MSCATTER_INC</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_INC--简介">简介</a><a href="#MSCATTER_INC--数学语义">数学语义</a><a href="#MSCATTER_INC--c-接口">C++ 接口</a><a href="#MSCATTER_INC--约束与默认值">约束与默认值</a><a href="#MSCATTER_INC--示例">示例</a><a href="#MSCATTER_INC--bundle-对照">Bundle 对照</a><a href="#MSCATTER_INC--参考">参考</a></nav>
@@ -23882,7 +24297,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER_MAX" data-title="MSCATTER_MAX">
 <h1 id="MSCATTER_MAX--mscatter_max">MSCATTER_MAX</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_MAX--简介">简介</a><a href="#MSCATTER_MAX--数学语义">数学语义</a><a href="#MSCATTER_MAX--c-接口">C++ 接口</a><a href="#MSCATTER_MAX--约束与默认值">约束与默认值</a><a href="#MSCATTER_MAX--示例">示例</a><a href="#MSCATTER_MAX--bundle-对照">Bundle 对照</a><a href="#MSCATTER_MAX--参考">参考</a></nav>
@@ -24067,7 +24482,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER_MIN" data-title="MSCATTER_MIN">
 <h1 id="MSCATTER_MIN--mscatter_min">MSCATTER_MIN</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_MIN--简介">简介</a><a href="#MSCATTER_MIN--数学语义">数学语义</a><a href="#MSCATTER_MIN--c-接口">C++ 接口</a><a href="#MSCATTER_MIN--约束与默认值">约束与默认值</a><a href="#MSCATTER_MIN--示例">示例</a><a href="#MSCATTER_MIN--bundle-对照">Bundle 对照</a><a href="#MSCATTER_MIN--参考">参考</a></nav>
@@ -24252,7 +24667,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER_OR" data-title="MSCATTER_OR">
 <h1 id="MSCATTER_OR--mscatter_or">MSCATTER_OR</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_OR--简介">简介</a><a href="#MSCATTER_OR--数学语义">数学语义</a><a href="#MSCATTER_OR--c-接口">C++ 接口</a><a href="#MSCATTER_OR--约束与默认值">约束与默认值</a><a href="#MSCATTER_OR--示例">示例</a><a href="#MSCATTER_OR--bundle-对照">Bundle 对照</a><a href="#MSCATTER_OR--参考">参考</a></nav>
@@ -24437,7 +24852,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER_POPC" data-title="MSCATTER_POPC">
 <h1 id="MSCATTER_POPC--mscatter_popc">MSCATTER_POPC</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_POPC--简介">简介</a><a href="#MSCATTER_POPC--数学语义">数学语义</a><a href="#MSCATTER_POPC--c-接口">C++ 接口</a><a href="#MSCATTER_POPC--约束与默认值">约束与默认值</a><a href="#MSCATTER_POPC--示例">示例</a><a href="#MSCATTER_POPC--bundle-对照">Bundle 对照</a><a href="#MSCATTER_POPC--参考">参考</a></nav>
@@ -24602,7 +25017,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="MSCATTER_XOR" data-title="MSCATTER_XOR">
 <h1 id="MSCATTER_XOR--mscatter_xor">MSCATTER_XOR</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_XOR--简介">简介</a><a href="#MSCATTER_XOR--数学语义">数学语义</a><a href="#MSCATTER_XOR--c-接口">C++ 接口</a><a href="#MSCATTER_XOR--约束与默认值">约束与默认值</a><a href="#MSCATTER_XOR--示例">示例</a><a href="#MSCATTER_XOR--bundle-对照">Bundle 对照</a><a href="#MSCATTER_XOR--参考">参考</a></nav>
@@ -24787,7 +25202,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/a89a53d48f5708328be609fe2e6296ac8
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TGEMV" data-title="TGEMV">
 <h1 id="TGEMV--tgemv">TGEMV</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV--简介">简介</a><a href="#TGEMV--数学语义">数学语义</a><a href="#TGEMV--c-接口">C++ 接口</a><a href="#TGEMV--约束与默认值">约束与默认值</a><a href="#TGEMV--示例">示例</a><a href="#TGEMV--bundle-对照">Bundle 对照</a><a href="#TGEMV--参考">参考</a></nav>
@@ -25002,7 +25417,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TGEMV_ACC" data-title="TGEMV_ACC">
 <h1 id="TGEMV_ACC--tgemv_acc">TGEMV_ACC</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV_ACC--简介">简介</a><a href="#TGEMV_ACC--数学语义">数学语义</a><a href="#TGEMV_ACC--c-接口">C++ 接口</a><a href="#TGEMV_ACC--约束与默认值">约束与默认值</a><a href="#TGEMV_ACC--示例">示例</a><a href="#TGEMV_ACC--bundle-对照">Bundle 对照</a><a href="#TGEMV_ACC--参考">参考</a></nav>
@@ -25240,7 +25655,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TGEMV_BIAS" data-title="TGEMV_BIAS">
 <h1 id="TGEMV_BIAS--tgemv_bias">TGEMV_BIAS</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV_BIAS--简介">简介</a><a href="#TGEMV_BIAS--数学语义">数学语义</a><a href="#TGEMV_BIAS--c-接口">C++ 接口</a><a href="#TGEMV_BIAS--约束与默认值">约束与默认值</a><a href="#TGEMV_BIAS--示例">示例</a><a href="#TGEMV_BIAS--bundle-对照">Bundle 对照</a><a href="#TGEMV_BIAS--参考">参考</a></nav>
@@ -25483,7 +25898,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TGEMV_MX" data-title="TGEMV_MX">
 <h1 id="TGEMV_MX--tgemv_mx">TGEMV_MX</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV_MX--简介">简介</a><a href="#TGEMV_MX--数学语义">数学语义</a><a href="#TGEMV_MX--c-接口">C++ 接口</a><a href="#TGEMV_MX--约束与默认值">约束与默认值</a><a href="#TGEMV_MX--示例">示例</a><a href="#TGEMV_MX--bundle-对照">Bundle 对照</a><a href="#TGEMV_MX--参考">参考</a></nav>
@@ -25996,7 +26411,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TGEMV_MX_ACC" data-title="TGEMV_MX_ACC">
 <h1 id="TGEMV_MX_ACC--tgemv_mx_acc">TGEMV_MX_ACC</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV_MX_ACC--简介">简介</a><a href="#TGEMV_MX_ACC--数学语义">数学语义</a><a href="#TGEMV_MX_ACC--c-接口">C++ 接口</a><a href="#TGEMV_MX_ACC--约束与默认值">约束与默认值</a><a href="#TGEMV_MX_ACC--示例">示例</a><a href="#TGEMV_MX_ACC--bundle-对照">Bundle 对照</a><a href="#TGEMV_MX_ACC--参考">参考</a></nav>
@@ -26541,7 +26956,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TGEMV_MX_BIAS" data-title="TGEMV_MX_BIAS">
 <h1 id="TGEMV_MX_BIAS--tgemv_mx_bias">TGEMV_MX_BIAS</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV_MX_BIAS--简介">简介</a><a href="#TGEMV_MX_BIAS--数学语义">数学语义</a><a href="#TGEMV_MX_BIAS--c-接口">C++ 接口</a><a href="#TGEMV_MX_BIAS--约束与默认值">约束与默认值</a><a href="#TGEMV_MX_BIAS--示例">示例</a><a href="#TGEMV_MX_BIAS--bundle-对照">Bundle 对照</a><a href="#TGEMV_MX_BIAS--参考">参考</a></nav>
@@ -27092,7 +27507,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMATMUL" data-title="TMATMUL">
 <h1 id="TMATMUL--tmatmul">TMATMUL</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL--简介">简介</a><a href="#TMATMUL--数学语义">数学语义</a><a href="#TMATMUL--c-接口">C++ 接口</a><a href="#TMATMUL--约束与默认值">约束与默认值</a><a href="#TMATMUL--示例">示例</a><a href="#TMATMUL--bundle-对照">Bundle 对照</a><a href="#TMATMUL--参考">参考</a></nav>
@@ -27447,7 +27862,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMATMUL_ACC" data-title="TMATMUL_ACC">
 <h1 id="TMATMUL_ACC--tmatmul_acc">TMATMUL_ACC</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL_ACC--简介">简介</a><a href="#TMATMUL_ACC--数学语义">数学语义</a><a href="#TMATMUL_ACC--c-接口">C++ 接口</a><a href="#TMATMUL_ACC--约束与默认值">约束与默认值</a><a href="#TMATMUL_ACC--示例">示例</a><a href="#TMATMUL_ACC--bundle-对照">Bundle 对照</a><a href="#TMATMUL_ACC--参考">参考</a></nav>
@@ -28002,7 +28417,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMATMUL_BIAS" data-title="TMATMUL_BIAS">
 <h1 id="TMATMUL_BIAS--tmatmul_bias">TMATMUL_BIAS</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL_BIAS--简介">简介</a><a href="#TMATMUL_BIAS--数学语义">数学语义</a><a href="#TMATMUL_BIAS--c-接口">C++ 接口</a><a href="#TMATMUL_BIAS--约束与默认值">约束与默认值</a><a href="#TMATMUL_BIAS--示例">示例</a><a href="#TMATMUL_BIAS--bundle-对照">Bundle 对照</a><a href="#TMATMUL_BIAS--参考">参考</a></nav>
@@ -28374,7 +28789,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMATMUL_MX" data-title="TMATMUL_MX">
 <h1 id="TMATMUL_MX--tmatmul_mx">TMATMUL_MX</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL_MX--简介">简介</a><a href="#TMATMUL_MX--数学语义">数学语义</a><a href="#TMATMUL_MX--c-接口">C++ 接口</a><a href="#TMATMUL_MX--约束与默认值">约束与默认值</a><a href="#TMATMUL_MX--示例">示例</a><a href="#TMATMUL_MX--bundle-对照">Bundle 对照</a><a href="#TMATMUL_MX--参考">参考</a></nav>
@@ -29287,7 +29702,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMATMUL_MX_ACC" data-title="TMATMUL_MX_ACC">
 <h1 id="TMATMUL_MX_ACC--tmatmul_mx_acc">TMATMUL_MX_ACC</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL_MX_ACC--简介">简介</a><a href="#TMATMUL_MX_ACC--数学语义">数学语义</a><a href="#TMATMUL_MX_ACC--c-接口">C++ 接口</a><a href="#TMATMUL_MX_ACC--约束与默认值">约束与默认值</a><a href="#TMATMUL_MX_ACC--示例">示例</a><a href="#TMATMUL_MX_ACC--bundle-对照">Bundle 对照</a><a href="#TMATMUL_MX_ACC--参考">参考</a></nav>
@@ -30216,7 +30631,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TMATMUL_MX_BIAS" data-title="TMATMUL_MX_BIAS">
 <h1 id="TMATMUL_MX_BIAS--tmatmul_mx_bias">TMATMUL_MX_BIAS</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL_MX_BIAS--简介">简介</a><a href="#TMATMUL_MX_BIAS--数学语义">数学语义</a><a href="#TMATMUL_MX_BIAS--c-接口">C++ 接口</a><a href="#TMATMUL_MX_BIAS--约束与默认值">约束与默认值</a><a href="#TMATMUL_MX_BIAS--示例">示例</a><a href="#TMATMUL_MX_BIAS--bundle-对照">Bundle 对照</a><a href="#TMATMUL_MX_BIAS--参考">参考</a></nav>
@@ -31160,7 +31575,7 @@ href="#StorageBoundaries">矩阵与 Shared 操作边界</a>。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TLEA" data-title="TLEA">
 <h1 id="TLEA--tlea">TLEA</h1><nav class="sections" aria-label="本页目录"><a href="#TLEA--简介">简介</a><a href="#TLEA--数学语义">数学语义</a><a href="#TLEA--c-接口">C++ 接口</a><a href="#TLEA--约束与默认值">约束与默认值</a><a href="#TLEA--示例">示例</a><a href="#TLEA--bundle-对照">Bundle 对照</a><a href="#TLEA--参考">参考</a></nav>
@@ -31329,7 +31744,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TIMG2COL" data-title="TIMG2COL">
 <h1 id="TIMG2COL--timg2col">TIMG2COL</h1><nav class="sections" aria-label="本页目录"><a href="#TIMG2COL--简介">简介</a><a href="#TIMG2COL--数学语义">数学语义</a><a href="#TIMG2COL--c-接口">C++ 接口</a><a href="#TIMG2COL--约束与默认值">约束与默认值</a><a href="#TIMG2COL--示例">示例</a><a href="#TIMG2COL--bundle-对照">Bundle 对照</a><a href="#TIMG2COL--参考">参考</a></nav>
@@ -31806,7 +32221,7 @@ SourceOrder 映射为本手册定义。</p>
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSTORE_ATOMIC_ADD" data-title="TSTORE_ATOMIC_ADD">
 <h1 id="TSTORE_ATOMIC_ADD--tstore_atomic_add">TSTORE_ATOMIC_ADD</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE_ATOMIC_ADD--简介">简介</a><a href="#TSTORE_ATOMIC_ADD--数学语义">数学语义</a><a href="#TSTORE_ATOMIC_ADD--c-接口">C++ 接口</a><a href="#TSTORE_ATOMIC_ADD--约束与默认值">约束与默认值</a><a href="#TSTORE_ATOMIC_ADD--示例">示例</a><a href="#TSTORE_ATOMIC_ADD--bundle-对照">Bundle 对照</a><a href="#TSTORE_ATOMIC_ADD--参考">参考</a></nav>
@@ -32053,7 +32468,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSTORE_ATOMIC_AND" data-title="TSTORE_ATOMIC_AND">
 <h1 id="TSTORE_ATOMIC_AND--tstore_atomic_and">TSTORE_ATOMIC_AND</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE_ATOMIC_AND--简介">简介</a><a href="#TSTORE_ATOMIC_AND--数学语义">数学语义</a><a href="#TSTORE_ATOMIC_AND--c-接口">C++ 接口</a><a href="#TSTORE_ATOMIC_AND--约束与默认值">约束与默认值</a><a href="#TSTORE_ATOMIC_AND--示例">示例</a><a href="#TSTORE_ATOMIC_AND--bundle-对照">Bundle 对照</a><a href="#TSTORE_ATOMIC_AND--参考">参考</a></nav>
@@ -32300,7 +32715,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSTORE_ATOMIC_DEC" data-title="TSTORE_ATOMIC_DEC">
 <h1 id="TSTORE_ATOMIC_DEC--tstore_atomic_dec">TSTORE_ATOMIC_DEC</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE_ATOMIC_DEC--简介">简介</a><a href="#TSTORE_ATOMIC_DEC--数学语义">数学语义</a><a href="#TSTORE_ATOMIC_DEC--c-接口">C++ 接口</a><a href="#TSTORE_ATOMIC_DEC--约束与默认值">约束与默认值</a><a href="#TSTORE_ATOMIC_DEC--示例">示例</a><a href="#TSTORE_ATOMIC_DEC--bundle-对照">Bundle 对照</a><a href="#TSTORE_ATOMIC_DEC--参考">参考</a></nav>
@@ -32548,7 +32963,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSTORE_ATOMIC_INC" data-title="TSTORE_ATOMIC_INC">
 <h1 id="TSTORE_ATOMIC_INC--tstore_atomic_inc">TSTORE_ATOMIC_INC</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE_ATOMIC_INC--简介">简介</a><a href="#TSTORE_ATOMIC_INC--数学语义">数学语义</a><a href="#TSTORE_ATOMIC_INC--c-接口">C++ 接口</a><a href="#TSTORE_ATOMIC_INC--约束与默认值">约束与默认值</a><a href="#TSTORE_ATOMIC_INC--示例">示例</a><a href="#TSTORE_ATOMIC_INC--bundle-对照">Bundle 对照</a><a href="#TSTORE_ATOMIC_INC--参考">参考</a></nav>
@@ -32796,7 +33211,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSTORE_ATOMIC_MAX" data-title="TSTORE_ATOMIC_MAX">
 <h1 id="TSTORE_ATOMIC_MAX--tstore_atomic_max">TSTORE_ATOMIC_MAX</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE_ATOMIC_MAX--简介">简介</a><a href="#TSTORE_ATOMIC_MAX--数学语义">数学语义</a><a href="#TSTORE_ATOMIC_MAX--c-接口">C++ 接口</a><a href="#TSTORE_ATOMIC_MAX--约束与默认值">约束与默认值</a><a href="#TSTORE_ATOMIC_MAX--示例">示例</a><a href="#TSTORE_ATOMIC_MAX--bundle-对照">Bundle 对照</a><a href="#TSTORE_ATOMIC_MAX--参考">参考</a></nav>
@@ -33043,7 +33458,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSTORE_ATOMIC_MIN" data-title="TSTORE_ATOMIC_MIN">
 <h1 id="TSTORE_ATOMIC_MIN--tstore_atomic_min">TSTORE_ATOMIC_MIN</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE_ATOMIC_MIN--简介">简介</a><a href="#TSTORE_ATOMIC_MIN--数学语义">数学语义</a><a href="#TSTORE_ATOMIC_MIN--c-接口">C++ 接口</a><a href="#TSTORE_ATOMIC_MIN--约束与默认值">约束与默认值</a><a href="#TSTORE_ATOMIC_MIN--示例">示例</a><a href="#TSTORE_ATOMIC_MIN--bundle-对照">Bundle 对照</a><a href="#TSTORE_ATOMIC_MIN--参考">参考</a></nav>
@@ -33290,7 +33705,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSTORE_ATOMIC_OR" data-title="TSTORE_ATOMIC_OR">
 <h1 id="TSTORE_ATOMIC_OR--tstore_atomic_or">TSTORE_ATOMIC_OR</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE_ATOMIC_OR--简介">简介</a><a href="#TSTORE_ATOMIC_OR--数学语义">数学语义</a><a href="#TSTORE_ATOMIC_OR--c-接口">C++ 接口</a><a href="#TSTORE_ATOMIC_OR--约束与默认值">约束与默认值</a><a href="#TSTORE_ATOMIC_OR--示例">示例</a><a href="#TSTORE_ATOMIC_OR--bundle-对照">Bundle 对照</a><a href="#TSTORE_ATOMIC_OR--参考">参考</a></nav>
@@ -33537,7 +33952,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
 <article id="TSTORE_ATOMIC_XOR" data-title="TSTORE_ATOMIC_XOR">
 <h1 id="TSTORE_ATOMIC_XOR--tstore_atomic_xor">TSTORE_ATOMIC_XOR</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE_ATOMIC_XOR--简介">简介</a><a href="#TSTORE_ATOMIC_XOR--数学语义">数学语义</a><a href="#TSTORE_ATOMIC_XOR--c-接口">C++ 接口</a><a href="#TSTORE_ATOMIC_XOR--约束与默认值">约束与默认值</a><a href="#TSTORE_ATOMIC_XOR--示例">示例</a><a href="#TSTORE_ATOMIC_XOR--bundle-对照">Bundle 对照</a><a href="#TSTORE_ATOMIC_XOR--参考">参考</a></nav>
@@ -33784,7 +34199,7 @@ href="https://github.com/mouliangyu/Linx-TileOP-API/blob/9301e7bb40bfd1de497b339
 <p><a href="#home">返回算子索引</a></p>
 <p>公共协议：<a href="#Reader">Reader</a> · <a
 href="#Writer">Writer</a> · <a href="#OperandRoles">参数角色</a> ·
-<a href="#FragmentGeometry">分片几何</a>。</p>
+<a href="#FragmentGeometry">片段位置与范围</a>。</p>
 </article>
     </main>
   </div>

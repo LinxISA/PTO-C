@@ -7,7 +7,7 @@
 | [TileReader](Reader.md) | 按 128B CELL 偏移借用已完成 Parent 的读片段。 |
 | [TileWriter](Writer.md) | 使用 `first`、`middle`、`last` 或 `single` 产生输出描述，完成后用 `finish()` 取得 Parent。 |
 | [操作数协议](OperandRoles.md) | 查询普通 Tile、Reader 输入和 Writer 输出的可用角色。 |
-| [分片几何](FragmentGeometry.md) | 查询有效维度、物理容量、对齐和尾片规则。 |
+| [片段位置与范围](FragmentGeometry.md) | 查询有效维度、物理容量、对齐和尾片规则。 |
 
 ## 谓词与执行范围
 
