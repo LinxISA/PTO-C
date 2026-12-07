@@ -11,7 +11,7 @@ from urllib.parse import quote, unquote, urlsplit
 ROOT = Path(__file__).resolve().parent
 PAGES = ROOT / 'TileOpReference'
 SNAPSHOT = ('https://github.com/mouliangyu/Linx-TileOP-API/blob/'
-            '9301e7bb40bfd1de497b33917674c9a381903dcf/docs/reader-writer-design/LinxISA/')
+            '91e1be62bf6f909e20cae4b2c98dddd5823e9a64/docs/reader-writer-design/LinxISA/')
 COMMON = {
     'Reader': 'Reader · 分片输入', 'Writer': 'Writer · 组装输出',
     'OperandRoles': '参数角色', 'FragmentGeometry': '片段位置与范围',
@@ -25,8 +25,12 @@ COMMON = {
 }
 LOWERINGS = {
     'TCI_2D': 'TCI', 'TCI_COL': 'TCI', 'TCI_ROW': 'TCI',
-    'TLOAD_CUBE': 'TLOAD', 'TSTORE_PART': 'TSTORE',
-    'TMOV_CUBE_TO_SHARED_ND': 'TMOV', 'TMOV_SHARED_ND_TO_CUBE': 'TMOV',
+}
+LEGACY_OPERATIONS = {
+    'TLOAD_CUBE': ('TLOAD', 'overload-2'),
+    'TMOV_CUBE_TO_SHARED_ND': ('TMOV', 'overload-2'),
+    'TMOV_SHARED_ND_TO_CUBE': ('TMOV', 'overload-4'),
+    'TSTORE_PART': ('TSTORE', 'overload-2'),
 }
 SECTION_NAMES = {
     '声明与重载': 'c-接口', '操作语义': '数学语义',
@@ -75,7 +79,7 @@ def variants(operations, ledger):
 
 ## 存储与布局
 
-{links(['TLOAD', 'TLOAD_CUBE', 'TMOV', 'TMOV_CUBE_TO_SHARED_ND', 'TMOV_SHARED_ND_TO_CUBE', 'TSTORE_PART', 'TIMG2COL'])}
+{links(['TLOAD', 'TMOV', 'TSTORE', 'TIMG2COL'])}
 
 ## 规则地址原子写回
 
@@ -115,9 +119,10 @@ def operation(text, name, records, encoding):
     intro, *sections = re.split(r'^## ', text, flags=re.M)
     heading, _, intro = intro.rstrip().partition('\n')
     sections = dict(section.split('\n', 1) for section in sections)
+    declarations = sections['声明与重载'].strip()
     return '\n\n'.join([
         heading, '## 简介\n' + intro.strip(), '## 数学语义\n' + sections['操作语义'].strip(),
-        '## C++ 接口\n' + sections['声明与重载'].strip(),
+        '## C++ 接口\n' + declarations,
         '### 参数与操作数角色\n' + sections['参数与操作数角色'].strip(),
         '## 约束与默认值\n' + sections['合法组合与限制'].strip(),
         '## 示例\n' + sections['示例'].strip(),
@@ -160,6 +165,11 @@ def render():
         body = subprocess.check_output([
             'pandoc', '-f', 'gfm-raw_html', '-t', 'html5', '--no-highlight', f'--id-prefix={key}--',
         ], input=text, text=True)
+        for record in ledger.get(key, []):
+            signature = html.escape(record['signature'], quote=False)
+            if body.count(signature) != 1:
+                raise ValueError(f'{key}: rendered overload {record["ordinal"]} is not unique')
+            body = body.replace(signature, f'<span id="{key}--overload-{record["ordinal"]}"></span>' + signature, 1)
         if key == 'FragmentGeometry':
             body = re.sub(r'^(<h1 id=")[^"]+', r'\g<1>FragmentGeometry--分片几何与局部坐标', body, count=1)
         body = re.sub(r'<table>(.*?)</table>', r'<div class="table-wrap" tabindex="0"><table>\1</table></div>', body, flags=re.S)
@@ -180,9 +190,14 @@ def render():
                 href = SNAPSHOT + href.removeprefix('../')
             else:
                 target = 'home' if url.path == 'README.md' else Path(url.path).stem
+                legacy = LEGACY_OPERATIONS.get(target)
+                if legacy:
+                    target = legacy[0]
                 if url.path != f'{Path(url.path).stem}.md' or target not in docs:
                     raise ValueError(f'{key}: unresolved link {href}')
                 fragment = unquote(url.fragment)
+                if legacy and not fragment:
+                    fragment = legacy[1]
                 if target in ledger:
                     fragment = SECTION_NAMES.get(fragment, fragment)
                 fragment = quote(fragment, safe='-_')
@@ -198,4 +213,6 @@ def render():
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as workers:
         content = '\n'.join(workers.map(page, docs.items()))
-    return (ROOT / 'site.html').read_text().replace('@@SIDEBAR@@', sidebar).replace('@@PAGES@@', content)
+    aliases = {old: target + '--' + section for old, (target, section) in LEGACY_OPERATIONS.items()}
+    return ((ROOT / 'site.html').read_text().replace('@@SIDEBAR@@', sidebar)
+            .replace('@@PAGES@@', content).replace('@@LEGACY_OPERATIONS@@', json.dumps(aliases)))

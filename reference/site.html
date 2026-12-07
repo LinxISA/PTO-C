@@ -91,6 +91,7 @@
     const categories = Array.from(navigation.querySelectorAll('.category'));
     let openedBeforeSearch;
     let currentArticle;
+    const legacyOperations = @@LEGACY_OPERATIONS@@;
 
     function selectedId() {
       try { return decodeURIComponent(location.hash.slice(1)); }
@@ -98,7 +99,12 @@
     }
 
     function showArticle() {
-      const hash = selectedId();
+      let hash = selectedId();
+      const oldOperation = hash.split('--')[0];
+      if (Object.hasOwn(legacyOperations, oldOperation)) {
+        hash = legacyOperations[oldOperation];
+        history.replaceState(null, '', '#' + hash);
+      }
       let target = document.getElementById(hash);
       if (!target && hash.includes('--')) {
         const previousPage = document.getElementById(hash.split('--')[0]);
