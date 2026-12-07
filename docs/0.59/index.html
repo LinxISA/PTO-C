@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PTO-C TileOP 实现手册 · 0.59</title>
+  <title>PTO-C TileOP 实现手册 · 0.59 (old)</title>
   <style>
     :root { color-scheme: light; --ink: #142741; --muted: #425a73; --line: #d9e4ee; --panel: #f3f7fb; --accent: #154b93; --selected: #deeafa; }
     * { box-sizing: border-box; }
@@ -65,14 +65,14 @@
     }
   </style>
   <link rel="canonical" href="https://linxisa.github.io/PTO-C/0.59/">
-  <meta name="pto-c-version" content="0.59">
+  <meta name="pto-c-version" content="0.59 (old)">
   <link rel="stylesheet" href="../feedback.css">
 </head>
 <body>
   <div class="layout">
     <aside>
       <details id="directory" open>
-        <summary><span class="brand">TileOP 接口索引</span><span class="version">0.59</span></summary>
+        <summary><span class="brand">TileOP 接口索引</span><span class="version">0.59 (old)</span></summary>
         <div class="directory-scroll">
           <input type="search" id="filter" aria-label="搜索操作" placeholder="搜索操作，如 TADD、CUBE" hidden>
           <p id="empty" role="status" hidden>未找到匹配的操作。</p>
@@ -81,14 +81,15 @@
       </details>
     </aside>
     <main id="content">
+      <p class="archive-notice"><strong>0.59 (old) · 旧版归档</strong>：此目录保留历史实现手册。<a href="../">查看新版 Reader / Writer 接口规范</a>。</p>
       <nav class="feedback" aria-label="文档反馈">
-        <a id="feedback-page" href="https://github.com/LinxISA/Linx-TileOP-API/issues/new?title=%5BTileOP%20%E6%96%87%E6%A1%A3%5D%5B0.59%5D%20%E6%93%8D%E4%BD%9C%E6%80%BB%E8%A7%88">反馈本页</a>
+        <a id="feedback-page" href="https://github.com/LinxISA/Linx-TileOP-API/issues/new?title=%5BTileOP%20%E6%96%87%E6%A1%A3%5D%5B0.59%20%28old%29%5D%20%E6%93%8D%E4%BD%9C%E6%80%BB%E8%A7%88">反馈本页</a>
         <a href="https://github.com/LinxISA/Linx-TileOP-API/issues?q=is%3Aissue+in%3Atitle+%22TileOP+%E6%96%87%E6%A1%A3%22+%220.59%22">查看已提交的意见</a>
         <a href="../">Reader / Writer 接口规范</a>
       </nav>
       <article id="home" data-title="home">
 <h1 id="home--pto-c-tileop-接口参考">PTO-C TileOP 接口参考</h1>
-<p>Linx TileOP API <code>0.59</code> · PTO ISA <code>0.59.0</code></p>
+<p>Linx TileOP API <code>0.59 (old)</code> · PTO ISA <code>0.59.0</code></p>
 <p>按功能分类查找 TileOP。每个操作页提供语义、C++
 调用、参数和约束、示例以及相应的 ISA 规范。</p>
 <h2 id="home--文档目录">文档目录</h2>
@@ -1374,7 +1375,7 @@ Tile，寄存器由编译器分配。生产者与消费者在同一函数或内�
 </article>
 <article id="GMOV" data-title="GMOV">
 <h1 id="GMOV--gmov">GMOV</h1><nav class="sections" aria-label="本页目录"><a href="#GMOV--简介">简介</a><a href="#GMOV--数学语义">数学语义</a><a href="#GMOV--c-接口">C++ 接口</a><a href="#GMOV--约束与默认值">约束与默认值</a><a href="#GMOV--示例">示例</a><a href="#GMOV--bundle-对照">Bundle 对照</a><a href="#GMOV--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="GMOV--简介">简介</h2>
 <p><code>GMOV</code> 是由 TLSU 执行的选择器编码 Tile 操作：它为每个 PE
@@ -1487,7 +1488,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER" data-title="MGATHER">
 <h1 id="MGATHER--mgather">MGATHER</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER--简介">简介</a><a href="#MGATHER--数学语义">数学语义</a><a href="#MGATHER--c-接口">C++ 接口</a><a href="#MGATHER--约束与默认值">约束与默认值</a><a href="#MGATHER--示例">示例</a><a href="#MGATHER--bundle-对照">Bundle 对照</a><a href="#MGATHER--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER--简介">简介</h2>
 <p><code>MGATHER</code> 使用索引 Tile 中的 S32/U32/S64/U64 字节位移访问
@@ -1650,7 +1651,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_ADD" data-title="MGATHER_ADD">
 <h1 id="MGATHER_ADD--mgather_add">MGATHER_ADD</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_ADD--简介">简介</a><a href="#MGATHER_ADD--数学语义">数学语义</a><a href="#MGATHER_ADD--c-接口">C++ 接口</a><a href="#MGATHER_ADD--约束与默认值">约束与默认值</a><a href="#MGATHER_ADD--示例">示例</a><a href="#MGATHER_ADD--bundle-对照">Bundle 对照</a><a href="#MGATHER_ADD--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_ADD--简介">简介</h2>
 <p><code>MGATHER_ADD</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -1831,7 +1832,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_AND" data-title="MGATHER_AND">
 <h1 id="MGATHER_AND--mgather_and">MGATHER_AND</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_AND--简介">简介</a><a href="#MGATHER_AND--数学语义">数学语义</a><a href="#MGATHER_AND--c-接口">C++ 接口</a><a href="#MGATHER_AND--约束与默认值">约束与默认值</a><a href="#MGATHER_AND--示例">示例</a><a href="#MGATHER_AND--bundle-对照">Bundle 对照</a><a href="#MGATHER_AND--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_AND--简介">简介</h2>
 <p><code>MGATHER_AND</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -2012,7 +2013,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_CAS" data-title="MGATHER_CAS">
 <h1 id="MGATHER_CAS--mgather_cas">MGATHER_CAS</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_CAS--简介">简介</a><a href="#MGATHER_CAS--数学语义">数学语义</a><a href="#MGATHER_CAS--c-接口">C++ 接口</a><a href="#MGATHER_CAS--约束与默认值">约束与默认值</a><a href="#MGATHER_CAS--示例">示例</a><a href="#MGATHER_CAS--bundle-对照">Bundle 对照</a><a href="#MGATHER_CAS--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_CAS--简介">简介</h2>
 <p><code>MGATHER_CAS</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -2211,7 +2212,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_DEC" data-title="MGATHER_DEC">
 <h1 id="MGATHER_DEC--mgather_dec">MGATHER_DEC</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_DEC--简介">简介</a><a href="#MGATHER_DEC--数学语义">数学语义</a><a href="#MGATHER_DEC--c-接口">C++ 接口</a><a href="#MGATHER_DEC--约束与默认值">约束与默认值</a><a href="#MGATHER_DEC--示例">示例</a><a href="#MGATHER_DEC--bundle-对照">Bundle 对照</a><a href="#MGATHER_DEC--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_DEC--简介">简介</h2>
 <p><code>MGATHER_DEC</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -2392,7 +2393,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_EXCH" data-title="MGATHER_EXCH">
 <h1 id="MGATHER_EXCH--mgather_exch">MGATHER_EXCH</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_EXCH--简介">简介</a><a href="#MGATHER_EXCH--数学语义">数学语义</a><a href="#MGATHER_EXCH--c-接口">C++ 接口</a><a href="#MGATHER_EXCH--约束与默认值">约束与默认值</a><a href="#MGATHER_EXCH--示例">示例</a><a href="#MGATHER_EXCH--bundle-对照">Bundle 对照</a><a href="#MGATHER_EXCH--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_EXCH--简介">简介</h2>
 <p><code>MGATHER_EXCH</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -2573,7 +2574,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_INC" data-title="MGATHER_INC">
 <h1 id="MGATHER_INC--mgather_inc">MGATHER_INC</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_INC--简介">简介</a><a href="#MGATHER_INC--数学语义">数学语义</a><a href="#MGATHER_INC--c-接口">C++ 接口</a><a href="#MGATHER_INC--约束与默认值">约束与默认值</a><a href="#MGATHER_INC--示例">示例</a><a href="#MGATHER_INC--bundle-对照">Bundle 对照</a><a href="#MGATHER_INC--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_INC--简介">简介</h2>
 <p><code>MGATHER_INC</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -2754,7 +2755,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_MASK" data-title="MGATHER_MASK">
 <h1 id="MGATHER_MASK--mgather_mask">MGATHER_MASK</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_MASK--简介">简介</a><a href="#MGATHER_MASK--数学语义">数学语义</a><a href="#MGATHER_MASK--c-接口">C++ 接口</a><a href="#MGATHER_MASK--约束与默认值">约束与默认值</a><a href="#MGATHER_MASK--示例">示例</a><a href="#MGATHER_MASK--bundle-对照">Bundle 对照</a><a href="#MGATHER_MASK--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_MASK--简介">简介</h2>
 <p><code>MGATHER_MASK</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -2934,7 +2935,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_MAX" data-title="MGATHER_MAX">
 <h1 id="MGATHER_MAX--mgather_max">MGATHER_MAX</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_MAX--简介">简介</a><a href="#MGATHER_MAX--数学语义">数学语义</a><a href="#MGATHER_MAX--c-接口">C++ 接口</a><a href="#MGATHER_MAX--约束与默认值">约束与默认值</a><a href="#MGATHER_MAX--示例">示例</a><a href="#MGATHER_MAX--bundle-对照">Bundle 对照</a><a href="#MGATHER_MAX--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_MAX--简介">简介</h2>
 <p><code>MGATHER_MAX</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -3115,7 +3116,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_MIN" data-title="MGATHER_MIN">
 <h1 id="MGATHER_MIN--mgather_min">MGATHER_MIN</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_MIN--简介">简介</a><a href="#MGATHER_MIN--数学语义">数学语义</a><a href="#MGATHER_MIN--c-接口">C++ 接口</a><a href="#MGATHER_MIN--约束与默认值">约束与默认值</a><a href="#MGATHER_MIN--示例">示例</a><a href="#MGATHER_MIN--bundle-对照">Bundle 对照</a><a href="#MGATHER_MIN--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_MIN--简介">简介</h2>
 <p><code>MGATHER_MIN</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -3296,7 +3297,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_OR" data-title="MGATHER_OR">
 <h1 id="MGATHER_OR--mgather_or">MGATHER_OR</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_OR--简介">简介</a><a href="#MGATHER_OR--数学语义">数学语义</a><a href="#MGATHER_OR--c-接口">C++ 接口</a><a href="#MGATHER_OR--约束与默认值">约束与默认值</a><a href="#MGATHER_OR--示例">示例</a><a href="#MGATHER_OR--bundle-对照">Bundle 对照</a><a href="#MGATHER_OR--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_OR--简介">简介</h2>
 <p><code>MGATHER_OR</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -3477,7 +3478,7 @@ ASL</a></p>
 </article>
 <article id="MGATHER_XOR" data-title="MGATHER_XOR">
 <h1 id="MGATHER_XOR--mgather_xor">MGATHER_XOR</h1><nav class="sections" aria-label="本页目录"><a href="#MGATHER_XOR--简介">简介</a><a href="#MGATHER_XOR--数学语义">数学语义</a><a href="#MGATHER_XOR--c-接口">C++ 接口</a><a href="#MGATHER_XOR--约束与默认值">约束与默认值</a><a href="#MGATHER_XOR--示例">示例</a><a href="#MGATHER_XOR--bundle-对照">Bundle 对照</a><a href="#MGATHER_XOR--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MGATHER_XOR--简介">简介</h2>
 <p><code>MGATHER_XOR</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -3658,7 +3659,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER" data-title="MSCATTER">
 <h1 id="MSCATTER--mscatter">MSCATTER</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER--简介">简介</a><a href="#MSCATTER--数学语义">数学语义</a><a href="#MSCATTER--c-接口">C++ 接口</a><a href="#MSCATTER--约束与默认值">约束与默认值</a><a href="#MSCATTER--示例">示例</a><a href="#MSCATTER--bundle-对照">Bundle 对照</a><a href="#MSCATTER--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER--简介">简介</h2>
 <p><code>MSCATTER</code> 使用索引 Tile 中的 S32/U32/S64/U64 字节位移访问
@@ -3812,7 +3813,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER_ADD" data-title="MSCATTER_ADD">
 <h1 id="MSCATTER_ADD--mscatter_add">MSCATTER_ADD</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_ADD--简介">简介</a><a href="#MSCATTER_ADD--数学语义">数学语义</a><a href="#MSCATTER_ADD--c-接口">C++ 接口</a><a href="#MSCATTER_ADD--约束与默认值">约束与默认值</a><a href="#MSCATTER_ADD--示例">示例</a><a href="#MSCATTER_ADD--bundle-对照">Bundle 对照</a><a href="#MSCATTER_ADD--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER_ADD--简介">简介</h2>
 <p><code>MSCATTER_ADD</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -3986,7 +3987,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER_AND" data-title="MSCATTER_AND">
 <h1 id="MSCATTER_AND--mscatter_and">MSCATTER_AND</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_AND--简介">简介</a><a href="#MSCATTER_AND--数学语义">数学语义</a><a href="#MSCATTER_AND--c-接口">C++ 接口</a><a href="#MSCATTER_AND--约束与默认值">约束与默认值</a><a href="#MSCATTER_AND--示例">示例</a><a href="#MSCATTER_AND--bundle-对照">Bundle 对照</a><a href="#MSCATTER_AND--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER_AND--简介">简介</h2>
 <p><code>MSCATTER_AND</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -4160,7 +4161,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER_DEC" data-title="MSCATTER_DEC">
 <h1 id="MSCATTER_DEC--mscatter_dec">MSCATTER_DEC</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_DEC--简介">简介</a><a href="#MSCATTER_DEC--数学语义">数学语义</a><a href="#MSCATTER_DEC--c-接口">C++ 接口</a><a href="#MSCATTER_DEC--约束与默认值">约束与默认值</a><a href="#MSCATTER_DEC--示例">示例</a><a href="#MSCATTER_DEC--bundle-对照">Bundle 对照</a><a href="#MSCATTER_DEC--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER_DEC--简介">简介</h2>
 <p><code>MSCATTER_DEC</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -4334,7 +4335,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER_INC" data-title="MSCATTER_INC">
 <h1 id="MSCATTER_INC--mscatter_inc">MSCATTER_INC</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_INC--简介">简介</a><a href="#MSCATTER_INC--数学语义">数学语义</a><a href="#MSCATTER_INC--c-接口">C++ 接口</a><a href="#MSCATTER_INC--约束与默认值">约束与默认值</a><a href="#MSCATTER_INC--示例">示例</a><a href="#MSCATTER_INC--bundle-对照">Bundle 对照</a><a href="#MSCATTER_INC--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER_INC--简介">简介</h2>
 <p><code>MSCATTER_INC</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -4508,7 +4509,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER_MASK" data-title="MSCATTER_MASK">
 <h1 id="MSCATTER_MASK--mscatter_mask">MSCATTER_MASK</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_MASK--简介">简介</a><a href="#MSCATTER_MASK--数学语义">数学语义</a><a href="#MSCATTER_MASK--c-接口">C++ 接口</a><a href="#MSCATTER_MASK--约束与默认值">约束与默认值</a><a href="#MSCATTER_MASK--示例">示例</a><a href="#MSCATTER_MASK--bundle-对照">Bundle 对照</a><a href="#MSCATTER_MASK--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER_MASK--简介">简介</h2>
 <p><code>MSCATTER_MASK</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -4685,7 +4686,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER_MAX" data-title="MSCATTER_MAX">
 <h1 id="MSCATTER_MAX--mscatter_max">MSCATTER_MAX</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_MAX--简介">简介</a><a href="#MSCATTER_MAX--数学语义">数学语义</a><a href="#MSCATTER_MAX--c-接口">C++ 接口</a><a href="#MSCATTER_MAX--约束与默认值">约束与默认值</a><a href="#MSCATTER_MAX--示例">示例</a><a href="#MSCATTER_MAX--bundle-对照">Bundle 对照</a><a href="#MSCATTER_MAX--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER_MAX--简介">简介</h2>
 <p><code>MSCATTER_MAX</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -4859,7 +4860,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER_MIN" data-title="MSCATTER_MIN">
 <h1 id="MSCATTER_MIN--mscatter_min">MSCATTER_MIN</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_MIN--简介">简介</a><a href="#MSCATTER_MIN--数学语义">数学语义</a><a href="#MSCATTER_MIN--c-接口">C++ 接口</a><a href="#MSCATTER_MIN--约束与默认值">约束与默认值</a><a href="#MSCATTER_MIN--示例">示例</a><a href="#MSCATTER_MIN--bundle-对照">Bundle 对照</a><a href="#MSCATTER_MIN--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER_MIN--简介">简介</h2>
 <p><code>MSCATTER_MIN</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -5033,7 +5034,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER_OR" data-title="MSCATTER_OR">
 <h1 id="MSCATTER_OR--mscatter_or">MSCATTER_OR</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_OR--简介">简介</a><a href="#MSCATTER_OR--数学语义">数学语义</a><a href="#MSCATTER_OR--c-接口">C++ 接口</a><a href="#MSCATTER_OR--约束与默认值">约束与默认值</a><a href="#MSCATTER_OR--示例">示例</a><a href="#MSCATTER_OR--bundle-对照">Bundle 对照</a><a href="#MSCATTER_OR--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER_OR--简介">简介</h2>
 <p><code>MSCATTER_OR</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -5207,7 +5208,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER_POPC" data-title="MSCATTER_POPC">
 <h1 id="MSCATTER_POPC--mscatter_popc">MSCATTER_POPC</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_POPC--简介">简介</a><a href="#MSCATTER_POPC--数学语义">数学语义</a><a href="#MSCATTER_POPC--c-接口">C++ 接口</a><a href="#MSCATTER_POPC--约束与默认值">约束与默认值</a><a href="#MSCATTER_POPC--示例">示例</a><a href="#MSCATTER_POPC--bundle-对照">Bundle 对照</a><a href="#MSCATTER_POPC--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER_POPC--简介">简介</h2>
 <p><code>MSCATTER_POPC</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -5374,7 +5375,7 @@ ASL</a></p>
 </article>
 <article id="MSCATTER_XOR" data-title="MSCATTER_XOR">
 <h1 id="MSCATTER_XOR--mscatter_xor">MSCATTER_XOR</h1><nav class="sections" aria-label="本页目录"><a href="#MSCATTER_XOR--简介">简介</a><a href="#MSCATTER_XOR--数学语义">数学语义</a><a href="#MSCATTER_XOR--c-接口">C++ 接口</a><a href="#MSCATTER_XOR--约束与默认值">约束与默认值</a><a href="#MSCATTER_XOR--示例">示例</a><a href="#MSCATTER_XOR--bundle-对照">Bundle 对照</a><a href="#MSCATTER_XOR--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="MSCATTER_XOR--简介">简介</h2>
 <p><code>MSCATTER_XOR</code> 使用索引 Tile 中的 S32/U32/S64/U64
@@ -5548,7 +5549,7 @@ ASL</a></p>
 </article>
 <article id="TABS" data-title="TABS">
 <h1 id="TABS--tabs">TABS</h1><nav class="sections" aria-label="本页目录"><a href="#TABS--简介">简介</a><a href="#TABS--数学语义">数学语义</a><a href="#TABS--c-接口">C++ 接口</a><a href="#TABS--约束与默认值">约束与默认值</a><a href="#TABS--示例">示例</a><a href="#TABS--bundle-对照">Bundle 对照</a><a href="#TABS--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TABS--简介">简介</h2>
 <p><code>TABS</code> 是由 VEC 执行的选择器编码 Tile
@@ -5668,7 +5669,7 @@ ASL</a></p>
 </article>
 <article id="TADD" data-title="TADD">
 <h1 id="TADD--tadd">TADD</h1><nav class="sections" aria-label="本页目录"><a href="#TADD--简介">简介</a><a href="#TADD--数学语义">数学语义</a><a href="#TADD--c-接口">C++ 接口</a><a href="#TADD--约束与默认值">约束与默认值</a><a href="#TADD--示例">示例</a><a href="#TADD--bundle-对照">Bundle 对照</a><a href="#TADD--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TADD--简介">简介</h2>
 <p><code>TADD</code> 是由 VEC 执行的选择器编码 Tile
@@ -5850,7 +5851,7 @@ ASL</a></p>
 </article>
 <article id="TADDS" data-title="TADDS">
 <h1 id="TADDS--tadds">TADDS</h1><nav class="sections" aria-label="本页目录"><a href="#TADDS--简介">简介</a><a href="#TADDS--数学语义">数学语义</a><a href="#TADDS--c-接口">C++ 接口</a><a href="#TADDS--约束与默认值">约束与默认值</a><a href="#TADDS--示例">示例</a><a href="#TADDS--bundle-对照">Bundle 对照</a><a href="#TADDS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TADDS--简介">简介</h2>
 <p><code>TADDS</code> 将参与运算的 PE 的 private-GPR 标量加到每个有效
@@ -5971,7 +5972,7 @@ ASL</a></p>
 </article>
 <article id="TAND" data-title="TAND">
 <h1 id="TAND--tand">TAND</h1><nav class="sections" aria-label="本页目录"><a href="#TAND--简介">简介</a><a href="#TAND--数学语义">数学语义</a><a href="#TAND--c-接口">C++ 接口</a><a href="#TAND--约束与默认值">约束与默认值</a><a href="#TAND--示例">示例</a><a href="#TAND--bundle-对照">Bundle 对照</a><a href="#TAND--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TAND--简介">简介</h2>
 <p><code>TAND</code> 是由 VEC 执行的选择器编码 Tile
@@ -6109,7 +6110,7 @@ ASL</a></p>
 </article>
 <article id="TANDS" data-title="TANDS">
 <h1 id="TANDS--tands">TANDS</h1><nav class="sections" aria-label="本页目录"><a href="#TANDS--简介">简介</a><a href="#TANDS--数学语义">数学语义</a><a href="#TANDS--c-接口">C++ 接口</a><a href="#TANDS--约束与默认值">约束与默认值</a><a href="#TANDS--示例">示例</a><a href="#TANDS--bundle-对照">Bundle 对照</a><a href="#TANDS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TANDS--简介">简介</h2>
 <p><code>TANDS</code>
@@ -6232,7 +6233,7 @@ ASL</a></p>
 </article>
 <article id="TCI" data-title="TCI">
 <h1 id="TCI--tci">TCI</h1><nav class="sections" aria-label="本页目录"><a href="#TCI--简介">简介</a><a href="#TCI--数学语义">数学语义</a><a href="#TCI--c-接口">C++ 接口</a><a href="#TCI--约束与默认值">约束与默认值</a><a href="#TCI--示例">示例</a><a href="#TCI--bundle-对照">Bundle 对照</a><a href="#TCI--参考">参考</a></nav>
-<p><strong>初始化与不规则访问</strong> · <strong>SFU</strong> · 0.59
+<p><strong>初始化与不规则访问</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCI--简介">简介</h2>
 <p><code>TCI</code>
@@ -6369,7 +6370,7 @@ ASL</a></p>
 </article>
 <article id="TCMP" data-title="TCMP">
 <h1 id="TCMP--tcmp">TCMP</h1><nav class="sections" aria-label="本页目录"><a href="#TCMP--简介">简介</a><a href="#TCMP--数学语义">数学语义</a><a href="#TCMP--c-接口">C++ 接口</a><a href="#TCMP--约束与默认值">约束与默认值</a><a href="#TCMP--示例">示例</a><a href="#TCMP--bundle-对照">Bundle 对照</a><a href="#TCMP--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCMP--简介">简介</h2>
 <p><code>TCMP</code> 是由 VEC 执行的比较操作。NORM 布局产生 packed
@@ -6537,7 +6538,7 @@ ASL</a></p>
 </article>
 <article id="TCMPS" data-title="TCMPS">
 <h1 id="TCMPS--tcmps">TCMPS</h1><nav class="sections" aria-label="本页目录"><a href="#TCMPS--简介">简介</a><a href="#TCMPS--数学语义">数学语义</a><a href="#TCMPS--c-接口">C++ 接口</a><a href="#TCMPS--约束与默认值">约束与默认值</a><a href="#TCMPS--示例">示例</a><a href="#TCMPS--bundle-对照">Bundle 对照</a><a href="#TCMPS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCMPS--简介">简介</h2>
 <p><code>TCMPS</code> 按照 CMode 将每个有效 Tile 元素与每 PE
@@ -6689,7 +6690,7 @@ ASL</a></p>
 </article>
 <article id="TCOLARGMAX" data-title="TCOLARGMAX">
 <h1 id="TCOLARGMAX--tcolargmax">TCOLARGMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLARGMAX--简介">简介</a><a href="#TCOLARGMAX--数学语义">数学语义</a><a href="#TCOLARGMAX--c-接口">C++ 接口</a><a href="#TCOLARGMAX--约束与默认值">约束与默认值</a><a href="#TCOLARGMAX--示例">示例</a><a href="#TCOLARGMAX--bundle-对照">Bundle 对照</a><a href="#TCOLARGMAX--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLARGMAX--简介">简介</h2>
 <p><code>TCOLARGMAX</code>
@@ -6809,7 +6810,7 @@ ASL</a></p>
 </article>
 <article id="TCOLARGMIN" data-title="TCOLARGMIN">
 <h1 id="TCOLARGMIN--tcolargmin">TCOLARGMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLARGMIN--简介">简介</a><a href="#TCOLARGMIN--数学语义">数学语义</a><a href="#TCOLARGMIN--c-接口">C++ 接口</a><a href="#TCOLARGMIN--约束与默认值">约束与默认值</a><a href="#TCOLARGMIN--示例">示例</a><a href="#TCOLARGMIN--bundle-对照">Bundle 对照</a><a href="#TCOLARGMIN--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLARGMIN--简介">简介</h2>
 <p><code>TCOLARGMIN</code>
@@ -6929,7 +6930,7 @@ ASL</a></p>
 </article>
 <article id="TCOLEXPAND" data-title="TCOLEXPAND">
 <h1 id="TCOLEXPAND--tcolexpand">TCOLEXPAND</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPAND--简介">简介</a><a href="#TCOLEXPAND--数学语义">数学语义</a><a href="#TCOLEXPAND--c-接口">C++ 接口</a><a href="#TCOLEXPAND--约束与默认值">约束与默认值</a><a href="#TCOLEXPAND--示例">示例</a><a href="#TCOLEXPAND--bundle-对照">Bundle 对照</a><a href="#TCOLEXPAND--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLEXPAND--简介">简介</h2>
 <p><code>TCOLEXPAND</code> 将列广播源逐位复制到每个有效目标行。</p>
@@ -7046,7 +7047,7 @@ ASL</a></p>
 </article>
 <article id="TCOLEXPANDADD" data-title="TCOLEXPANDADD">
 <h1 id="TCOLEXPANDADD--tcolexpandadd">TCOLEXPANDADD</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDADD--简介">简介</a><a href="#TCOLEXPANDADD--数学语义">数学语义</a><a href="#TCOLEXPANDADD--c-接口">C++ 接口</a><a href="#TCOLEXPANDADD--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDADD--示例">示例</a><a href="#TCOLEXPANDADD--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDADD--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLEXPANDADD--简介">简介</h2>
 <p><code>TCOLEXPANDADD</code> 将每个完整形状元素加上同列广播值。</p>
@@ -7172,7 +7173,7 @@ ASL</a></p>
 </article>
 <article id="TCOLEXPANDDIV" data-title="TCOLEXPANDDIV">
 <h1 id="TCOLEXPANDDIV--tcolexpanddiv">TCOLEXPANDDIV</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDDIV--简介">简介</a><a href="#TCOLEXPANDDIV--数学语义">数学语义</a><a href="#TCOLEXPANDDIV--c-接口">C++ 接口</a><a href="#TCOLEXPANDDIV--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDDIV--示例">示例</a><a href="#TCOLEXPANDDIV--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDDIV--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLEXPANDDIV--简介">简介</h2>
 <p><code>TCOLEXPANDDIV</code> 将每个完整形状元素除以同列广播值。</p>
@@ -7298,7 +7299,7 @@ ASL</a></p>
 </article>
 <article id="TCOLEXPANDEXPDIF" data-title="TCOLEXPANDEXPDIF">
 <h1 id="TCOLEXPANDEXPDIF--tcolexpandexpdif">TCOLEXPANDEXPDIF</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDEXPDIF--简介">简介</a><a href="#TCOLEXPANDEXPDIF--数学语义">数学语义</a><a href="#TCOLEXPANDEXPDIF--c-接口">C++ 接口</a><a href="#TCOLEXPANDEXPDIF--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDEXPDIF--示例">示例</a><a href="#TCOLEXPANDEXPDIF--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDEXPDIF--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLEXPANDEXPDIF--简介">简介</h2>
 <p><code>TCOLEXPANDEXPDIF</code>
@@ -7425,7 +7426,7 @@ ASL</a></p>
 </article>
 <article id="TCOLEXPANDMAX" data-title="TCOLEXPANDMAX">
 <h1 id="TCOLEXPANDMAX--tcolexpandmax">TCOLEXPANDMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDMAX--简介">简介</a><a href="#TCOLEXPANDMAX--数学语义">数学语义</a><a href="#TCOLEXPANDMAX--c-接口">C++ 接口</a><a href="#TCOLEXPANDMAX--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDMAX--示例">示例</a><a href="#TCOLEXPANDMAX--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDMAX--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLEXPANDMAX--简介">简介</h2>
 <p><code>TCOLEXPANDMAX</code>
@@ -7552,7 +7553,7 @@ ASL</a></p>
 </article>
 <article id="TCOLEXPANDMIN" data-title="TCOLEXPANDMIN">
 <h1 id="TCOLEXPANDMIN--tcolexpandmin">TCOLEXPANDMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDMIN--简介">简介</a><a href="#TCOLEXPANDMIN--数学语义">数学语义</a><a href="#TCOLEXPANDMIN--c-接口">C++ 接口</a><a href="#TCOLEXPANDMIN--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDMIN--示例">示例</a><a href="#TCOLEXPANDMIN--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDMIN--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLEXPANDMIN--简介">简介</h2>
 <p><code>TCOLEXPANDMIN</code>
@@ -7679,7 +7680,7 @@ ASL</a></p>
 </article>
 <article id="TCOLEXPANDMUL" data-title="TCOLEXPANDMUL">
 <h1 id="TCOLEXPANDMUL--tcolexpandmul">TCOLEXPANDMUL</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDMUL--简介">简介</a><a href="#TCOLEXPANDMUL--数学语义">数学语义</a><a href="#TCOLEXPANDMUL--c-接口">C++ 接口</a><a href="#TCOLEXPANDMUL--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDMUL--示例">示例</a><a href="#TCOLEXPANDMUL--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDMUL--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLEXPANDMUL--简介">简介</h2>
 <p><code>TCOLEXPANDMUL</code> 将每个完整形状元素乘以同列广播值。</p>
@@ -7805,7 +7806,7 @@ ASL</a></p>
 </article>
 <article id="TCOLEXPANDSUB" data-title="TCOLEXPANDSUB">
 <h1 id="TCOLEXPANDSUB--tcolexpandsub">TCOLEXPANDSUB</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLEXPANDSUB--简介">简介</a><a href="#TCOLEXPANDSUB--数学语义">数学语义</a><a href="#TCOLEXPANDSUB--c-接口">C++ 接口</a><a href="#TCOLEXPANDSUB--约束与默认值">约束与默认值</a><a href="#TCOLEXPANDSUB--示例">示例</a><a href="#TCOLEXPANDSUB--bundle-对照">Bundle 对照</a><a href="#TCOLEXPANDSUB--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLEXPANDSUB--简介">简介</h2>
 <p><code>TCOLEXPANDSUB</code> 从每个完整形状元素中减去同列广播值。</p>
@@ -7931,7 +7932,7 @@ ASL</a></p>
 </article>
 <article id="TCOLMAX" data-title="TCOLMAX">
 <h1 id="TCOLMAX--tcolmax">TCOLMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLMAX--简介">简介</a><a href="#TCOLMAX--数学语义">数学语义</a><a href="#TCOLMAX--c-接口">C++ 接口</a><a href="#TCOLMAX--约束与默认值">约束与默认值</a><a href="#TCOLMAX--示例">示例</a><a href="#TCOLMAX--bundle-对照">Bundle 对照</a><a href="#TCOLMAX--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLMAX--简介">简介</h2>
 <p><code>TCOLMAX</code>
@@ -8055,7 +8056,7 @@ ASL</a></p>
 </article>
 <article id="TCOLMIN" data-title="TCOLMIN">
 <h1 id="TCOLMIN--tcolmin">TCOLMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLMIN--简介">简介</a><a href="#TCOLMIN--数学语义">数学语义</a><a href="#TCOLMIN--c-接口">C++ 接口</a><a href="#TCOLMIN--约束与默认值">约束与默认值</a><a href="#TCOLMIN--示例">示例</a><a href="#TCOLMIN--bundle-对照">Bundle 对照</a><a href="#TCOLMIN--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLMIN--简介">简介</h2>
 <p><code>TCOLMIN</code>
@@ -8179,7 +8180,7 @@ ASL</a></p>
 </article>
 <article id="TCOLPROD" data-title="TCOLPROD">
 <h1 id="TCOLPROD--tcolprod">TCOLPROD</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLPROD--简介">简介</a><a href="#TCOLPROD--数学语义">数学语义</a><a href="#TCOLPROD--c-接口">C++ 接口</a><a href="#TCOLPROD--约束与默认值">约束与默认值</a><a href="#TCOLPROD--示例">示例</a><a href="#TCOLPROD--bundle-对照">Bundle 对照</a><a href="#TCOLPROD--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLPROD--简介">简介</h2>
 <p><code>TCOLPROD</code> 按行号递增顺序，以对应类型的乘法归约每列。</p>
@@ -8302,7 +8303,7 @@ ASL</a></p>
 </article>
 <article id="TCOLSUM" data-title="TCOLSUM">
 <h1 id="TCOLSUM--tcolsum">TCOLSUM</h1><nav class="sections" aria-label="本页目录"><a href="#TCOLSUM--简介">简介</a><a href="#TCOLSUM--数学语义">数学语义</a><a href="#TCOLSUM--c-接口">C++ 接口</a><a href="#TCOLSUM--约束与默认值">约束与默认值</a><a href="#TCOLSUM--示例">示例</a><a href="#TCOLSUM--bundle-对照">Bundle 对照</a><a href="#TCOLSUM--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCOLSUM--简介">简介</h2>
 <p><code>TCOLSUM</code> 按行号递增顺序，以对应类型的加法归约每列。</p>
@@ -8425,7 +8426,7 @@ ASL</a></p>
 </article>
 <article id="TCVT" data-title="TCVT">
 <h1 id="TCVT--tcvt">TCVT</h1><nav class="sections" aria-label="本页目录"><a href="#TCVT--简介">简介</a><a href="#TCVT--数学语义">数学语义</a><a href="#TCVT--c-接口">C++ 接口</a><a href="#TCVT--约束与默认值">约束与默认值</a><a href="#TCVT--示例">示例</a><a href="#TCVT--bundle-对照">Bundle 对照</a><a href="#TCVT--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TCVT--简介">简介</h2>
 <p><code>TCVT(dst, src)</code> 将 <code>src</code>
@@ -8731,7 +8732,7 @@ ASL</a></p>
 </article>
 <article id="TDIV" data-title="TDIV">
 <h1 id="TDIV--tdiv">TDIV</h1><nav class="sections" aria-label="本页目录"><a href="#TDIV--简介">简介</a><a href="#TDIV--数学语义">数学语义</a><a href="#TDIV--c-接口">C++ 接口</a><a href="#TDIV--约束与默认值">约束与默认值</a><a href="#TDIV--示例">示例</a><a href="#TDIV--bundle-对照">Bundle 对照</a><a href="#TDIV--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TDIV--简介">简介</h2>
 <p><code>TDIV</code> 是由 SFU 执行的选择器编码 Tile
@@ -8859,7 +8860,7 @@ ASL</a></p>
 </article>
 <article id="TDIVS" data-title="TDIVS">
 <h1 id="TDIVS--tdivs">TDIVS</h1><nav class="sections" aria-label="本页目录"><a href="#TDIVS--简介">简介</a><a href="#TDIVS--数学语义">数学语义</a><a href="#TDIVS--c-接口">C++ 接口</a><a href="#TDIVS--约束与默认值">约束与默认值</a><a href="#TDIVS--示例">示例</a><a href="#TDIVS--bundle-对照">Bundle 对照</a><a href="#TDIVS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>SFU</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TDIVS--简介">简介</h2>
 <p><code>TDIVS</code> 按照选定的数值解释，将每个有效 Tile 元素除以一个
@@ -8980,7 +8981,7 @@ ASL</a></p>
 </article>
 <article id="TEXP" data-title="TEXP">
 <h1 id="TEXP--texp">TEXP</h1><nav class="sections" aria-label="本页目录"><a href="#TEXP--简介">简介</a><a href="#TEXP--数学语义">数学语义</a><a href="#TEXP--c-接口">C++ 接口</a><a href="#TEXP--约束与默认值">约束与默认值</a><a href="#TEXP--示例">示例</a><a href="#TEXP--bundle-对照">Bundle 对照</a><a href="#TEXP--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TEXP--简介">简介</h2>
 <p><code>TEXP</code> 是由 SFU 执行的选择器编码 Tile
@@ -9095,7 +9096,7 @@ ASL</a></p>
 </article>
 <article id="TEXPANDS" data-title="TEXPANDS">
 <h1 id="TEXPANDS--texpands">TEXPANDS</h1><nav class="sections" aria-label="本页目录"><a href="#TEXPANDS--简介">简介</a><a href="#TEXPANDS--数学语义">数学语义</a><a href="#TEXPANDS--c-接口">C++ 接口</a><a href="#TEXPANDS--约束与默认值">约束与默认值</a><a href="#TEXPANDS--示例">示例</a><a href="#TEXPANDS--bundle-对照">Bundle 对照</a><a href="#TEXPANDS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TEXPANDS--简介">简介</h2>
 <p><code>TEXPANDS</code>
@@ -9208,7 +9209,7 @@ ASL</a></p>
 </article>
 <article id="TEXPDIF" data-title="TEXPDIF">
 <h1 id="TEXPDIF--texpdif">TEXPDIF</h1><nav class="sections" aria-label="本页目录"><a href="#TEXPDIF--简介">简介</a><a href="#TEXPDIF--数学语义">数学语义</a><a href="#TEXPDIF--c-接口">C++ 接口</a><a href="#TEXPDIF--约束与默认值">约束与默认值</a><a href="#TEXPDIF--示例">示例</a><a href="#TEXPDIF--bundle-对照">Bundle 对照</a><a href="#TEXPDIF--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TEXPDIF--简介">简介</h2>
 <p><code>TEXPDIF</code> 是 PTO ISA 0.59.0 清单中的 SFU
@@ -9277,7 +9278,7 @@ ASL</a></p>
 </article>
 <article id="TFMA" data-title="TFMA">
 <h1 id="TFMA--tfma">TFMA</h1><nav class="sections" aria-label="本页目录"><a href="#TFMA--简介">简介</a><a href="#TFMA--数学语义">数学语义</a><a href="#TFMA--c-接口">C++ 接口</a><a href="#TFMA--约束与默认值">约束与默认值</a><a href="#TFMA--示例">示例</a><a href="#TFMA--bundle-对照">Bundle 对照</a><a href="#TFMA--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TFMA--简介">简介</h2>
 <p><code>TFMA</code> 对三个 Local Tile
@@ -9403,7 +9404,7 @@ ASL</a></p>
 </article>
 <article id="TGATHER" data-title="TGATHER">
 <h1 id="TGATHER--tgather">TGATHER</h1><nav class="sections" aria-label="本页目录"><a href="#TGATHER--简介">简介</a><a href="#TGATHER--数学语义">数学语义</a><a href="#TGATHER--c-接口">C++ 接口</a><a href="#TGATHER--约束与默认值">约束与默认值</a><a href="#TGATHER--示例">示例</a><a href="#TGATHER--bundle-对照">Bundle 对照</a><a href="#TGATHER--参考">参考</a></nav>
-<p><strong>初始化与不规则访问</strong> · <strong>SFU</strong> · 0.59
+<p><strong>初始化与不规则访问</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TGATHER--简介">简介</h2>
 <p><code>TGATHER</code> 从各自独立选择的源行中收集值。</p>
@@ -9533,7 +9534,7 @@ ASL</a></p>
 </article>
 <article id="TGEMV" data-title="TGEMV">
 <h1 id="TGEMV--tgemv">TGEMV</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV--简介">简介</a><a href="#TGEMV--数学语义">数学语义</a><a href="#TGEMV--c-接口">C++ 接口</a><a href="#TGEMV--约束与默认值">约束与默认值</a><a href="#TGEMV--示例">示例</a><a href="#TGEMV--bundle-对照">Bundle 对照</a><a href="#TGEMV--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TGEMV--简介">简介</h2>
 <p><code>TGEMV</code> 将矩阵与向量相乘并发布新的目标。</p>
@@ -9707,7 +9708,7 @@ ASL</a></p>
 </article>
 <article id="TGEMV_ACC" data-title="TGEMV_ACC">
 <h1 id="TGEMV_ACC--tgemv_acc">TGEMV_ACC</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV_ACC--简介">简介</a><a href="#TGEMV_ACC--数学语义">数学语义</a><a href="#TGEMV_ACC--c-接口">C++ 接口</a><a href="#TGEMV_ACC--约束与默认值">约束与默认值</a><a href="#TGEMV_ACC--示例">示例</a><a href="#TGEMV_ACC--bundle-对照">Bundle 对照</a><a href="#TGEMV_ACC--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TGEMV_ACC--简介">简介</h2>
 <p><code>TGEMV_ACC</code> 将矩阵与向量相乘，并把结果累加到提供的 Tile
@@ -9884,7 +9885,7 @@ ASL</a></p>
 </article>
 <article id="TGEMV_BIAS" data-title="TGEMV_BIAS">
 <h1 id="TGEMV_BIAS--tgemv_bias">TGEMV_BIAS</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV_BIAS--简介">简介</a><a href="#TGEMV_BIAS--数学语义">数学语义</a><a href="#TGEMV_BIAS--c-接口">C++ 接口</a><a href="#TGEMV_BIAS--约束与默认值">约束与默认值</a><a href="#TGEMV_BIAS--示例">示例</a><a href="#TGEMV_BIAS--bundle-对照">Bundle 对照</a><a href="#TGEMV_BIAS--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TGEMV_BIAS--简介">简介</h2>
 <p><code>TGEMV_BIAS</code> 将矩阵与向量相乘后加上 bias Tile。</p>
@@ -10072,7 +10073,7 @@ ASL</a></p>
 </article>
 <article id="TGEMV_MX" data-title="TGEMV_MX">
 <h1 id="TGEMV_MX--tgemv_mx">TGEMV_MX</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV_MX--简介">简介</a><a href="#TGEMV_MX--数学语义">数学语义</a><a href="#TGEMV_MX--c-接口">C++ 接口</a><a href="#TGEMV_MX--约束与默认值">约束与默认值</a><a href="#TGEMV_MX--示例">示例</a><a href="#TGEMV_MX--bundle-对照">Bundle 对照</a><a href="#TGEMV_MX--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TGEMV_MX--简介">简介</h2>
 <p><code>TGEMV_MX</code> 将经过缩放的矩阵与向量相乘并发布新的目标。</p>
@@ -10373,7 +10374,7 @@ ASL</a></p>
 </article>
 <article id="TGEMV_MX_ACC" data-title="TGEMV_MX_ACC">
 <h1 id="TGEMV_MX_ACC--tgemv_mx_acc">TGEMV_MX_ACC</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV_MX_ACC--简介">简介</a><a href="#TGEMV_MX_ACC--数学语义">数学语义</a><a href="#TGEMV_MX_ACC--c-接口">C++ 接口</a><a href="#TGEMV_MX_ACC--约束与默认值">约束与默认值</a><a href="#TGEMV_MX_ACC--示例">示例</a><a href="#TGEMV_MX_ACC--bundle-对照">Bundle 对照</a><a href="#TGEMV_MX_ACC--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TGEMV_MX_ACC--简介">简介</h2>
 <p><code>TGEMV_MX_ACC</code>
@@ -10693,7 +10694,7 @@ ASL</a></p>
 </article>
 <article id="TGEMV_MX_BIAS" data-title="TGEMV_MX_BIAS">
 <h1 id="TGEMV_MX_BIAS--tgemv_mx_bias">TGEMV_MX_BIAS</h1><nav class="sections" aria-label="本页目录"><a href="#TGEMV_MX_BIAS--简介">简介</a><a href="#TGEMV_MX_BIAS--数学语义">数学语义</a><a href="#TGEMV_MX_BIAS--c-接口">C++ 接口</a><a href="#TGEMV_MX_BIAS--约束与默认值">约束与默认值</a><a href="#TGEMV_MX_BIAS--示例">示例</a><a href="#TGEMV_MX_BIAS--bundle-对照">Bundle 对照</a><a href="#TGEMV_MX_BIAS--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TGEMV_MX_BIAS--简介">简介</h2>
 <p><code>TGEMV_MX_BIAS</code> 将经过缩放的矩阵与向量相乘后加上 bias
@@ -11013,7 +11014,7 @@ ASL</a></p>
 </article>
 <article id="TGPR2T" data-title="TGPR2T">
 <h1 id="TGPR2T--tgpr2t">TGPR2T</h1><nav class="sections" aria-label="本页目录"><a href="#TGPR2T--简介">简介</a><a href="#TGPR2T--数学语义">数学语义</a><a href="#TGPR2T--c-接口">C++ 接口</a><a href="#TGPR2T--约束与默认值">约束与默认值</a><a href="#TGPR2T--示例">示例</a><a href="#TGPR2T--bundle-对照">Bundle 对照</a><a href="#TGPR2T--参考">参考</a></nav>
-<p><strong>布局与重排</strong> · <strong>SFU</strong> · 0.59
+<p><strong>布局与重排</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TGPR2T--简介">简介</h2>
 <p><code>TGPR2T</code> 将四个 64-bit GPR predicate plane carrier
@@ -11348,7 +11349,7 @@ href="https://github.com/PTO-ISA/pto-spec/blob/42067d0f2890b8c013a868bd1247ebc64
 </article>
 <article id="TLEA" data-title="TLEA">
 <h1 id="TLEA--tlea">TLEA</h1><nav class="sections" aria-label="本页目录"><a href="#TLEA--简介">简介</a><a href="#TLEA--数学语义">数学语义</a><a href="#TLEA--c-接口">C++ 接口</a><a href="#TLEA--约束与默认值">约束与默认值</a><a href="#TLEA--示例">示例</a><a href="#TLEA--bundle-对照">Bundle 对照</a><a href="#TLEA--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TLEA--简介">简介</h2>
 <p><code>TLEA</code> 将 Local 源 Tile 中的逻辑元素索引扩展为 64
@@ -11501,7 +11502,7 @@ ASL</a></p>
 </article>
 <article id="TLOAD" data-title="TLOAD">
 <h1 id="TLOAD--tload">TLOAD</h1><nav class="sections" aria-label="本页目录"><a href="#TLOAD--简介">简介</a><a href="#TLOAD--数学语义">数学语义</a><a href="#TLOAD--c-接口">C++ 接口</a><a href="#TLOAD--约束与默认值">约束与默认值</a><a href="#TLOAD--示例">示例</a><a href="#TLOAD--bundle-对照">Bundle 对照</a><a href="#TLOAD--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TLOAD--简介">简介</h2>
 <p><code>TLOAD</code> 加载一个普通的 Local 或 Shared 矩形，或将 GM
@@ -11895,7 +11896,7 @@ ASL</a></p>
 </article>
 <article id="TLOG" data-title="TLOG">
 <h1 id="TLOG--tlog">TLOG</h1><nav class="sections" aria-label="本页目录"><a href="#TLOG--简介">简介</a><a href="#TLOG--数学语义">数学语义</a><a href="#TLOG--c-接口">C++ 接口</a><a href="#TLOG--约束与默认值">约束与默认值</a><a href="#TLOG--示例">示例</a><a href="#TLOG--bundle-对照">Bundle 对照</a><a href="#TLOG--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TLOG--简介">简介</h2>
 <p><code>TLOG</code> computes the same-type natural logarithm of every
@@ -12009,7 +12010,7 @@ ASL</a></p>
 </article>
 <article id="TMATMUL" data-title="TMATMUL">
 <h1 id="TMATMUL--tmatmul">TMATMUL</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL--简介">简介</a><a href="#TMATMUL--数学语义">数学语义</a><a href="#TMATMUL--c-接口">C++ 接口</a><a href="#TMATMUL--约束与默认值">约束与默认值</a><a href="#TMATMUL--示例">示例</a><a href="#TMATMUL--bundle-对照">Bundle 对照</a><a href="#TMATMUL--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMATMUL--简介">简介</h2>
 <p><code>TMATMUL</code> 将矩阵相乘并发布一个新的目标 Tile。</p>
@@ -12221,7 +12222,7 @@ ASL</a></p>
 </article>
 <article id="TMATMUL_ACC" data-title="TMATMUL_ACC">
 <h1 id="TMATMUL_ACC--tmatmul_acc">TMATMUL_ACC</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL_ACC--简介">简介</a><a href="#TMATMUL_ACC--数学语义">数学语义</a><a href="#TMATMUL_ACC--c-接口">C++ 接口</a><a href="#TMATMUL_ACC--约束与默认值">约束与默认值</a><a href="#TMATMUL_ACC--示例">示例</a><a href="#TMATMUL_ACC--bundle-对照">Bundle 对照</a><a href="#TMATMUL_ACC--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMATMUL_ACC--简介">简介</h2>
 <p><code>TMATMUL_ACC</code> 将矩阵相乘的结果累加到提供的累加器 Tile
@@ -12442,7 +12443,7 @@ ASL</a></p>
 </article>
 <article id="TMATMUL_BIAS" data-title="TMATMUL_BIAS">
 <h1 id="TMATMUL_BIAS--tmatmul_bias">TMATMUL_BIAS</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL_BIAS--简介">简介</a><a href="#TMATMUL_BIAS--数学语义">数学语义</a><a href="#TMATMUL_BIAS--c-接口">C++ 接口</a><a href="#TMATMUL_BIAS--约束与默认值">约束与默认值</a><a href="#TMATMUL_BIAS--示例">示例</a><a href="#TMATMUL_BIAS--bundle-对照">Bundle 对照</a><a href="#TMATMUL_BIAS--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMATMUL_BIAS--简介">简介</h2>
 <p><code>TMATMUL_BIAS</code> 将矩阵相乘后加上 Bias Tile。</p>
@@ -12662,7 +12663,7 @@ ASL</a></p>
 </article>
 <article id="TMATMUL_MX" data-title="TMATMUL_MX">
 <h1 id="TMATMUL_MX--tmatmul_mx">TMATMUL_MX</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL_MX--简介">简介</a><a href="#TMATMUL_MX--数学语义">数学语义</a><a href="#TMATMUL_MX--c-接口">C++ 接口</a><a href="#TMATMUL_MX--约束与默认值">约束与默认值</a><a href="#TMATMUL_MX--示例">示例</a><a href="#TMATMUL_MX--bundle-对照">Bundle 对照</a><a href="#TMATMUL_MX--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMATMUL_MX--简介">简介</h2>
 <p><code>TMATMUL_MX</code> 将经过缩放的矩阵相乘 并发布到新的目标中
@@ -12971,7 +12972,7 @@ ASL</a></p>
 </article>
 <article id="TMATMUL_MX_ACC" data-title="TMATMUL_MX_ACC">
 <h1 id="TMATMUL_MX_ACC--tmatmul_mx_acc">TMATMUL_MX_ACC</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL_MX_ACC--简介">简介</a><a href="#TMATMUL_MX_ACC--数学语义">数学语义</a><a href="#TMATMUL_MX_ACC--c-接口">C++ 接口</a><a href="#TMATMUL_MX_ACC--约束与默认值">约束与默认值</a><a href="#TMATMUL_MX_ACC--示例">示例</a><a href="#TMATMUL_MX_ACC--bundle-对照">Bundle 对照</a><a href="#TMATMUL_MX_ACC--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMATMUL_MX_ACC--简介">简介</h2>
 <p><code>TMATMUL_MX_ACC</code>
@@ -13288,7 +13289,7 @@ ASL</a></p>
 </article>
 <article id="TMATMUL_MX_BIAS" data-title="TMATMUL_MX_BIAS">
 <h1 id="TMATMUL_MX_BIAS--tmatmul_mx_bias">TMATMUL_MX_BIAS</h1><nav class="sections" aria-label="本页目录"><a href="#TMATMUL_MX_BIAS--简介">简介</a><a href="#TMATMUL_MX_BIAS--数学语义">数学语义</a><a href="#TMATMUL_MX_BIAS--c-接口">C++ 接口</a><a href="#TMATMUL_MX_BIAS--约束与默认值">约束与默认值</a><a href="#TMATMUL_MX_BIAS--示例">示例</a><a href="#TMATMUL_MX_BIAS--bundle-对照">Bundle 对照</a><a href="#TMATMUL_MX_BIAS--参考">参考</a></nav>
-<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59
+<p><strong>矩阵与矩阵向量计算</strong> · <strong>CUBE</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMATMUL_MX_BIAS--简介">简介</h2>
 <p><code>TMATMUL_MX_BIAS</code> 将经过缩放的矩阵相乘后加上 Bias
@@ -13617,7 +13618,7 @@ ASL</a></p>
 </article>
 <article id="TMAX" data-title="TMAX">
 <h1 id="TMAX--tmax">TMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TMAX--简介">简介</a><a href="#TMAX--数学语义">数学语义</a><a href="#TMAX--c-接口">C++ 接口</a><a href="#TMAX--约束与默认值">约束与默认值</a><a href="#TMAX--示例">示例</a><a href="#TMAX--bundle-对照">Bundle 对照</a><a href="#TMAX--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMAX--简介">简介</h2>
 <p><code>TMAX</code> 从对应的 Local Tile
@@ -13744,7 +13745,7 @@ ASL</a></p>
 </article>
 <article id="TMAXS" data-title="TMAXS">
 <h1 id="TMAXS--tmaxs">TMAXS</h1><nav class="sections" aria-label="本页目录"><a href="#TMAXS--简介">简介</a><a href="#TMAXS--数学语义">数学语义</a><a href="#TMAXS--c-接口">C++ 接口</a><a href="#TMAXS--约束与默认值">约束与默认值</a><a href="#TMAXS--示例">示例</a><a href="#TMAXS--bundle-对照">Bundle 对照</a><a href="#TMAXS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMAXS--简介">简介</h2>
 <p><code>TMAXS</code> 选择每个有效 Tile
@@ -13865,7 +13866,7 @@ ASL</a></p>
 </article>
 <article id="TMIN" data-title="TMIN">
 <h1 id="TMIN--tmin">TMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TMIN--简介">简介</a><a href="#TMIN--数学语义">数学语义</a><a href="#TMIN--c-接口">C++ 接口</a><a href="#TMIN--约束与默认值">约束与默认值</a><a href="#TMIN--示例">示例</a><a href="#TMIN--bundle-对照">Bundle 对照</a><a href="#TMIN--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMIN--简介">简介</h2>
 <p><code>TMIN</code> 从对应的 Local Tile
@@ -13992,7 +13993,7 @@ ASL</a></p>
 </article>
 <article id="TMINS" data-title="TMINS">
 <h1 id="TMINS--tmins">TMINS</h1><nav class="sections" aria-label="本页目录"><a href="#TMINS--简介">简介</a><a href="#TMINS--数学语义">数学语义</a><a href="#TMINS--c-接口">C++ 接口</a><a href="#TMINS--约束与默认值">约束与默认值</a><a href="#TMINS--示例">示例</a><a href="#TMINS--bundle-对照">Bundle 对照</a><a href="#TMINS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMINS--简介">简介</h2>
 <p><code>TMINS</code> 选择每个有效 Tile
@@ -14113,7 +14114,7 @@ ASL</a></p>
 </article>
 <article id="TMOV" data-title="TMOV">
 <h1 id="TMOV--tmov">TMOV</h1><nav class="sections" aria-label="本页目录"><a href="#TMOV--简介">简介</a><a href="#TMOV--数学语义">数学语义</a><a href="#TMOV--c-接口">C++ 接口</a><a href="#TMOV--约束与默认值">约束与默认值</a><a href="#TMOV--示例">示例</a><a href="#TMOV--bundle-对照">Bundle 对照</a><a href="#TMOV--参考">参考</a></nav>
-<p><strong>布局与重排</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>布局与重排</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMOV--简介">简介</h2>
 <p><code>TMOV</code> 复制 Local Tile，或在 Local 和 Shared Tile
@@ -14356,7 +14357,7 @@ ASL</a></p>
 </article>
 <article id="TMUL" data-title="TMUL">
 <h1 id="TMUL--tmul">TMUL</h1><nav class="sections" aria-label="本页目录"><a href="#TMUL--简介">简介</a><a href="#TMUL--数学语义">数学语义</a><a href="#TMUL--c-接口">C++ 接口</a><a href="#TMUL--约束与默认值">约束与默认值</a><a href="#TMUL--示例">示例</a><a href="#TMUL--bundle-对照">Bundle 对照</a><a href="#TMUL--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMUL--简介">简介</h2>
 <p><code>TMUL</code> 将两个 Local Tile 的对应元素相乘。</p>
@@ -14482,7 +14483,7 @@ ASL</a></p>
 </article>
 <article id="TMULS" data-title="TMULS">
 <h1 id="TMULS--tmuls">TMULS</h1><nav class="sections" aria-label="本页目录"><a href="#TMULS--简介">简介</a><a href="#TMULS--数学语义">数学语义</a><a href="#TMULS--c-接口">C++ 接口</a><a href="#TMULS--约束与默认值">约束与默认值</a><a href="#TMULS--示例">示例</a><a href="#TMULS--bundle-对照">Bundle 对照</a><a href="#TMULS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TMULS--简介">简介</h2>
 <p><code>TMULS</code> 将每个有效 Local Tile 元素乘以 private-GPR
@@ -14603,7 +14604,7 @@ ASL</a></p>
 </article>
 <article id="TNEG" data-title="TNEG">
 <h1 id="TNEG--tneg">TNEG</h1><nav class="sections" aria-label="本页目录"><a href="#TNEG--简介">简介</a><a href="#TNEG--数学语义">数学语义</a><a href="#TNEG--c-接口">C++ 接口</a><a href="#TNEG--约束与默认值">约束与默认值</a><a href="#TNEG--示例">示例</a><a href="#TNEG--bundle-对照">Bundle 对照</a><a href="#TNEG--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TNEG--简介">简介</h2>
 <p><code>TNEG</code> 对每个元素执行对应类型的逐元素算术取负。</p>
@@ -14716,7 +14717,7 @@ ASL</a></p>
 </article>
 <article id="TNOT" data-title="TNOT">
 <h1 id="TNOT--tnot">TNOT</h1><nav class="sections" aria-label="本页目录"><a href="#TNOT--简介">简介</a><a href="#TNOT--数学语义">数学语义</a><a href="#TNOT--c-接口">C++ 接口</a><a href="#TNOT--约束与默认值">约束与默认值</a><a href="#TNOT--示例">示例</a><a href="#TNOT--bundle-对照">Bundle 对照</a><a href="#TNOT--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TNOT--简介">简介</h2>
 <p><code>TNOT</code> 对 Local 整数 Tile 执行按元素宽度的按位取反。</p>
@@ -14831,7 +14832,7 @@ ASL</a></p>
 </article>
 <article id="TOR" data-title="TOR">
 <h1 id="TOR--tor">TOR</h1><nav class="sections" aria-label="本页目录"><a href="#TOR--简介">简介</a><a href="#TOR--数学语义">数学语义</a><a href="#TOR--c-接口">C++ 接口</a><a href="#TOR--约束与默认值">约束与默认值</a><a href="#TOR--示例">示例</a><a href="#TOR--bundle-对照">Bundle 对照</a><a href="#TOR--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TOR--简介">简介</h2>
 <p><code>TOR</code> 对对应整数元素执行按位或。</p>
@@ -14959,7 +14960,7 @@ ASL</a></p>
 </article>
 <article id="TORS" data-title="TORS">
 <h1 id="TORS--tors">TORS</h1><nav class="sections" aria-label="本页目录"><a href="#TORS--简介">简介</a><a href="#TORS--数学语义">数学语义</a><a href="#TORS--c-接口">C++ 接口</a><a href="#TORS--约束与默认值">约束与默认值</a><a href="#TORS--示例">示例</a><a href="#TORS--bundle-对照">Bundle 对照</a><a href="#TORS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TORS--简介">简介</h2>
 <p><code>TORS</code> 对每个有效整数 Tile 元素与一个标量执行按位或。</p>
@@ -15081,7 +15082,7 @@ ASL</a></p>
 </article>
 <article id="TPACK" data-title="TPACK">
 <h1 id="TPACK--tpack">TPACK</h1><nav class="sections" aria-label="本页目录"><a href="#TPACK--简介">简介</a><a href="#TPACK--数学语义">数学语义</a><a href="#TPACK--c-接口">C++ 接口</a><a href="#TPACK--约束与默认值">约束与默认值</a><a href="#TPACK--示例">示例</a><a href="#TPACK--bundle-对照">Bundle 对照</a><a href="#TPACK--参考">参考</a></nav>
-<p><strong>布局与重排</strong> · <strong>SFU</strong> · 0.59
+<p><strong>布局与重排</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TPACK--简介">简介</h2>
 <p><code>TPACK</code> 从两个 Local CUBE 源的对应原始 32-bit word
@@ -15202,7 +15203,7 @@ ASL</a></p>
 </article>
 <article id="TPERMUTE" data-title="TPERMUTE">
 <h1 id="TPERMUTE--tpermute">TPERMUTE</h1><nav class="sections" aria-label="本页目录"><a href="#TPERMUTE--简介">简介</a><a href="#TPERMUTE--数学语义">数学语义</a><a href="#TPERMUTE--c-接口">C++ 接口</a><a href="#TPERMUTE--约束与默认值">约束与默认值</a><a href="#TPERMUTE--示例">示例</a><a href="#TPERMUTE--bundle-对照">Bundle 对照</a><a href="#TPERMUTE--参考">参考</a></nav>
-<p><strong>布局与重排</strong> · <strong>SFU</strong> · 0.59
+<p><strong>布局与重排</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TPERMUTE--简介">简介</h2>
 <p><code>TPERMUTE</code> 使用一个 Local U8 索引 Tile，在两个 Local CUBE
@@ -15304,7 +15305,7 @@ ASL</a></p>
 </article>
 <article id="TPREFETCH" data-title="TPREFETCH">
 <h1 id="TPREFETCH--tprefetch">TPREFETCH</h1><nav class="sections" aria-label="本页目录"><a href="#TPREFETCH--简介">简介</a><a href="#TPREFETCH--数学语义">数学语义</a><a href="#TPREFETCH--c-接口">C++ 接口</a><a href="#TPREFETCH--约束与默认值">约束与默认值</a><a href="#TPREFETCH--示例">示例</a><a href="#TPREFETCH--bundle-对照">Bundle 对照</a><a href="#TPREFETCH--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TPREFETCH--简介">简介</h2>
 <p><code>TPREFETCH</code> 为全部四个 PE 预取一个带类型且带步长的 GM
@@ -15403,7 +15404,7 @@ ASL</a></p>
 </article>
 <article id="TRECIP" data-title="TRECIP">
 <h1 id="TRECIP--trecip">TRECIP</h1><nav class="sections" aria-label="本页目录"><a href="#TRECIP--简介">简介</a><a href="#TRECIP--数学语义">数学语义</a><a href="#TRECIP--c-接口">C++ 接口</a><a href="#TRECIP--约束与默认值">约束与默认值</a><a href="#TRECIP--示例">示例</a><a href="#TRECIP--bundle-对照">Bundle 对照</a><a href="#TRECIP--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TRECIP--简介">简介</h2>
 <p><code>TRECIP</code> 对每个有效元素计算同类型倒数，并并发布新的 Local
@@ -15517,7 +15518,7 @@ ASL</a></p>
 </article>
 <article id="TRELU" data-title="TRELU">
 <h1 id="TRELU--trelu">TRELU</h1><nav class="sections" aria-label="本页目录"><a href="#TRELU--简介">简介</a><a href="#TRELU--数学语义">数学语义</a><a href="#TRELU--c-接口">C++ 接口</a><a href="#TRELU--约束与默认值">约束与默认值</a><a href="#TRELU--示例">示例</a><a href="#TRELU--bundle-对照">Bundle 对照</a><a href="#TRELU--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TRELU--简介">简介</h2>
 <p><code>TRELU</code>
@@ -15631,7 +15632,7 @@ ASL</a></p>
 </article>
 <article id="TREM" data-title="TREM">
 <h1 id="TREM--trem">TREM</h1><nav class="sections" aria-label="本页目录"><a href="#TREM--简介">简介</a><a href="#TREM--数学语义">数学语义</a><a href="#TREM--c-接口">C++ 接口</a><a href="#TREM--约束与默认值">约束与默认值</a><a href="#TREM--示例">示例</a><a href="#TREM--bundle-对照">Bundle 对照</a><a href="#TREM--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TREM--简介">简介</h2>
 <p><code>TREM</code> 对对应元素计算带除数符号的取模结果，并并发布新的
@@ -15752,7 +15753,7 @@ ASL</a></p>
 </article>
 <article id="TREMS" data-title="TREMS">
 <h1 id="TREMS--trems">TREMS</h1><nav class="sections" aria-label="本页目录"><a href="#TREMS--简介">简介</a><a href="#TREMS--数学语义">数学语义</a><a href="#TREMS--c-接口">C++ 接口</a><a href="#TREMS--约束与默认值">约束与默认值</a><a href="#TREMS--示例">示例</a><a href="#TREMS--bundle-对照">Bundle 对照</a><a href="#TREMS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>SFU</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TREMS--简介">简介</h2>
 <p><code>TREMS</code>
@@ -15874,7 +15875,7 @@ ASL</a></p>
 </article>
 <article id="TROWARGMAX" data-title="TROWARGMAX">
 <h1 id="TROWARGMAX--trowargmax">TROWARGMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TROWARGMAX--简介">简介</a><a href="#TROWARGMAX--数学语义">数学语义</a><a href="#TROWARGMAX--c-接口">C++ 接口</a><a href="#TROWARGMAX--约束与默认值">约束与默认值</a><a href="#TROWARGMAX--示例">示例</a><a href="#TROWARGMAX--bundle-对照">Bundle 对照</a><a href="#TROWARGMAX--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWARGMAX--简介">简介</h2>
 <p><code>TROWARGMAX</code> 选择每行最大值对应的最小列索引。</p>
@@ -15986,7 +15987,7 @@ ASL</a></p>
 </article>
 <article id="TROWARGMIN" data-title="TROWARGMIN">
 <h1 id="TROWARGMIN--trowargmin">TROWARGMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TROWARGMIN--简介">简介</a><a href="#TROWARGMIN--数学语义">数学语义</a><a href="#TROWARGMIN--c-接口">C++ 接口</a><a href="#TROWARGMIN--约束与默认值">约束与默认值</a><a href="#TROWARGMIN--示例">示例</a><a href="#TROWARGMIN--bundle-对照">Bundle 对照</a><a href="#TROWARGMIN--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWARGMIN--简介">简介</h2>
 <p><code>TROWARGMIN</code> 选择每行最小值对应的最小列索引。</p>
@@ -16098,7 +16099,7 @@ ASL</a></p>
 </article>
 <article id="TROWEXPAND" data-title="TROWEXPAND">
 <h1 id="TROWEXPAND--trowexpand">TROWEXPAND</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPAND--简介">简介</a><a href="#TROWEXPAND--数学语义">数学语义</a><a href="#TROWEXPAND--c-接口">C++ 接口</a><a href="#TROWEXPAND--约束与默认值">约束与默认值</a><a href="#TROWEXPAND--示例">示例</a><a href="#TROWEXPAND--bundle-对照">Bundle 对照</a><a href="#TROWEXPAND--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWEXPAND--简介">简介</h2>
 <p><code>TROWEXPAND</code> 将行广播值逐位复制到每个有效行。</p>
@@ -16219,7 +16220,7 @@ ASL</a></p>
 </article>
 <article id="TROWEXPANDADD" data-title="TROWEXPANDADD">
 <h1 id="TROWEXPANDADD--trowexpandadd">TROWEXPANDADD</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDADD--简介">简介</a><a href="#TROWEXPANDADD--数学语义">数学语义</a><a href="#TROWEXPANDADD--c-接口">C++ 接口</a><a href="#TROWEXPANDADD--约束与默认值">约束与默认值</a><a href="#TROWEXPANDADD--示例">示例</a><a href="#TROWEXPANDADD--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDADD--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWEXPANDADD--简介">简介</h2>
 <p><code>TROWEXPANDADD</code> 将每个有效行的元素加上该行的行广播值。</p>
@@ -16351,7 +16352,7 @@ ASL</a></p>
 </article>
 <article id="TROWEXPANDDIV" data-title="TROWEXPANDDIV">
 <h1 id="TROWEXPANDDIV--trowexpanddiv">TROWEXPANDDIV</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDDIV--简介">简介</a><a href="#TROWEXPANDDIV--数学语义">数学语义</a><a href="#TROWEXPANDDIV--c-接口">C++ 接口</a><a href="#TROWEXPANDDIV--约束与默认值">约束与默认值</a><a href="#TROWEXPANDDIV--示例">示例</a><a href="#TROWEXPANDDIV--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDDIV--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWEXPANDDIV--简介">简介</h2>
 <p><code>TROWEXPANDDIV</code> 将每个有效行的元素除以该行的行广播值。</p>
@@ -16480,7 +16481,7 @@ ASL</a></p>
 </article>
 <article id="TROWEXPANDEXPDIF" data-title="TROWEXPANDEXPDIF">
 <h1 id="TROWEXPANDEXPDIF--trowexpandexpdif">TROWEXPANDEXPDIF</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDEXPDIF--简介">简介</a><a href="#TROWEXPANDEXPDIF--数学语义">数学语义</a><a href="#TROWEXPANDEXPDIF--c-接口">C++ 接口</a><a href="#TROWEXPANDEXPDIF--约束与默认值">约束与默认值</a><a href="#TROWEXPANDEXPDIF--示例">示例</a><a href="#TROWEXPANDEXPDIF--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDEXPDIF--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWEXPANDEXPDIF--简介">简介</h2>
 <p><code>TROWEXPANDEXPDIF</code>
@@ -16610,7 +16611,7 @@ ASL</a></p>
 </article>
 <article id="TROWEXPANDMAX" data-title="TROWEXPANDMAX">
 <h1 id="TROWEXPANDMAX--trowexpandmax">TROWEXPANDMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDMAX--简介">简介</a><a href="#TROWEXPANDMAX--数学语义">数学语义</a><a href="#TROWEXPANDMAX--c-接口">C++ 接口</a><a href="#TROWEXPANDMAX--约束与默认值">约束与默认值</a><a href="#TROWEXPANDMAX--示例">示例</a><a href="#TROWEXPANDMAX--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDMAX--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWEXPANDMAX--简介">简介</h2>
 <p><code>TROWEXPANDMAX</code>
@@ -16740,7 +16741,7 @@ ASL</a></p>
 </article>
 <article id="TROWEXPANDMIN" data-title="TROWEXPANDMIN">
 <h1 id="TROWEXPANDMIN--trowexpandmin">TROWEXPANDMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDMIN--简介">简介</a><a href="#TROWEXPANDMIN--数学语义">数学语义</a><a href="#TROWEXPANDMIN--c-接口">C++ 接口</a><a href="#TROWEXPANDMIN--约束与默认值">约束与默认值</a><a href="#TROWEXPANDMIN--示例">示例</a><a href="#TROWEXPANDMIN--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDMIN--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWEXPANDMIN--简介">简介</h2>
 <p><code>TROWEXPANDMIN</code>
@@ -16870,7 +16871,7 @@ ASL</a></p>
 </article>
 <article id="TROWEXPANDMUL" data-title="TROWEXPANDMUL">
 <h1 id="TROWEXPANDMUL--trowexpandmul">TROWEXPANDMUL</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDMUL--简介">简介</a><a href="#TROWEXPANDMUL--数学语义">数学语义</a><a href="#TROWEXPANDMUL--c-接口">C++ 接口</a><a href="#TROWEXPANDMUL--约束与默认值">约束与默认值</a><a href="#TROWEXPANDMUL--示例">示例</a><a href="#TROWEXPANDMUL--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDMUL--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWEXPANDMUL--简介">简介</h2>
 <p><code>TROWEXPANDMUL</code> 将每个有效行的元素乘以该行的行广播值。</p>
@@ -16999,7 +17000,7 @@ ASL</a></p>
 </article>
 <article id="TROWEXPANDSUB" data-title="TROWEXPANDSUB">
 <h1 id="TROWEXPANDSUB--trowexpandsub">TROWEXPANDSUB</h1><nav class="sections" aria-label="本页目录"><a href="#TROWEXPANDSUB--简介">简介</a><a href="#TROWEXPANDSUB--数学语义">数学语义</a><a href="#TROWEXPANDSUB--c-接口">C++ 接口</a><a href="#TROWEXPANDSUB--约束与默认值">约束与默认值</a><a href="#TROWEXPANDSUB--示例">示例</a><a href="#TROWEXPANDSUB--bundle-对照">Bundle 对照</a><a href="#TROWEXPANDSUB--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWEXPANDSUB--简介">简介</h2>
 <p><code>TROWEXPANDSUB</code>
@@ -17129,7 +17130,7 @@ ASL</a></p>
 </article>
 <article id="TROWMAX" data-title="TROWMAX">
 <h1 id="TROWMAX--trowmax">TROWMAX</h1><nav class="sections" aria-label="本页目录"><a href="#TROWMAX--简介">简介</a><a href="#TROWMAX--数学语义">数学语义</a><a href="#TROWMAX--c-接口">C++ 接口</a><a href="#TROWMAX--约束与默认值">约束与默认值</a><a href="#TROWMAX--示例">示例</a><a href="#TROWMAX--bundle-对照">Bundle 对照</a><a href="#TROWMAX--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWMAX--简介">简介</h2>
 <p><code>TROWMAX</code> 将每行归约为该行的最大值。</p>
@@ -17282,7 +17283,7 @@ ASL</a></p>
 </article>
 <article id="TROWMIN" data-title="TROWMIN">
 <h1 id="TROWMIN--trowmin">TROWMIN</h1><nav class="sections" aria-label="本页目录"><a href="#TROWMIN--简介">简介</a><a href="#TROWMIN--数学语义">数学语义</a><a href="#TROWMIN--c-接口">C++ 接口</a><a href="#TROWMIN--约束与默认值">约束与默认值</a><a href="#TROWMIN--示例">示例</a><a href="#TROWMIN--bundle-对照">Bundle 对照</a><a href="#TROWMIN--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWMIN--简介">简介</h2>
 <p><code>TROWMIN</code> 将每行归约为该行的最小值。</p>
@@ -17401,7 +17402,7 @@ ASL</a></p>
 </article>
 <article id="TROWPROD" data-title="TROWPROD">
 <h1 id="TROWPROD--trowprod">TROWPROD</h1><nav class="sections" aria-label="本页目录"><a href="#TROWPROD--简介">简介</a><a href="#TROWPROD--数学语义">数学语义</a><a href="#TROWPROD--c-接口">C++ 接口</a><a href="#TROWPROD--约束与默认值">约束与默认值</a><a href="#TROWPROD--示例">示例</a><a href="#TROWPROD--bundle-对照">Bundle 对照</a><a href="#TROWPROD--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWPROD--简介">简介</h2>
 <p><code>TROWPROD</code> 按顺序将每行归约为该行元素之积。</p>
@@ -17520,7 +17521,7 @@ ASL</a></p>
 </article>
 <article id="TROWSUM" data-title="TROWSUM">
 <h1 id="TROWSUM--trowsum">TROWSUM</h1><nav class="sections" aria-label="本页目录"><a href="#TROWSUM--简介">简介</a><a href="#TROWSUM--数学语义">数学语义</a><a href="#TROWSUM--c-接口">C++ 接口</a><a href="#TROWSUM--约束与默认值">约束与默认值</a><a href="#TROWSUM--示例">示例</a><a href="#TROWSUM--bundle-对照">Bundle 对照</a><a href="#TROWSUM--参考">参考</a></nav>
-<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59
+<p><strong>归约与广播</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TROWSUM--简介">简介</h2>
 <p><code>TROWSUM</code> 按顺序将每行归约为该行元素之和。</p>
@@ -17671,7 +17672,7 @@ ASL</a></p>
 </article>
 <article id="TRSQRT" data-title="TRSQRT">
 <h1 id="TRSQRT--trsqrt">TRSQRT</h1><nav class="sections" aria-label="本页目录"><a href="#TRSQRT--简介">简介</a><a href="#TRSQRT--数学语义">数学语义</a><a href="#TRSQRT--c-接口">C++ 接口</a><a href="#TRSQRT--约束与默认值">约束与默认值</a><a href="#TRSQRT--示例">示例</a><a href="#TRSQRT--bundle-对照">Bundle 对照</a><a href="#TRSQRT--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TRSQRT--简介">简介</h2>
 <p><code>TRSQRT</code>
@@ -17785,7 +17786,7 @@ ASL</a></p>
 </article>
 <article id="TSCATTER" data-title="TSCATTER">
 <h1 id="TSCATTER--tscatter">TSCATTER</h1><nav class="sections" aria-label="本页目录"><a href="#TSCATTER--简介">简介</a><a href="#TSCATTER--数学语义">数学语义</a><a href="#TSCATTER--c-接口">C++ 接口</a><a href="#TSCATTER--约束与默认值">约束与默认值</a><a href="#TSCATTER--示例">示例</a><a href="#TSCATTER--bundle-对照">Bundle 对照</a><a href="#TSCATTER--参考">参考</a></nav>
-<p><strong>初始化与不规则访问</strong> · <strong>SFU</strong> · 0.59
+<p><strong>初始化与不规则访问</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSCATTER--简介">简介</h2>
 <p><code>TSCATTER</code> 将源值写入由索引 Tile 选择的各个目标行。</p>
@@ -17916,7 +17917,7 @@ ASL</a></p>
 </article>
 <article id="TSEL" data-title="TSEL">
 <h1 id="TSEL--tsel">TSEL</h1><nav class="sections" aria-label="本页目录"><a href="#TSEL--简介">简介</a><a href="#TSEL--数学语义">数学语义</a><a href="#TSEL--c-接口">C++ 接口</a><a href="#TSEL--约束与默认值">约束与默认值</a><a href="#TSEL--示例">示例</a><a href="#TSEL--bundle-对照">Bundle 对照</a><a href="#TSEL--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSEL--简介">简介</h2>
 <p>按 predicate 逐元素选择两个数值源的原始位。接口按 pto-spec
@@ -18077,7 +18078,7 @@ ASL</a></p>
 </article>
 <article id="TSELS" data-title="TSELS">
 <h1 id="TSELS--tsels">TSELS</h1><nav class="sections" aria-label="本页目录"><a href="#TSELS--简介">简介</a><a href="#TSELS--数学语义">数学语义</a><a href="#TSELS--c-接口">C++ 接口</a><a href="#TSELS--约束与默认值">约束与默认值</a><a href="#TSELS--示例">示例</a><a href="#TSELS--bundle-对照">Bundle 对照</a><a href="#TSELS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSELS--简介">简介</h2>
 <p><code>TSELS</code> 按照 packed predicate Tile，从 Tile true source
@@ -18197,7 +18198,7 @@ ASL</a></p>
 </article>
 <article id="TSHL" data-title="TSHL">
 <h1 id="TSHL--tshl">TSHL</h1><nav class="sections" aria-label="本页目录"><a href="#TSHL--简介">简介</a><a href="#TSHL--数学语义">数学语义</a><a href="#TSHL--c-接口">C++ 接口</a><a href="#TSHL--约束与默认值">约束与默认值</a><a href="#TSHL--示例">示例</a><a href="#TSHL--bundle-对照">Bundle 对照</a><a href="#TSHL--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSHL--简介">简介</h2>
 <p><code>TSHL</code>
@@ -18327,7 +18328,7 @@ ASL</a></p>
 </article>
 <article id="TSHLS" data-title="TSHLS">
 <h1 id="TSHLS--tshls">TSHLS</h1><nav class="sections" aria-label="本页目录"><a href="#TSHLS--简介">简介</a><a href="#TSHLS--数学语义">数学语义</a><a href="#TSHLS--c-接口">C++ 接口</a><a href="#TSHLS--约束与默认值">约束与默认值</a><a href="#TSHLS--示例">示例</a><a href="#TSHLS--bundle-对照">Bundle 对照</a><a href="#TSHLS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSHLS--简介">简介</h2>
 <p><code>TSHLS</code>
@@ -18450,7 +18451,7 @@ ASL</a></p>
 </article>
 <article id="TSHR" data-title="TSHR">
 <h1 id="TSHR--tshr">TSHR</h1><nav class="sections" aria-label="本页目录"><a href="#TSHR--简介">简介</a><a href="#TSHR--数学语义">数学语义</a><a href="#TSHR--c-接口">C++ 接口</a><a href="#TSHR--约束与默认值">约束与默认值</a><a href="#TSHR--示例">示例</a><a href="#TSHR--bundle-对照">Bundle 对照</a><a href="#TSHR--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSHR--简介">简介</h2>
 <p><code>TSHR</code>
@@ -18582,7 +18583,7 @@ ASL</a></p>
 </article>
 <article id="TSHRS" data-title="TSHRS">
 <h1 id="TSHRS--tshrs">TSHRS</h1><nav class="sections" aria-label="本页目录"><a href="#TSHRS--简介">简介</a><a href="#TSHRS--数学语义">数学语义</a><a href="#TSHRS--c-接口">C++ 接口</a><a href="#TSHRS--约束与默认值">约束与默认值</a><a href="#TSHRS--示例">示例</a><a href="#TSHRS--bundle-对照">Bundle 对照</a><a href="#TSHRS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSHRS--简介">简介</h2>
 <p><code>TSHRS</code>
@@ -18705,7 +18706,7 @@ ASL</a></p>
 </article>
 <article id="TSHUF" data-title="TSHUF">
 <h1 id="TSHUF--tshuf">TSHUF</h1><nav class="sections" aria-label="本页目录"><a href="#TSHUF--简介">简介</a><a href="#TSHUF--数学语义">数学语义</a><a href="#TSHUF--c-接口">C++ 接口</a><a href="#TSHUF--约束与默认值">约束与默认值</a><a href="#TSHUF--示例">示例</a><a href="#TSHUF--bundle-对照">Bundle 对照</a><a href="#TSHUF--参考">参考</a></nav>
-<p><strong>布局与重排</strong> · <strong>SFU</strong> · 0.59
+<p><strong>布局与重排</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSHUF--简介">简介</h2>
 <p><code>TSHUF</code> 按显式 GPR control，在独立的 2 的幂次 CUBE
@@ -18802,7 +18803,7 @@ ASL</a></p>
 </article>
 <article id="TSQRT" data-title="TSQRT">
 <h1 id="TSQRT--tsqrt">TSQRT</h1><nav class="sections" aria-label="本页目录"><a href="#TSQRT--简介">简介</a><a href="#TSQRT--数学语义">数学语义</a><a href="#TSQRT--c-接口">C++ 接口</a><a href="#TSQRT--约束与默认值">约束与默认值</a><a href="#TSQRT--示例">示例</a><a href="#TSQRT--bundle-对照">Bundle 对照</a><a href="#TSQRT--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSQRT--简介">简介</h2>
 <p><code>TSQRT</code> 对每个有效元素计算同类型平方根，并并发布新的 Local
@@ -18916,7 +18917,7 @@ ASL</a></p>
 </article>
 <article id="TSTORE" data-title="TSTORE">
 <h1 id="TSTORE--tstore">TSTORE</h1><nav class="sections" aria-label="本页目录"><a href="#TSTORE--简介">简介</a><a href="#TSTORE--数学语义">数学语义</a><a href="#TSTORE--c-接口">C++ 接口</a><a href="#TSTORE--约束与默认值">约束与默认值</a><a href="#TSTORE--示例">示例</a><a href="#TSTORE--bundle-对照">Bundle 对照</a><a href="#TSTORE--参考">参考</a></nav>
-<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59
+<p><strong>GM 搬运与索引访存</strong> · <strong>TLSU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSTORE--简介">简介</h2>
 <p><code>TSTORE</code> 将一个有效的 Local、Shared 或 CUBE 矩形存储到
@@ -19177,7 +19178,7 @@ ASL</a></p>
 </article>
 <article id="TSUB" data-title="TSUB">
 <h1 id="TSUB--tsub">TSUB</h1><nav class="sections" aria-label="本页目录"><a href="#TSUB--简介">简介</a><a href="#TSUB--数学语义">数学语义</a><a href="#TSUB--c-接口">C++ 接口</a><a href="#TSUB--约束与默认值">约束与默认值</a><a href="#TSUB--示例">示例</a><a href="#TSUB--bundle-对照">Bundle 对照</a><a href="#TSUB--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSUB--简介">简介</h2>
 <p><code>TSUB</code> 从对应的左源元素中减去右源元素，并并发布新的 Local
@@ -19304,7 +19305,7 @@ ASL</a></p>
 </article>
 <article id="TSUBS" data-title="TSUBS">
 <h1 id="TSUBS--tsubs">TSUBS</h1><nav class="sections" aria-label="本页目录"><a href="#TSUBS--简介">简介</a><a href="#TSUBS--数学语义">数学语义</a><a href="#TSUBS--c-接口">C++ 接口</a><a href="#TSUBS--约束与默认值">约束与默认值</a><a href="#TSUBS--示例">示例</a><a href="#TSUBS--bundle-对照">Bundle 对照</a><a href="#TSUBS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TSUBS--简介">简介</h2>
 <p><code>TSUBS</code> 从每个有效源元素中减去一个标量，并发布新的 Local
@@ -19425,7 +19426,7 @@ ASL</a></p>
 </article>
 <article id="TTRI" data-title="TTRI">
 <h1 id="TTRI--ttri">TTRI</h1><nav class="sections" aria-label="本页目录"><a href="#TTRI--简介">简介</a><a href="#TTRI--数学语义">数学语义</a><a href="#TTRI--c-接口">C++ 接口</a><a href="#TTRI--约束与默认值">约束与默认值</a><a href="#TTRI--示例">示例</a><a href="#TTRI--bundle-对照">Bundle 对照</a><a href="#TTRI--参考">参考</a></nav>
-<p><strong>初始化与不规则访问</strong> · <strong>SFU</strong> · 0.59
+<p><strong>初始化与不规则访问</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TTRI--简介">简介</h2>
 <p><code>TTRI</code> generates an exact typed lower or upper triangular
@@ -19535,7 +19536,7 @@ ASL</a></p>
 </article>
 <article id="TUNPACK" data-title="TUNPACK">
 <h1 id="TUNPACK--tunpack">TUNPACK</h1><nav class="sections" aria-label="本页目录"><a href="#TUNPACK--简介">简介</a><a href="#TUNPACK--数学语义">数学语义</a><a href="#TUNPACK--c-接口">C++ 接口</a><a href="#TUNPACK--约束与默认值">约束与默认值</a><a href="#TUNPACK--示例">示例</a><a href="#TUNPACK--bundle-对照">Bundle 对照</a><a href="#TUNPACK--参考">参考</a></nav>
-<p><strong>布局与重排</strong> · <strong>SFU</strong> · 0.59
+<p><strong>布局与重排</strong> · <strong>SFU</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TUNPACK--简介">简介</h2>
 <p><code>TUNPACK</code> 从 Local CUBE 输入的有效 raw 32-bit word 中按
@@ -19634,7 +19635,7 @@ ASL</a></p>
 </article>
 <article id="TXOR" data-title="TXOR">
 <h1 id="TXOR--txor">TXOR</h1><nav class="sections" aria-label="本页目录"><a href="#TXOR--简介">简介</a><a href="#TXOR--数学语义">数学语义</a><a href="#TXOR--c-接口">C++ 接口</a><a href="#TXOR--约束与默认值">约束与默认值</a><a href="#TXOR--示例">示例</a><a href="#TXOR--bundle-对照">Bundle 对照</a><a href="#TXOR--参考">参考</a></nav>
-<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59
+<p><strong>逐元素 Tile–Tile</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TXOR--简介">简介</h2>
 <p><code>TXOR</code> 对对应整数元素执行按位异或，并并发布新的 Local
@@ -19763,7 +19764,7 @@ ASL</a></p>
 </article>
 <article id="TXORS" data-title="TXORS">
 <h1 id="TXORS--txors">TXORS</h1><nav class="sections" aria-label="本页目录"><a href="#TXORS--简介">简介</a><a href="#TXORS--数学语义">数学语义</a><a href="#TXORS--c-接口">C++ 接口</a><a href="#TXORS--约束与默认值">约束与默认值</a><a href="#TXORS--示例">示例</a><a href="#TXORS--bundle-对照">Bundle 对照</a><a href="#TXORS--参考">参考</a></nav>
-<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59
+<p><strong>Tile 标量与立即数</strong> · <strong>VEC</strong> · 0.59 (old)
 活动目录</p>
 <h2 id="TXORS--简介">简介</h2>
 <p><code>TXORS</code>
@@ -19917,7 +19918,7 @@ ASL</a></p>
           link.removeAttribute('aria-current');
         }
       }
-      document.title = article.id === 'home' ? 'PTO-C TileOP 实现手册 · 0.59' : article.dataset.title + ' · PTO-C TileOP 0.59 实现手册';
+      document.title = article.id === 'home' ? 'PTO-C TileOP 实现手册 · 0.59 (old)' : article.dataset.title + ' · PTO-C TileOP 0.59 (old) 实现手册';
       if (target && target !== article && article.contains(target)) {
         target.scrollIntoView();
       } else if (currentArticle !== article || location.hash) {

@@ -23,3 +23,12 @@
 @media print {
   .feedback { display: none; }
 }
+
+.archive-notice {
+  padding: .65rem .85rem;
+  margin: 0 0 1.1rem;
+  border: 1px solid #d5b46b;
+  border-radius: .4rem;
+  background: #fff8e6;
+  color: #614615;
+}

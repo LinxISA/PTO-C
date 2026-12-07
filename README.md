@@ -1,7 +1,7 @@
 # PTO-C TileOP 接口规范 · GitHub Pages
 
 - [Reader / Writer 接口规范](https://linxisa.github.io/PTO-C/)：依据 [#335](https://github.com/LinxISA/Linx-TileOP-API/issues/335)，定义后续库与编译器实现的目标接口。
-- [0.59 实现手册](https://linxisa.github.io/PTO-C/0.59/)：归档原主站页面，保留操作正文和章节锚点。
+- [0.59 (old) 实现手册](https://linxisa.github.io/PTO-C/0.59/)：归档原主站页面，保留操作正文和章节锚点。
 
 “反馈本页”打开 `LinxISA/Linx-TileOP-API` 的 Issue 表单，按当前版本预填接口名和章节链接。
 

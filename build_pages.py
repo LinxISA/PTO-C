@@ -12,7 +12,7 @@ def render(html):
       <nav class="feedback" aria-label="文档反馈">
         <a id="feedback-page" href="https://github.com/LinxISA/Linx-TileOP-API/issues/new?title={quote('[TileOP 文档][Reader/Writer 规范] 操作总览：', safe='')}">反馈本页</a>
         <a href="https://github.com/LinxISA/Linx-TileOP-API/issues/335">查看规范讨论</a>
-        <a href="0.59/">0.59 实现手册</a>
+        <a href="0.59/">0.59 (old) 实现手册</a>
       </nav>''',
         '</body>': '  <script src="feedback.js"></script>\n</body>',
     }
