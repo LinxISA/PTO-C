@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TSTORE](../../figures/TSTORE.svg)
+![TSTORE](../figures/TSTORE.svg)
 
 ## 数学语义
 

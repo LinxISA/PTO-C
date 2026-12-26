@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TRELU](../../figures/TRELU.svg)
+![TRELU](../figures/TRELU.svg)
 
 ## 数学语义
 

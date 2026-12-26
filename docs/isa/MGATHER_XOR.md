@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MGATHER_XOR](../../figures/MGATHER_XOR.svg)
+![MGATHER_XOR](../figures/MGATHER_XOR.svg)
 
 ## 数学语义
 

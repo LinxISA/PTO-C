@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TSTORE_ATOMIC_XOR](../../figures/TSTORE_ATOMIC_XOR.svg)
+![TSTORE_ATOMIC_XOR](../figures/TSTORE_ATOMIC_XOR.svg)
 
 ## 数学语义
 

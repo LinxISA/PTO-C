@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TMAX](../../figures/TMAX.svg)
+![TMAX](../figures/TMAX.svg)
 
 ## 数学语义
 

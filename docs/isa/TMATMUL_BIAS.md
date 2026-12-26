@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TMATMUL_BIAS](../../figures/TMATMUL_BIAS.svg)
+![TMATMUL_BIAS](../figures/TMATMUL_BIAS.svg)
 
 ## 数学语义
 

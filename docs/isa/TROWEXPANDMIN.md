@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWEXPANDMIN](../../figures/TROWEXPANDMIN.svg)
+![TROWEXPANDMIN](../figures/TROWEXPANDMIN.svg)
 
 ## 数学语义
 

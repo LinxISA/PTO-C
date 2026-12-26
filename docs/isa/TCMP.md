@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TCMP](../../figures/TCMP.svg)
+![TCMP](../figures/TCMP.svg)
 
 ## 数学语义
 

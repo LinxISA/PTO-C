@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TGPR2T](../../figures/TGPR2T.svg)
+![TGPR2T](../figures/TGPR2T.svg)
 
 ## 数学语义
 

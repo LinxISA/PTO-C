@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWEXPANDEXPDIF](../../figures/TROWEXPANDEXPDIF.svg)
+![TROWEXPANDEXPDIF](../figures/TROWEXPANDEXPDIF.svg)
 
 ## 数学语义
 

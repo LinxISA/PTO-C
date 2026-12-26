@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TOR](../../figures/TOR.svg)
+![TOR](../figures/TOR.svg)
 
 ## 数学语义
 

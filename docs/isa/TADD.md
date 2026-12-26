@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TADD](../../figures/TADD.svg)
+![TADD](../figures/TADD.svg)
 
 ## 数学语义
 

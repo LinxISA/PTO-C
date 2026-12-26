@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MSCATTER_MAX](../../figures/MSCATTER_MAX.svg)
+![MSCATTER_MAX](../figures/MSCATTER_MAX.svg)
 
 ## 数学语义
 

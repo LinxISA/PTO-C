@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TCOLEXPANDADD](../../figures/TCOLEXPANDADD.svg)
+![TCOLEXPANDADD](../figures/TCOLEXPANDADD.svg)
 
 ## 数学语义
 

@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TRSQRT](../../figures/TRSQRT.svg)
+![TRSQRT](../figures/TRSQRT.svg)
 
 ## 数学语义
 

@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TPERMUTE](../../figures/TPERMUTE.svg)
+![TPERMUTE](../figures/TPERMUTE.svg)
 
 ## 数学语义
 

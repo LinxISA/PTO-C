@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWARGMAX](../../figures/TROWARGMAX.svg)
+![TROWARGMAX](../figures/TROWARGMAX.svg)
 
 ## 数学语义
 

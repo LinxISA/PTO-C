@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TCOLMAX](../../figures/TCOLMAX.svg)
+![TCOLMAX](../figures/TCOLMAX.svg)
 
 ## 数学语义
 

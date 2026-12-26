@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TTRI](../../figures/TTRI.svg)
+![TTRI](../figures/TTRI.svg)
 
 ## 数学语义
 

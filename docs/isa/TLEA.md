@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TLEA](../../figures/TLEA.svg)
+![TLEA](../figures/TLEA.svg)
 
 ## 数学语义
 

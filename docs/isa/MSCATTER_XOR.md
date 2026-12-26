@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MSCATTER_XOR](../../figures/MSCATTER_XOR.svg)
+![MSCATTER_XOR](../figures/MSCATTER_XOR.svg)
 
 ## 数学语义
 

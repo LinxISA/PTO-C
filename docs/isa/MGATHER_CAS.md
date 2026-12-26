@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MGATHER_CAS](../../figures/MGATHER_CAS.svg)
+![MGATHER_CAS](../figures/MGATHER_CAS.svg)
 
 ## 数学语义
 

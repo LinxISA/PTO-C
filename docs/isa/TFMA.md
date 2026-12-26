@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TFMA](../../figures/TFMA.svg)
+![TFMA](../figures/TFMA.svg)
 
 ## 数学语义
 

@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TABS](../../figures/TABS.svg)
+![TABS](../figures/TABS.svg)
 
 ## 数学语义
 

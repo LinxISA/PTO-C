@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TNOT](../../figures/TNOT.svg)
+![TNOT](../figures/TNOT.svg)
 
 ## 数学语义
 

@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MGATHER_MIN](../../figures/MGATHER_MIN.svg)
+![MGATHER_MIN](../figures/MGATHER_MIN.svg)
 
 ## 数学语义
 

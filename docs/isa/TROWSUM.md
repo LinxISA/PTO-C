@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWSUM](../../figures/TROWSUM.svg)
+![TROWSUM](../figures/TROWSUM.svg)
 
 ## 数学语义
 

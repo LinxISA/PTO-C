@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TCOLPROD](../../figures/TCOLPROD.svg)
+![TCOLPROD](../figures/TCOLPROD.svg)
 
 ## 数学语义
 

@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWMAX](../../figures/TROWMAX.svg)
+![TROWMAX](../figures/TROWMAX.svg)
 
 ## 数学语义
 

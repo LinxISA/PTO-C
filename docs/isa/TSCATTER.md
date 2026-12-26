@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TSCATTER](../../figures/TSCATTER.svg)
+![TSCATTER](../figures/TSCATTER.svg)
 
 ## 数学语义
 

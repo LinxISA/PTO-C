@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TEXPANDS](../../figures/TEXPANDS.svg)
+![TEXPANDS](../figures/TEXPANDS.svg)
 
 ## 数学语义
 

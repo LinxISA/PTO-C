@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MSCATTER_POPC](../../figures/MSCATTER_POPC.svg)
+![MSCATTER_POPC](../figures/MSCATTER_POPC.svg)
 
 ## 数学语义
 

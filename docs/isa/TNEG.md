@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TNEG](../../figures/TNEG.svg)
+![TNEG](../figures/TNEG.svg)
 
 ## 数学语义
 

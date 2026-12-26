@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TSHUF](../../figures/TSHUF.svg)
+![TSHUF](../figures/TSHUF.svg)
 
 ## 数学语义
 

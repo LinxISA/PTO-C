@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TIMG2COL](../../figures/TIMG2COL.svg)
+![TIMG2COL](../figures/TIMG2COL.svg)
 
 ## 数学语义
 

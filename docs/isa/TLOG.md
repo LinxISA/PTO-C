@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TLOG](../../figures/TLOG.svg)
+![TLOG](../figures/TLOG.svg)
 
 ## 数学语义
 

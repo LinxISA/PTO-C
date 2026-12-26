@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MSCATTER_MIN](../../figures/MSCATTER_MIN.svg)
+![MSCATTER_MIN](../figures/MSCATTER_MIN.svg)
 
 ## 数学语义
 

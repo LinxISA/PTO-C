@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TCOLEXPANDEXPDIF](../../figures/TCOLEXPANDEXPDIF.svg)
+![TCOLEXPANDEXPDIF](../figures/TCOLEXPANDEXPDIF.svg)
 
 ## 数学语义
 

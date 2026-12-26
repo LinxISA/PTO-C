@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TRECIP](../../figures/TRECIP.svg)
+![TRECIP](../figures/TRECIP.svg)
 
 ## 数学语义
 

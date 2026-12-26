@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TMOV](../../figures/TMOV.svg)
+![TMOV](../figures/TMOV.svg)
 
 ## 数学语义
 

@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWEXPANDMAX](../../figures/TROWEXPANDMAX.svg)
+![TROWEXPANDMAX](../figures/TROWEXPANDMAX.svg)
 
 ## 数学语义
 

@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TCVT](../../figures/TCVT.svg)
+![TCVT](../figures/TCVT.svg)
 
 ## 数学语义
 

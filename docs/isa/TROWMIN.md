@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWMIN](../../figures/TROWMIN.svg)
+![TROWMIN](../figures/TROWMIN.svg)
 
 ## 数学语义
 

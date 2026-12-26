@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TGEMV_MX_BIAS](../../figures/TGEMV_MX_BIAS.svg)
+![TGEMV_MX_BIAS](../figures/TGEMV_MX_BIAS.svg)
 
 ## 数学语义
 

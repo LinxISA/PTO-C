@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TUNPACK](../../figures/TUNPACK.svg)
+![TUNPACK](../figures/TUNPACK.svg)
 
 ## 数学语义
 

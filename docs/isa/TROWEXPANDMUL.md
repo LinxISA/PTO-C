@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWEXPANDMUL](../../figures/TROWEXPANDMUL.svg)
+![TROWEXPANDMUL](../figures/TROWEXPANDMUL.svg)
 
 ## 数学语义
 

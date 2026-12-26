@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TCI_COL](../../figures/TCI_COL.svg)
+![TCI_COL](../figures/TCI_COL.svg)
 
 ## 数学语义
 

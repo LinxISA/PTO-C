@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TPREFETCH](../../figures/TPREFETCH.svg)
+![TPREFETCH](../figures/TPREFETCH.svg)
 
 ## 数学语义
 

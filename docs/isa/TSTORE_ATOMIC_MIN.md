@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TSTORE_ATOMIC_MIN](../../figures/TSTORE_ATOMIC_MIN.svg)
+![TSTORE_ATOMIC_MIN](../figures/TSTORE_ATOMIC_MIN.svg)
 
 ## 数学语义
 

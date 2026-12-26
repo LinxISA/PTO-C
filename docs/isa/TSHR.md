@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TSHR](../../figures/TSHR.svg)
+![TSHR](../figures/TSHR.svg)
 
 ## 数学语义
 

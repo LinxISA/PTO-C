@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TCOLEXPANDMIN](../../figures/TCOLEXPANDMIN.svg)
+![TCOLEXPANDMIN](../figures/TCOLEXPANDMIN.svg)
 
 ## 数学语义
 

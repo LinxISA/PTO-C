@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TMATMUL_ACC](../../figures/TMATMUL_ACC.svg)
+![TMATMUL_ACC](../figures/TMATMUL_ACC.svg)
 
 ## 数学语义
 

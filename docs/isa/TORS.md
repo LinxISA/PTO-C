@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TORS](../../figures/TORS.svg)
+![TORS](../figures/TORS.svg)
 
 ## 数学语义
 

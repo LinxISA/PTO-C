@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TGEMV_MX](../../figures/TGEMV_MX.svg)
+![TGEMV_MX](../figures/TGEMV_MX.svg)
 
 ## 数学语义
 

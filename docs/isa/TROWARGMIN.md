@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWARGMIN](../../figures/TROWARGMIN.svg)
+![TROWARGMIN](../figures/TROWARGMIN.svg)
 
 ## 数学语义
 

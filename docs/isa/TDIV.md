@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TDIV](../../figures/TDIV.svg)
+![TDIV](../figures/TDIV.svg)
 
 ## 数学语义
 

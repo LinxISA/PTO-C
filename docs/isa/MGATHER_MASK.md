@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MGATHER_MASK](../../figures/MGATHER_MASK.svg)
+![MGATHER_MASK](../figures/MGATHER_MASK.svg)
 
 ## 数学语义
 

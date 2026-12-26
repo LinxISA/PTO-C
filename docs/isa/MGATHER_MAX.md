@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MGATHER_MAX](../../figures/MGATHER_MAX.svg)
+![MGATHER_MAX](../figures/MGATHER_MAX.svg)
 
 ## 数学语义
 

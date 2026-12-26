@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TCOLEXPANDDIV](../../figures/TCOLEXPANDDIV.svg)
+![TCOLEXPANDDIV](../figures/TCOLEXPANDDIV.svg)
 
 ## 数学语义
 

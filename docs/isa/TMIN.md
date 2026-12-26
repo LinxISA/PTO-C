@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TMIN](../../figures/TMIN.svg)
+![TMIN](../figures/TMIN.svg)
 
 ## 数学语义
 

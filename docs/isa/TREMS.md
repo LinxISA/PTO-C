@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TREMS](../../figures/TREMS.svg)
+![TREMS](../figures/TREMS.svg)
 
 ## 数学语义
 

@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TGEMV_ACC](../../figures/TGEMV_ACC.svg)
+![TGEMV_ACC](../figures/TGEMV_ACC.svg)
 
 ## 数学语义
 

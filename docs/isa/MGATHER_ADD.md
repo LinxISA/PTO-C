@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MGATHER_ADD](../../figures/MGATHER_ADD.svg)
+![MGATHER_ADD](../figures/MGATHER_ADD.svg)
 
 ## 数学语义
 

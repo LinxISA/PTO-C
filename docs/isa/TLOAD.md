@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TLOAD](../../figures/TLOAD.svg)
+![TLOAD](../figures/TLOAD.svg)
 
 ## 数学语义
 

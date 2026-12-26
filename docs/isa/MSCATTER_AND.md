@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MSCATTER_AND](../../figures/MSCATTER_AND.svg)
+![MSCATTER_AND](../figures/MSCATTER_AND.svg)
 
 ## 数学语义
 

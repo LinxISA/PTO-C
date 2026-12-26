@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TXORS](../../figures/TXORS.svg)
+![TXORS](../figures/TXORS.svg)
 
 ## 数学语义
 

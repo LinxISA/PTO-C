@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TSTORE_ATOMIC_MAX](../../figures/TSTORE_ATOMIC_MAX.svg)
+![TSTORE_ATOMIC_MAX](../figures/TSTORE_ATOMIC_MAX.svg)
 
 ## 数学语义
 

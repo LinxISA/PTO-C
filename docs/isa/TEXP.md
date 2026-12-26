@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TEXP](../../figures/TEXP.svg)
+![TEXP](../figures/TEXP.svg)
 
 ## 数学语义
 

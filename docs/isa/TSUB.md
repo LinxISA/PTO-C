@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TSUB](../../figures/TSUB.svg)
+![TSUB](../figures/TSUB.svg)
 
 ## 数学语义
 

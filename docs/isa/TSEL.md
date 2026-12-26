@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TSEL](../../figures/TSEL.svg)
+![TSEL](../figures/TSEL.svg)
 
 ## 数学语义
 

@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TMUL](../../figures/TMUL.svg)
+![TMUL](../figures/TMUL.svg)
 
 ## 数学语义
 

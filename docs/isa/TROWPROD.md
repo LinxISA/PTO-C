@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWPROD](../../figures/TROWPROD.svg)
+![TROWPROD](../figures/TROWPROD.svg)
 
 ## 数学语义
 

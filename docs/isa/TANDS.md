@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TANDS](../../figures/TANDS.svg)
+![TANDS](../figures/TANDS.svg)
 
 ## 数学语义
 

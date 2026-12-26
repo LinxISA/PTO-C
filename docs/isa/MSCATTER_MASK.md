@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![MSCATTER_MASK](../../figures/MSCATTER_MASK.svg)
+![MSCATTER_MASK](../figures/MSCATTER_MASK.svg)
 
 ## 数学语义
 

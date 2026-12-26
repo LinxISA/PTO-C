@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TPACK](../../figures/TPACK.svg)
+![TPACK](../figures/TPACK.svg)
 
 ## 数学语义
 

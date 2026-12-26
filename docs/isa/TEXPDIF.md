@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TEXPDIF](../../figures/TEXPDIF.svg)
+![TEXPDIF](../figures/TEXPDIF.svg)
 
 ## 数学语义
 

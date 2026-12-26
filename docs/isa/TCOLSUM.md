@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TCOLSUM](../../figures/TCOLSUM.svg)
+![TCOLSUM](../figures/TCOLSUM.svg)
 
 ## 数学语义
 

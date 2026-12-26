@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TROWEXPANDDIV](../../figures/TROWEXPANDDIV.svg)
+![TROWEXPANDDIV](../figures/TROWEXPANDDIV.svg)
 
 ## 数学语义
 

@@ -6,7 +6,7 @@
 
 ## 指令示意图
 
-![TGATHER](../../figures/TGATHER.svg)
+![TGATHER](../figures/TGATHER.svg)
 
 ## 数学语义
 
