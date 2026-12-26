@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="291" viewBox="61 16 588 291">
+  <title>TCMPS 指令示意图</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font:14px Arial, Microsoft YaHei, sans-serif; text-anchor:middle; fill:#1e293b }
+      .op { font:bold 16px Arial, Microsoft YaHei, sans-serif; fill:#fff }
+      .note { font:13px Arial, Microsoft YaHei, sans-serif; fill:#475569 }
+      .label { font:bold 14px sans-serif }
+      .src { fill:#e8f0fe; stroke:#7294c7 }
+      .dst { fill:#dcf2df; stroke:#68a276 }
+      .gm { fill:#f1f5f9; stroke:#94a3b8 }
+      .mask { fill:#f1e8ff; stroke:#a78bce }
+      .scalar { fill:#fff3d6; stroke:#c78b21 }
+    </style>
+  </defs>
+  <text class="label" x="130" y="54">src</text>
+  <rect class="src" x="84" y="67" width="46" height="38"/>
+  <text class="value" x="107" y="91">1</text>
+  <rect class="src" x="130" y="67" width="46" height="38"/>
+  <text class="value" x="153" y="91">2</text>
+  <rect class="src" x="84" y="105" width="46" height="38"/>
+  <text class="value" x="107" y="129">3</text>
+  <rect class="src" x="130" y="105" width="46" height="38"/>
+  <text class="value" x="153" y="129">0</text>
+  <text class="label" x="130" y="197">标量 s</text>
+  <rect class="scalar" x="84" y="210" width="92" height="38"/>
+  <text class="value" x="130" y="234">2</text>
+  <line x1="183" y1="105" x2="281" y2="147" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="183" y1="229" x2="281" y2="171" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text class="label" x="572" y="108">dst（谓词 Tile）</text>
+  <rect class="mask" x="526" y="121" width="46" height="38"/>
+  <text class="value" x="549" y="145">1</text>
+  <rect class="mask" x="572" y="121" width="46" height="38"/>
+  <text class="value" x="595" y="145">0</text>
+  <rect class="mask" x="526" y="159" width="46" height="38"/>
+  <text class="value" x="549" y="183">0</text>
+  <rect class="mask" x="572" y="159" width="46" height="38"/>
+  <text class="value" x="595" y="183">1</text>
+  <text class="note" x="352" y="281">CmpMode::LT   ·   src &lt; s 时为 1，否则为 0。</text>
+  <rect x="289" y="132" width="130" height="54" rx="8" fill="#2563eb"/>
+  <text class="op" x="354" y="165">TCMPS</text>
+  <line x1="426" y1="159" x2="500" y2="159" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

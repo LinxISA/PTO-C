@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="668" height="236" viewBox="25 4 668 236">
+  <title>TCVT 指令示意图</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font:14px Arial, Microsoft YaHei, sans-serif; text-anchor:middle; fill:#1e293b }
+      .op { font:bold 16px Arial, Microsoft YaHei, sans-serif; fill:#fff }
+      .note { font:13px Arial, Microsoft YaHei, sans-serif; fill:#475569 }
+      .label { font:bold 14px sans-serif }
+      .src { fill:#e8f0fe; stroke:#7294c7 }
+      .dst { fill:#dcf2df; stroke:#68a276 }
+      .gm { fill:#f1f5f9; stroke:#94a3b8 }
+      .mask { fill:#f1e8ff; stroke:#a78bce }
+      .scalar { fill:#fff3d6; stroke:#c78b21 }
+    </style>
+  </defs>
+  <text class="label" x="118" y="42">src（FP32）</text>
+  <rect class="src" x="48" y="55" width="70" height="46"/>
+  <text class="value" x="83" y="83">1.75</text>
+  <rect class="src" x="118" y="55" width="70" height="46"/>
+  <text class="value" x="153" y="83">0.5</text>
+  <rect class="src" x="48" y="101" width="70" height="46"/>
+  <text class="value" x="83" y="129">-2.25</text>
+  <rect class="src" x="118" y="101" width="70" height="46"/>
+  <text class="value" x="153" y="129">4</text>
+  <text class="label" x="600" y="42">dst（FP16）</text>
+  <rect class="dst" x="530" y="55" width="70" height="46"/>
+  <text class="value" x="565" y="83">1.75</text>
+  <rect class="dst" x="600" y="55" width="70" height="46"/>
+  <text class="value" x="635" y="83">0.5</text>
+  <rect class="dst" x="530" y="101" width="70" height="46"/>
+  <text class="value" x="565" y="129">-2.25</text>
+  <rect class="dst" x="600" y="101" width="70" height="46"/>
+  <text class="value" x="635" y="129">4</text>
+  <rect x="269" y="74" width="180" height="54" rx="8" fill="#0e7490"/>
+  <text class="op" x="359" y="107">TCVT</text>
+  <line x1="196" y1="101" x2="261" y2="101" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="457" y1="101" x2="522" y2="101" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text class="note" x="359" y="214">FP32 → FP16   ·   这四个输入值均可用 FP16 精确表示，转换后数值保持不变。</text>
+</svg>
