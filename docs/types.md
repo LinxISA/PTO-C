@@ -26,16 +26,16 @@ Tile 模板以静态常量 `Distribution` 暴露该取值，算子读取该常�
 | --- | --- |
 | Loc | Vec、Left、Right、Acc、Bias 等操作数角色 |
 | Element | backing dtype；packed 低精度类型不能按 C++ sizeof 推导逻辑元素数 |
-| Rows/Cols | 编译期物理行列，元素单位。RowMajor 为整块行列；CUBE 的 Rows 为每 Bank 物理行块，Tile 的物理行数为四个 Bank 合计 |
-| ValidRows/ValidCols | 有效行列；默认取 Rows/Cols，DYNAMIC 表示运行时维度。CUBE 的有效行数为跨四个 Bank 合计 |
-| Layout | RowMajor、ColMajor 或 CubeM16/CubeM32/CubeN8，操作逐项限制 |
+| Rows/Cols | 编译期物理行列，元素单位。RowMajor 为整块行列；CUBE 的 Rows 表示单平面高度，四 Bank 分配共 4×Rows 行 |
+| ValidRows/ValidCols | 有效行列；默认取 Rows/Cols，DYNAMIC 表示运行时维度。四 Bank 分配按核级总有效行数分布 |
+| Layout | RowMajor、ColMajor 或 CubeM4/CubeM8/CubeM16/CubeM32，按具体操作和角色选择 |
 | SubLayout/FractalSize | boxed 存储配置；不能凭默认 Tile 能构造就推定算子支持 boxed |
 | Pad/Compact/ElementProfile | 存储 profile 参数，由类型定义固定 |
 | Distribution | Local Tile 的 Bank 行分布：Contiguous 连续填充或 Split 均分；没有默认值，声明 Tile 类型时必须显式指定 |
 
 ### Local Tile 的 Bank 行分布
 
-`Tile` 的 `Rows`/`Cols` 之后是必填模板参数 `BankDistribution`，没有默认值。参数 `Distribution` 描述 Local Tile 的 Bank 行分布：Contiguous 按物理行连续填充，Split 将有效行按 Bank 均分。视图、TileArray 和临时 Tile 从父 Tile 提取分布，引用同一份数据时保留原分布；读取已有源时不得覆盖其分布。
+`Tile` 的 `Rows`/`Cols` 之后是必填模板参数 `BankDistribution`，没有默认值。参数 `Distribution` 描述 Local Tile 的 Bank 行分布：Contiguous 按物理行连续填充，Split 将有效行按 Bank 均分。分片视图和临时 Tile 从父 Tile 提取分布，引用同一份数据时保留原分布；读取已有源时不得覆盖其分布。
 
 ```cpp
 using V = Tile<Location::Vec, float, 128, 64,
@@ -71,14 +71,14 @@ Split 只对支持该分布的 Local 创建路径开放：创建时在 B.DIM 的
 | E1M2 | `__fp4_e1m2x2` | [TCVT](isa/TCVT.md) |
 | HiF4 | `__fp4_hif4x2` | [矩阵规则](matrix-rules.md) |
 | S4 | `__int4x2` | [TCVT](isa/TCVT.md) |
-| S8 | `int8_t` | [TCVT](isa/TCVT.md)、[TSEL](isa/TSEL.md) |
+| S8 | `int8_t` | [TSEL](isa/TSEL.md) |
 | S16 | `int16_t` | — |
 | S32 | `int32_t` | [TLEA](isa/TLEA.md)、[索引访存](indexed-memory-rules.md) |
-| S64 | `int64_t` | [TLEA](isa/TLEA.md) |
+| S64 | `int64_t` | — |
 | U8 | `uint8_t` | [TAND](isa/TAND.md)、[TXOR](isa/TXOR.md) |
 | U16 | `uint16_t` | — |
-| U32 | `uint32_t` | [TGATHER](isa/TGATHER.md)、[TPACK](isa/TPACK.md) |
-| U64 | `uint64_t` | [TMOV](isa/TMOV.md)、[选项](options.md) |
+| U32 | `uint32_t` | [TPACK](isa/TPACK.md) |
+| U64 | `uint64_t` | [TLEA](isa/TLEA.md)、[选项](options.md) |
 | U4 | `__uint4x2` | — |
 
 E3M2 与 E2M3 为 6 位格式，类型名前缀为 `__fp6`。FP32 的类型名 `__fp32` 是 `float` 的别名，规范示例直接写作 `float`；S/U8/16/32/64 为 C++ 标准整型，规范示例使用 `<stdint.h>` 定宽写法。C++ 模式下 `__bf16` 由 `linx_blkc.h` 定义为 `__blkc_bf16` 的宏别名。
@@ -95,10 +95,10 @@ E3M2 与 E2M3 为 6 位格式，类型名前缀为 `__fp6`。FP32 的类型名 `
 
 ```cpp
 using V = pto::Tile<pto::Location::Vec, float, 85, 12,
-                    pto::BLayout::RowMajor, 80, 10>;
+                    pto::BankDistribution::Contiguous, pto::BLayout::RowMajor, 80, 10>;
 ```
 
-每行存储 12 个 FP32，占 48 B。85 行共需 4080 B，分配容量为 4096 B，容量尾部剩余 16 B。有效区有 80 行，每行 10 个元素，相邻两行的起点仍相距 48 B。
+这个例子按普通 RowMajor 的连续存储计算。每行存储 12 个 FP32，占 48 B。85 行共需 4080 B，分配容量为 4096 B，容量尾部剩余 16 B。有效区有 80 行，每行 10 个元素，相邻两行的起点仍相距 48 B。
 
 ### 按布局查约束
 
@@ -108,7 +108,9 @@ RowMajor 物理形状按以下规则匹配容量：
 - FP32、FP16、BF16 及架构允许按行成对存储的 packed 类型具有非二次幂物理列数路径，完整行存储须装入容量。各操作页进一步规定可用的类型配对。
 - packed 类型按各行的存储单元分别取整。例如 17 个四位元素的一行占 9 B；32 行占 288 B，选择 512 B 容量。
 
-CUBE 的物理几何按布局独立推导。M16/M32 使用其 CELL 映射和容量确定物理行列：名称中的 16/32 为每 Bank 物理行块，Tile 的物理行数为四个 Bank 合计（4×每 Bank 行块）；N8 使用对应矩阵角色的几何规则。有效行数按 [Bank 行分布](#local-tile-的-bank-行分布) 落入各 Bank，可超过每 Bank 行块，上限为四个 Bank 合计。参见 [布局规则](layout-rules.md) 与 [矩阵规则](matrix-rules.md)。有效形状改变时，既有分配容量和物理映射保持不变。
+CUBE M 布局由每个平面的容量、物理列和元素类型共同确定。M4、M8、M16、M32 分别表示一个平面的物理高度。64 位元素使用 M32，每列占两个 CELL。各操作开放的布局见对应操作页。[M 布局推导](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/shape/cube-double-cell.asl#L20-L48)
+
+单个 M32 平面有 32 行。四 Bank 等分的 Local 分配中，每 Bank 一个 M32 平面，合计 128 个物理行。以 FP32、物理列数 8 为例，一个平面占 1024 B，四个平面合计 4096 B。核级有效行按 [Bank 行分布](#local-tile-的-bank-行分布) 分配。有效形状改变时，既有分配容量和物理映射保持不变。
 
 ### Local 与 Shared 分配容量
 
@@ -138,7 +140,7 @@ CUBE 的物理几何按布局独立推导。M16/M32 使用其 CELL 映射和容�
 
 编译期已知的类型与常量条件可在实例化时检查；运行时维度、偏移、地址及资源状态由调用者满足相应调用合同。具体操作的异常条件见相应操作页。
 
-Layout 与 SubLayout 共同描述存储。外层 ColMajor 与内层 RowMajor 可组合为 boxed 矩阵布局。查询操作支持情况时使用完整布局组合与操作数角色。行归约的普通 RowMajor 结果使用物理单列；M16/M32 的结果按对应 CUBE 规则存储，见 [归约规则](reduction-rules.md)。
+Layout 与 SubLayout 共同描述存储。外层 ColMajor 与内层 RowMajor 可组合为 boxed 矩阵布局。查询操作支持情况时使用完整布局组合与操作数角色。行归约的普通 RowMajor 结果使用物理单列；M4/M8/M16/M32 的结果按对应 CUBE 规则存储，见 [归约规则](reduction-rules.md)。
 
 容量和 RowMajor 形状依据：[B.IOT](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/docs/block/operands/B.IOT.md)、[B.IOS](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/docs/block/operands/B.IOS.md)、[物理行列规则](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/shape/rows-columns.asl)。
 
@@ -157,9 +159,9 @@ auto reinterpret_tile(S &&src);
 | S | Local 数值输入计算视图 | 由 src 推导 |
 | src | 已定义普通 Local Tile 左值，或 Local Reader 片段描述 | 必填 |
 
-NewDType 须有合法类型编码，与 backing dtype 等位宽，并满足布局及消费操作的 carrier 兼容条件。消费操作分别检查操作类型、backing 类型和源内容的编码合法性；例如 TEXPDIF 使用非 packed 的等宽 carrier，并按其类型配对表选择输出。此视图的用途是输入解释，输出仍由消费操作的 Writable 参数指定。
+NewDType 须有合法类型编码，与 backing dtype 等位宽，并满足布局及消费操作的 carrier 兼容条件。消费操作分别检查操作类型、backing 类型和源内容的编码合法性；例如 TEX2DIF 使用非 packed 的等宽 carrier，并按其类型配对表选择输出。此视图的用途是输入解释，输出仍由消费操作的 Writable 参数指定。
 
-普通 Tile 通过引用借用；Reader 片段通过保存其 parent 引用、CELL 偏移及本次几何借用。因而 `reinterpret_tile<float>(reader.read<Part>(offset))` 可以直接作为输入；临时片段描述的结束不影响其保存的 parent 引用。两种形式的借用均须在 parent 有效生命周期内使用。普通 Tile 临时值、Shared、Predicate 及 Writer 输出描述均不满足此接口的输入约束。
+普通 Tile 通过引用借用；Reader 片段通过保存其 parent 引用、CELL 偏移及本次几何借用。消费操作须接受重解释后的片段类型。临时片段描述的结束不影响其保存的 parent 引用。两种形式的借用均须在 parent 有效生命周期内使用。普通 Tile 临时值、Shared、Predicate 及 Writer 输出描述均不满足此接口的输入约束。
 
 先由 Reader 选择 backing 类型的 Part，再对该片段调用 reinterpret_tile。视图保留原 CELL 偏移、容量和显式有效维度；消费时将这些信息绑定到同一个源操作数。
 
@@ -168,36 +170,35 @@ NewDType 须有合法类型编码，与 backing dtype 等位宽，并满足布�
 using namespace pto;
 using Bits = VecTileM32<uint32_t, 32, 8, BankDistribution::Contiguous>;
 using BitPart = VecTileM32<uint32_t, 32, 4, BankDistribution::Contiguous>;
-using FloatPart = VecTileM32<float, 32, 4, BankDistribution::Contiguous>;
-void exp_difference(FloatPart &dst, Bits &a, Bits &b) {
-  TileReader<Bits> ar(a), br(b);
-  TEXPDIF(dst,
-          reinterpret_tile<float>(ar.read<BitPart>(0)),
-          reinterpret_tile<float>(br.read<BitPart>(0)));
+[[gnu::always_inline]] inline auto first_part(Bits &source) {
+  TileReader<Bits> reader(source);
+  return reinterpret_tile<float>(reader.read<BitPart>(0));
 }
 ```
 
-输入所选片段的每个 U32 元素均已初始化为 FP32 的合法编码。若 a、b 对应元素均为 `0x40000000`（FP32 的 2），结果元素为 FP32 的 1。dst 为独立输出。
+返回视图借用 source 的前 4 个 CELL，共 512 B。对应位置的 U32 位模式 0x40000000 按 FP32 解释为 2。调用者在使用视图期间须保持 source 有效。
 
-相关：[Reader](reader.md)、[操作数角色](operand-roles.md)、[TEXPDIF 类型配对](elementwise-rules.md#texpdif差值的指数)。
+相关：[Reader](reader.md)、[操作数角色](operand-roles.md)、[TEX2DIF 类型配对](isa/TEX2DIF.md)。
 
 ## 常用 CUBE 别名
 
-下列别名模板参数均为 `<Element, Rows, Cols, BankDistribution Distribution, ValidRows=Rows, ValidCols=Cols>`。Rows 为每 Bank 物理行块，ValidRows 为跨四个 Bank 的有效行合计：默认等于 Rows（全部落入首个 Bank），显式指定或 DYNAMIC 时可到 4×Rows。
+下列别名模板参数均为 `<Element, Rows, Cols, BankDistribution Distribution, ValidRows=Rows, ValidCols=Cols>`。Rows 表示单平面高度。四 Bank 分配时，ValidRows 为总有效行数，上限为 4×Rows。以 Rows=32 且 ValidRows 取默认值为例，Contiguous 分配为 32/0/0/0，Split 分配为 8/8/8/8。矩阵 B 的行维表示 K，按[矩阵规则](matrix-rules.md#local-矩阵与四-bank-行数)校验。
 
 | 别名 | 角色 | 布局 |
 | --- | --- | --- |
 | VecTileM16 / VecTileM32 | Vec | CubeM16 / CubeM32 |
 | CubeTileM16 / CubeTileM32 | Left | CubeM16 / CubeM32 |
-| CubeTileN8 | Right | CubeN8 |
+| CubeMatrixB | Right | CubeM4 / CubeM8 / CubeM16 / CubeM32 |
 | CubeAccumulatorM16 / CubeAccumulatorM32 | Acc | CubeM16 / CubeM32 |
 
-`CubeBias<Element, Cols, BankDistribution Distribution, ValidCols=Cols>` 固定有效行数为 1、角色 Bias、布局 N8；物理行数由位宽决定，为 b64:2、b32:4、b16:8、b8:16、b4:32。
+`CubeMatrixB<Element, K, N, Distribution, ValidK=K, ValidN=N>` 表示 Local Right。按模板 K 选择能容纳该高度的 M4、M8、M16 或 M32，ValidK、ValidN 描述逻辑 K×N。单平面 ValidK 上限为 32。
+
+`CubeBias<Element, Cols, Distribution, ValidCols=Cols>` 使用 Bias 角色和 M4 布局，有效形状为 1×ValidCols。
 
 ```cpp
 using Input = VecTileM32<float, 32, 8, BankDistribution::Contiguous>;
 using Left = CubeTileM16<float, 16, 16, BankDistribution::Contiguous>;
-using Right = CubeTileN8<float, 16, 8, BankDistribution::Contiguous>;
+using Right = CubeMatrixB<float, 16, 8, BankDistribution::Contiguous>;
 using Result = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous>;
 ```
 
@@ -267,8 +268,6 @@ A物理1024B、有效20×16，B物理256B、有效8×16；发布后参与groupM=
 | Reader/Writer cell_offset | 128 B CELL，字节偏移为128×cell_offset |
 | fragments(count) | 片段数量，每步推进 Part 的物理 CELL 数 |
 | GM index / IndexedByteRange | 字节位移；range 两端包含访问起点 |
-| TGATHER/TSCATTER index | 行号，保留当前列 |
-| MGATHER_MASK 的 mask | Numeric U8 或 CUBE PredicateCell 的逐元素 0/1 |
 | TCMP/TCMPS Tile 结果 | RowMajor：packed predicate；CUBE：PredicateCell。表示与分片见 [Predicate](predicate.md) |
 
 容量选择见[形状与容量](#形状与容量)，源和目标的转换约束见 [TCVT](isa/TCVT.md#约束)。
@@ -307,7 +306,9 @@ Readable/Writable 约束解决角色合法性；算子仍须独立检查存储�
 
 ## 有效维度与输出元数据
 
-具有 `UserValidCol = 0, UserValidRow = 0` 的逐元素接口按每一轴独立选择有效维度：非零参数为本次覆写，零参数取第一数值输入计算视图的有效维度。TAND/TOR/TXOR 的双谓词重载取 src0 的 U8 存储视图，具体重载选择表见对应操作页。普通 Tile 的默认维度按上述库侧元数据取得；Reader 片段取本次 Part 描述中的有效维度，显式传入 read 的维度优先于 Part 模板默认值。例如 Part 模板有效行数为 16 而 read 显式传入 4 行时，消费者默认使用 4 行。Writer 描述保存的 Part 有效维度供按目标选择区域的操作使用；按输入选择区域的操作使用上述来源，绑定方式见 [Writer 的维度与范围绑定](writer.md#维度与范围绑定)。不能把 DYNAMIC 的 -1 转为无符号维度。本次计算的两轴均须为正，不超过各计算视图的物理行列（CUBE 布局的物理行数按四个 Bank 合计，见[按布局查约束](#按布局查约束)）；所有输入须具有本次计算所需的有效元素，输出物理容量须容纳结果。
+显式维度指定本次指令的计算范围。源视图仍须满足操作的形状合同。以 [TADD](isa/TADD.md) 为例，两个源的实际有效形状均须等于本次有效形状。处理子区域时，先按 [Reader](reader.md) 的分片规则取得满足该形状的视图。
+
+具有 `UserValidCol = 0, UserValidRow = 0` 的逐元素接口按每一轴独立选择有效维度：非零参数为本次覆写，零参数取第一数值输入计算视图的有效维度。TAND/TOR/TXOR 的双谓词重载取 src0 的 U8 存储视图，具体重载选择表见对应操作页。普通 Tile 的默认维度按上述库侧元数据取得；Reader 片段取本次 Part 描述中的有效维度，显式传入 read 的维度优先于 Part 模板默认值。例如 Part 模板有效行数为 16 而 read 显式传入 4 行时，消费者默认使用 4 行。Writer 描述保存的 Part 有效维度供按目标选择区域的操作使用；按输入选择区域的操作使用上述来源，绑定方式见 [Writer 的维度与范围绑定](writer.md#维度与范围绑定)。不能把 DYNAMIC 的 -1 转为无符号维度。本次计算的两轴均须为正，不超过各计算视图的物理行列（四 Bank 分配的核级物理行数按四个 Bank 合计，见[按布局查约束](#按布局查约束)）；所有输入须具有本次计算所需的有效元素，输出物理容量须容纳结果。
 
 输出的实际有效形状由各操作的语义及本次维度绑定决定。静态类型和动态类型均可承载尾片，输出物理容量须容纳本次结果。硬件结果描述符按操作语义更新；除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状。后续操作须绑定实际合法的有效区域，可使用操作的显式维度参数或 Reader 的显式 Part 维度；不得仅凭 getter 返回值推定硬件结果的有效区域。Writer 的 Parent 覆盖与 Part 绑定遵守组装合同；归约、转换和 Bank 行分布的结果形状分别按对应操作解释。
 
@@ -357,4 +358,4 @@ GM 与 Tile 匹配元素类型时忽略 GM 元素类型的顶层 const/volatile�
 
 ## 物理列覆写
 
-具有 UserPhysicalCol 参数的接口：0 保留当前计算视图的物理列描述；非零值以元素为单位，须覆盖本次有效列且不超过类型 Cols，并满足布局及容量规则。它改变本次操作的寻址几何，不执行裁剪或布局转换。Writer 输出以 Part 校验，不以 Parent 总列数校验。
+具有 UserPhysicalCol 参数的接口：0 保留当前计算视图的物理列描述；非零值以元素为单位，须覆盖本次有效列且不超过类型 Cols，并满足布局及容量规则。该参数描述已有的物理寻址几何。TADD 要求该值与两个源视图的物理列数相等。Writer 输出以 Part 校验，不以 Parent 总列数校验。

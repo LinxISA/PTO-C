@@ -71,7 +71,7 @@ void example(V &dst, V &src0, V &src1) {
 
 ### 边界核对
 
-U32 值6、移位量33，低5位为1，结果为12；移位量32等效0，结果为6。 这些结果由固定规范推导；编译和硬件运行未执行。
+U32 值6、移位量33，低5位为1，结果为12；移位量32等效0，结果为6。
 
 ## 类型、布局与容量
 
@@ -79,9 +79,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| src0 与 dst：S/U 8、16、32、64；src1：位宽 8/16/32/64 分别配 U8/U16/U32/U32（实现待验证） | 普通 RowMajor 或持久 Local CUBE_M16/M32，三个操作数必须一致 |
+| src0 与 dst：S/U 8、16、32、64；src1：位宽 8/16/32/64 分别配 U8/U16/U32/U32 | 普通 RowMajor 或持久 Local CUBE_M4/M8/M16/M32，三个操作数必须一致 |
 
-- [M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
+- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
 - 三者计算视图的物理形状与布局匹配；src0 与 dst 的 dtype 相同，src1 使用按 src0 位宽指定的无符号移位量类型。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 

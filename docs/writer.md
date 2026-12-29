@@ -53,17 +53,15 @@ Local Writer 状态为 Empty→first→Open→middle*→last→Complete→finish
 
 first/middle/last/single 构造阶段描述，由消费描述的 TileOP 透传到底层。first 生成分配目标的 B.IOS 与 INIT；middle/last 通过同一个 Sx 的 source-form B.IOS（保留 .reuse）和紧邻的 B.VIEW.DST（旧称 B.ASSEMBLE）选择正在组装的 generation。合法性由整个 generation 的阶段、覆盖及发布规则决定，不要求单个 Writer 对象独立经历 first 到 last。
 
-因此，一次调用可以只消费 middle 或 last，而 first 由更早的调用执行。描述仍只能消费一次，不能遗漏协议要求的参与阶段；single 表示 INIT_LAST，是否允许由具体操作及 generation 合同决定，不能解释为“每个提交各写一次”。
+同一个 Sx 上，后续调用可以消费由前序调用启动的 generation 的 middle 或 last。每份描述仅消费一次。single 在一次操作内同时提交 INIT 与 LAST。
 
 Shared finish 交出指向同一 Sx 的 SharedTile 句柄，不需要读取其他对象保存的 INIT 结果，也不要求当前对象执行过 last。它不发指令、不补 LAST、不等待或完成同步，也不证明 generation 已发布。句柄的 payload 只能按 Shared 发布、就绪和消费规则读取，不能借 finish 绕过未完成 generation 的输入限制。阶段执行与消费者的顺序仍须满足底层合同。
 
 具体合同见[Shared 存储合同](storage-boundaries.md#shared-writer)。下述迭代器是同一调用者完整消费一个输出序列的便利接口，不自动分派跨调用点的提交阶段。
 
-### 普通 Shared TLSU 的提交映射
+### Shared TMOV 的提交与发布
 
-Shared generation 按提交集合和 ordinal 识别。每个匹配提交加入一次；完整且无重叠的覆盖与全部提交就绪共同决定发布。
-
-普通 Shared TMOV 已有明确的 single 路径：单线程在同一生产位置依次提交 INIT_LAST，使用相同 Sx 和 parent，每次提交使用独立 offset；owner 收齐全部提交与合法覆盖后统一发布。完整输入、调用和输出见 [TMOV single](isa/TMOV.md#单线程依次提交的-shared-single)。single 编码在到达顺序下由 owner 归并为一次 generation。普通 Shared TLSU 的跨调用点 first/middle/last 映射仍在接口设计核对范围中。
+同一轮的四个片段按 first、middle、middle、last 登记。INIT 打开登记，LAST 关闭登记。即使最后一片先执行完，硬件仍须等已登记的其他片段全部完成才能发布。单次提交完整目标时可用 single。见 [TMOV 四片示例](isa/TMOV.md#四片组装一个-shared-tile)及 [Shared generation](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/arch/state/banked-shared-generation.asl#L3-L15)。
 
 ## 顺序迭代器
 
@@ -86,9 +84,9 @@ TADD(output.last<Small>(2), xr.read<Small>(2), yr.read<Small>(2));
 auto result = output.finish();
 ```
 
-三次写入覆盖 [4,8)、[0,2)、[2,4) CELL，阶段不由位置决定。FIRST 不必位于零，LAST 不必位于物理末端。范围须不重叠、在 parent 内并满足最终合法前缀覆盖；片段 dtype、布局、容量和更强对齐按架构校验。
+按单个 M32 平面计算，三次写入覆盖 [4,8)、[0,2)、[2,4) CELL，阶段不由位置决定。FIRST 不必位于零，LAST 不必位于物理末端。范围须不重叠、在 parent 内并满足最终合法前缀覆盖；片段 dtype、布局、容量和更强对齐按架构校验。
 
-动态参数不代表任意非法位置都会被运行时捕获。静态可判定错误应诊断；动态检查策略仍待实现。所有 TileOP 顺序副作用必须在 IR 与机器层落实；C++ 成员保存 parent 不能自行阻止 use 越过 LAST。循环内 INIT 的 PHI/相对索引分析也需后端支持，推荐 lowering 做首尾 peeling。
+静态可判定错误应诊断。调用者负责保证动态位置满足边界、对齐和覆盖要求。所有 TileOP 顺序副作用必须在 IR 与机器层落实；C++ 成员保存 parent 不能自行阻止 use 越过 LAST。循环内 INIT 的 PHI/相对索引分析也需后端支持，推荐 lowering 做首尾 peeling。
 
 相关：[TileReader](reader.md)。
 
@@ -110,7 +108,7 @@ auto result = output.finish();
 
 TADD 等按输入选择计算维度的操作使用输入视图及 UserValidCol/Row；Local TLOAD 等按目标选择区域的操作使用输出描述的 Part 有效维度；Shared TLOAD 按 parent 有效形状和列距绑定维度，Part 提供输出范围容量；归约、转换、TIMG2COL 等使用各自的结果形状规则。每次计算的实际结果须满足 Part 的物理几何、容量和该操作的写入规则。Part 的有效维度元数据与计算结果允许不同；padding 和实际写入范围按消费操作及组装合同处理。最终 parent 的覆盖与发布还须通过整个组装序列的检查。
 
-例如 `Part = VecTileM16<float, 16, 2, BankDistribution::Contiguous>`，`first<Part>(0,4,2)` 保存有效形状 4×2。若 TADD 的两个输入视图有效形状均为 16×2，省略维度实参时计算 16×2；传入 `UserValidCol=2, UserValidRow=4` 时计算 4×2。两种调用的 WriterSizeCode 均来自相同 Part 物理容量。换成按目标选区的 Local TLOAD 时，输出描述提供 4×2 的目标区域。整个序列的其他片段仍须满足对应操作的覆盖与发布条件。
+例如 `Part = VecTileM16<float, 16, 2, BankDistribution::Contiguous>`，`first<Part>(0,4,2)` 保存有效形状 4×2。两个输入视图均为 16×2 时，TADD 默认计算 16×2。计算前 4 行时，对两个输入 Reader 分别调用 `read<Part>(0, 4, 2)`，再将两个 4×2 视图传给 TADD。此时可省略维度实参，也可显式传入 `UserValidCol=2, UserValidRow=4`。两种形状使用相同的物理 Part 容量。Local TLOAD 按输出描述中的 4×2 选区。整个序列仍须满足覆盖与发布条件。
 
 编译绑定与上述来源保持一致：有效计算维度进入操作参数；Part 容量与偏移进入范围修饰；Parent 身份由 INIT 保存并供后续阶段及 finish 使用。
 
@@ -124,7 +122,7 @@ TADD 等按输入选择计算维度的操作使用输入视图及 UserValidCol/R
 
 ### 逐元素
 
-[TABS](isa/TABS.md)、[TADD](isa/TADD.md)、[TAND](isa/TAND.md)、[TEX2](isa/TEX2.md)、[TEX2DIF](isa/TEX2DIF.md)、[TEXP](isa/TEXP.md)、[TEXPDIF](isa/TEXPDIF.md)、[TFMA](isa/TFMA.md)、[TFMAS](isa/TFMAS.md)、[TLG2](isa/TLG2.md)、[TLOG](isa/TLOG.md)、[TMAX](isa/TMAX.md)、[TMIN](isa/TMIN.md)、[TMUL](isa/TMUL.md)、[TNEG](isa/TNEG.md)、[TNOT](isa/TNOT.md)、[TOR](isa/TOR.md)、[TRECIP](isa/TRECIP.md)、[TRELU](isa/TRELU.md)、[TRSQRT](isa/TRSQRT.md)、[TSEL](isa/TSEL.md)、[TSHL](isa/TSHL.md)、[TSHR](isa/TSHR.md)、[TSQRT](isa/TSQRT.md)、[TSUB](isa/TSUB.md)、[TXOR](isa/TXOR.md)
+[TABS](isa/TABS.md)、[TADD](isa/TADD.md)、[TAND](isa/TAND.md)、[TEX2](isa/TEX2.md)、[TEX2DIF](isa/TEX2DIF.md)、[TFMA](isa/TFMA.md)、[TFMAS](isa/TFMAS.md)、[TLG2](isa/TLG2.md)、[TMAX](isa/TMAX.md)、[TMIN](isa/TMIN.md)、[TMUL](isa/TMUL.md)、[TNEG](isa/TNEG.md)、[TNOT](isa/TNOT.md)、[TOR](isa/TOR.md)、[TRECIP](isa/TRECIP.md)、[TRELU](isa/TRELU.md)、[TRSQRT](isa/TRSQRT.md)、[TSEL](isa/TSEL.md)、[TSHL](isa/TSHL.md)、[TSHR](isa/TSHR.md)、[TSQRT](isa/TSQRT.md)、[TSUB](isa/TSUB.md)、[TXOR](isa/TXOR.md)
 
 ### 标量
 
@@ -136,15 +134,15 @@ TADD 等按输入选择计算维度的操作使用输入视图及 UserValidCol/R
 
 ### 广播
 
-[TCOLEXPAND](isa/TCOLEXPAND.md)、[TCOLEXPANDADD](isa/TCOLEXPANDADD.md)、[TCOLEXPANDEX2DIF](isa/TCOLEXPANDEX2DIF.md)、[TCOLEXPANDEXPDIF](isa/TCOLEXPANDEXPDIF.md)、[TCOLEXPANDMAX](isa/TCOLEXPANDMAX.md)、[TCOLEXPANDMIN](isa/TCOLEXPANDMIN.md)、[TCOLEXPANDMUL](isa/TCOLEXPANDMUL.md)、[TCOLEXPANDSUB](isa/TCOLEXPANDSUB.md)、[TROWEXPAND](isa/TROWEXPAND.md)、[TROWEXPANDADD](isa/TROWEXPANDADD.md)、[TROWEXPANDEX2DIF](isa/TROWEXPANDEX2DIF.md)、[TROWEXPANDEXPDIF](isa/TROWEXPANDEXPDIF.md)、[TROWEXPANDMAX](isa/TROWEXPANDMAX.md)、[TROWEXPANDMIN](isa/TROWEXPANDMIN.md)、[TROWEXPANDMUL](isa/TROWEXPANDMUL.md)、[TROWEXPANDSUB](isa/TROWEXPANDSUB.md)
+[TCOLEXPAND](isa/TCOLEXPAND.md)、[TCOLEXPANDADD](isa/TCOLEXPANDADD.md)、[TCOLEXPANDEX2DIF](isa/TCOLEXPANDEX2DIF.md)、[TCOLEXPANDMAX](isa/TCOLEXPANDMAX.md)、[TCOLEXPANDMIN](isa/TCOLEXPANDMIN.md)、[TCOLEXPANDMUL](isa/TCOLEXPANDMUL.md)、[TCOLEXPANDSUB](isa/TCOLEXPANDSUB.md)、[TROWEXPAND](isa/TROWEXPAND.md)、[TROWEXPANDADD](isa/TROWEXPANDADD.md)、[TROWEXPANDEX2DIF](isa/TROWEXPANDEX2DIF.md)、[TROWEXPANDMAX](isa/TROWEXPANDMAX.md)、[TROWEXPANDMIN](isa/TROWEXPANDMIN.md)、[TROWEXPANDMUL](isa/TROWEXPANDMUL.md)、[TROWEXPANDSUB](isa/TROWEXPANDSUB.md)
 
 ### 比较与转换
 
 [TCMP](isa/TCMP.md)、[TCMPS](isa/TCMPS.md)、[TCVT](isa/TCVT.md)
 
-### 序列与 Local 索引
+### 序列生成
 
-[TCI](isa/TCI.md)、[TCI_2D](isa/TCI_2D.md)、[TCI_COL](isa/TCI_COL.md)、[TCI_ROW](isa/TCI_ROW.md)、[TGATHER](isa/TGATHER.md)、[TSCATTER](isa/TSCATTER.md)
+[TCI](isa/TCI.md)、[TCI_2D](isa/TCI_2D.md)、[TCI_COL](isa/TCI_COL.md)、[TCI_ROW](isa/TCI_ROW.md)
 
 ### 重排
 
@@ -152,11 +150,11 @@ TADD 等按输入选择计算维度的操作使用输入视图及 UserValidCol/R
 
 ### 传输
 
-[GMOV](isa/GMOV.md)、[TLOAD](isa/TLOAD.md)、[TMOV](isa/TMOV.md)
+[TLOAD](isa/TLOAD.md)、[TMOV](isa/TMOV.md)
 
 ### 索引 GM
 
-[MGATHER](isa/MGATHER.md)、[MGATHER_MASK](isa/MGATHER_MASK.md)
+[MGATHER](isa/MGATHER.md)
 
 ### 原子
 

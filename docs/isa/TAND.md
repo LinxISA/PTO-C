@@ -129,10 +129,10 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 重载 | 元素类型 | 布局 |
 | --- | --- | --- |
-| 数值重载 | 8、16、32、64 位非 packed 类型（实现待验证） | 普通 RowMajor 或持久 Local CUBE_M16/M32，三个操作数必须一致 |
-| PredicateCell 重载 | U8 操作类型（实现待验证） | 仅 Local CUBE_M16/M32，不接受 RowMajor packed Predicate |
+| 数值重载 | 8、16、32、64 位非 packed 类型 | 普通 RowMajor 或持久 Local CUBE_M4/M8/M16/M32，三个操作数必须一致 |
+| PredicateCell 重载 | U8 操作类型 | 仅 Local CUBE_M4/M8/M16/M32，不接受 RowMajor packed Predicate |
 
-- [M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
+- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
 - 数值重载三者计算视图的物理形状、布局和 dtype 匹配。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
@@ -154,7 +154,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 ### PredicateCell 重载
 
-以下限制仅适用于 PredicateCell 重载。仅用于 Local CUBE_M16/M32、U8 操作类型，不接受 RowMajor packed Predicate。两个 PredicateCell 输入产生 PredicateCell 输出，输出 basis 必须为 U8；不继承输入的比较 basis。一个 PredicateCell 与一个 Numeric U8 输入产生 Numeric U8 输出，两种输入顺序都支持。输入谓词必须已定义且字节为规范 0/1，输入原比较 basis 不决定本次位运算类型。
+以下限制仅适用于 PredicateCell 重载。仅用于 Local CUBE_M4/M8/M16/M32、U8 操作类型，不接受 RowMajor packed Predicate。两个 PredicateCell 输入产生 PredicateCell 输出，输出 basis 必须为 U8；不继承输入的比较 basis。一个 PredicateCell 与一个 Numeric U8 输入产生 Numeric U8 输出，两种输入顺序都支持。输入谓词必须已定义且字节为规范 0/1，输入原比较 basis 不决定本次位运算类型。
 
 各计算视图须符合 U8 位运算的物理/有效几何与布局要求；谓词按自身 U8 存储几何校验，不能用其原数值 basis 的容量代替。有效维度按「C++ 接口」中的重载表选择，物理列覆写沿用本页数值重载的规则。Predicate 输出使用谓词 padding 合同，混合输出使用 Numeric U8 合同。
 

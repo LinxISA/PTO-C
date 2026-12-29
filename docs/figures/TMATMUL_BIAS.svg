@@ -44,8 +44,8 @@
   <rect x="602" y="54" width="136" height="96" class="d"/>
   <path d="M 602 54 V 150 M 636 54 V 150 M 670 54 V 150 M 704 54 V 150" stroke="#4a7c50" stroke-width="0.6" fill="none"/>
   <path d="M 602 86 H 738 M 602 118 H 738" stroke="#4a7c50" stroke-width="0.6" fill="none"/>
-  <text x="670" y="110" text-anchor="middle" class="num" style="paint-order:stroke;stroke:white;stroke-width:3;stroke-opacity:.85">37</text>
-  <text x="30" y="196" class="dim">有效 M=16、N=8；有效 K=35（物理 K=64）</text>
+  <text x="670" y="110" text-anchor="middle" class="num" style="paint-order:stroke;stroke:white;stroke-width:3;stroke-opacity:.85">26</text>
+  <text x="30" y="196" class="dim">有效 M=16、N=8；有效 K=24（物理 K=32）</text>
   <rect x="441" y="168" width="110" height="34" class="c"/>
   <text x="496" y="190" text-anchor="middle" class="mid">bias = 2（按列）</text>
   <line x1="496" y1="166" x2="496" y2="130" stroke="#555" stroke-width="1.6" marker-end="url(#arrow)"/>
@@ -72,7 +72,7 @@
   <text x="442" y="346" text-anchor="middle" fill="#8a6a1c" class="tag">bias = 2</text>
   <line x1="442" y1="328" x2="442" y2="316" stroke="#555" stroke-width="1.4" marker-end="url(#arrow)"/>
   <text x="30" y="372" class="dim">乘积和完成后按列加 bias</text>
-  <text x="30" y="390" class="dim">本页示例：35 + 2 = 37</text>
+  <text x="30" y="390" class="dim">本页示例：24 + 2 = 26</text>
   <text x="545" y="216" class="lbl">Bank 行分布</text>
   <text x="545" y="240" class="dim">D 的有效行按 Bank 分布</text>
   <rect x="545" y="252" width="150" height="128" class="d"/>

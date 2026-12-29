@@ -63,7 +63,7 @@ void example(Output &dst, Input &src) {
 
 ### 边界核对
 
-沿归约轴仅有一个有效元素2时，结果为2；其余物理padding不参与计算。 列规约的逻辑结果在目标为 Contiguous 时为 1×C，在目标为 Split 时为 K×C（K 为非空源 Bank 数）。目标为本代 TCore 线程 0 的四 Bank 规约目标：共 16 物理行，每片 4 行；物理列数由目标容量和结果 dtype 推导，按结果类型和目标物理列数校验目标 TSize，源的布局（RowMajor 或 CUBE M16/M32）不改变目标映射。本页 FP32/U32 的 32 列结果的目标载体为 2048 B，一行有效数据仅为 128 B。 这些结果由固定规范推导；编译和硬件运行未执行。
+沿归约轴仅有一个有效元素2时，结果为2；其余物理padding不参与计算。 列规约的逻辑结果在目标为 Contiguous 时为 1×C，在目标为 Split 时为 K×C（K 为非空源 Bank 数）。目标为本代 TCore 线程 0 的四 Bank 规约目标：共 16 物理行，每片 4 行；物理列数由目标容量和结果 dtype 推导，按结果类型和目标物理列数校验目标 TSize，源的布局（RowMajor 或 CUBE M4/M8/M16/M32）不改变目标映射。本页 FP32/U32 的 32 列结果的目标载体为 2048 B，一行有效数据仅为 128 B。
 
 ## 类型、布局与容量
 
@@ -71,15 +71,15 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 源的布局 | 元素类型（输入输出相同） | 结果的布局 |
 | --- | --- | --- |
-| 普通 RowMajor | S/U 8、16、32、64、FP16、BF16、FP32（实现待验证）；S64/U64 仅小 Tile 路径支持 | RowMajor；四 Bank 路径目标为四 Bank 规约目标（共 16 物理行，每片 4 行），小 Tile 路径目标沿用源布局类且须为 Contiguous；物理列数由目标容量和目标 dtype 推导。目标为 Contiguous 时有效形状为 1×C，目标为 Split 时为 K×C |
-| CUBE M16 / M32 | 同上（实现待验证）；b64 的 CUBE 形式使用 M32 | 四 Bank 路径目标同为四 Bank 规约目标（共 16 物理行，每片 4 行），小 Tile 路径目标沿用源布局类且须为 Contiguous；物理列数由目标容量和 dtype 推导，源的 CELL 布局不改变目标映射。目标为 Contiguous 时有效形状为 1×C，目标为 Split 时为 K×C |
+| 普通 RowMajor | S16、U16、S32、U32、S64、U64、FP16、BF16、FP32，S64/U64 仅小 Tile 路径支持 | RowMajor；四 Bank 路径目标为四 Bank 规约目标（共 16 物理行，每片 4 行），小 Tile 路径目标沿用源布局类且须为 Contiguous；物理列数由目标容量和目标 dtype 推导。目标为 Contiguous 时有效形状为 1×C，目标为 Split 时为 K×C |
+| CUBE M4 / M8 / M16 / M32 | 同上；b64 的 CUBE 形式使用 M32 | 四 Bank 路径目标同为四 Bank 规约目标（共 16 物理行，每片 4 行），小 Tile 路径目标沿用源布局类且须为 Contiguous；物理列数由目标容量和 dtype 推导，源的 CELL 布局不改变目标映射。目标为 Contiguous 时有效形状为 1×C，目标为 Split 时为 K×C |
 
 | 路径 | 支持的元素类型 | 目标与布局限制 |
 | --- | --- | --- |
 | 四 Bank 路径 | S16、U16、S32、U32、FP16、BF16、FP32 | 目标分配四 Bank 规约目标；目标为 Contiguous 时输出 1×C，目标为 Split 时保留 K×C |
 | 小 Tile 路径 | 在四 Bank 路径类型之外另支持 S64、U64 | 源与目标均须为 Contiguous，且布局类一致；不保留 Split 目标 |
 
-- 规范允许 MAX/MIN 使用 S/U8，但当前共享列归约库路径未列出 S/U8。
+- ISA 的 MAX 类型域还包含 S8、U8。库重载按上表选择。
 - K 为非空源 Bank 数；按路径的类型支持范围见上表。
 - [列结果的目标为四 Bank 规约目标](../reduction-rules.md#合法组合)：共 16 物理行，每片 4 行；物理列数由目标容量和 dtype 推导。目标容量按该物理形状计算。
 - 逻辑 R×1 或 1×C 不要求物理载体恰好如此窄；尤其不足 128 B 的结果仍需合法分配容量。保留布局时不得将输出 padding 当成有效元素。

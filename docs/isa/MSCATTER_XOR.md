@@ -56,7 +56,7 @@ void MSCATTER_XOR(uint64_t base, I &&index, V &&value,
 
 表中「必填」适用于包含该参数的重载；按选中重载的参数列表提供实参。
 
-所有 Tile 为 Local，布局类一致，有效形状一致。每个访问满足 payload 自然对齐和读写权限；输入必须已定义。index 为 Local S/U32 或 S/U64，不自动乘元素宽度。
+所有 Tile 为 Local，有效形状一致，M 布局按各自的物理几何独立推导。每个访问满足 payload 自然对齐和读写权限；输入必须已定义。index 为 Local S/U32 或 S/U64，不自动乘元素宽度。
 
 维度选择、计算区域校验及输出元数据遵守[公共有效维度规则](../types.md#有效维度与输出元数据)。
 
@@ -90,9 +90,11 @@ void example_with_range(uint64_t base, V &index, V &value) {
 
 ### 边界核对
 
-32个U32访问起点为0,4,…,124，包络完整结束于base+128；range{0,123}不覆盖最后一项，违反调用者合同。range{4,0}在本请求效果前拒绝。 验证方式为固定规范推导；示例未编译或运行硬件。
+32个U32访问起点为0,4,…,124，包络完整结束于base+128；range{0,123}不覆盖最后一项，违反调用者合同。range{4,0}在本请求效果前拒绝。
 
 ## 类型、布局与容量
+
+本接口提供无符号整数重载。0.60 的[原子操作类型检查](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/memory/gm-atom-red.asl#L134-L182)按载体宽度判断此操作，最小宽度为 32 位。库对每个参数的类型要求见下表。
 
 Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用 CUBE 别名、`SharedTile` 与 `global_tensor` 视图）见[公共类型与单位](../types.md)。
 
@@ -100,7 +102,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | --- | --- |
 | payload dtype | U32/U64 |
 | `index` | Local S/U32 或 S/U64，不自动乘元素宽度 |
-| 布局 | 所有 Tile 为 Local，布局类一致，有效形状一致 |
+| 布局 | 所有 Tile 为 Local，有效形状一致，M 布局按各自的物理几何独立推导 |
 
 - 每个访问满足 payload 自然对齐和读写权限；输入必须已定义。
 - 源、索引各自按 dtype 分配物理列及容量。

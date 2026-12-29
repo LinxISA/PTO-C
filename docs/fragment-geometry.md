@@ -4,7 +4,7 @@
 
 ## 读取一个片段
 
-`Parent` 是完整 Tile 的类型，`Part` 是本次读取的片段类型。以下调用使用已完成且有效元素已定义的 `parent`。
+`Parent` 是完整 Tile 的类型，`Part` 是本次读取的片段类型。本例按单个 M32 平面的存储几何计算，32 行 FP32 每列占 128 B。偏移从传入的 Parent 存储起点开始计算。以下调用使用已完成且有效元素已定义的 `parent`。
 
 ```cpp
 using namespace pto;
@@ -37,11 +37,9 @@ auto tail = reader.read<Part>(6, 32, 1);
 
 Part 的存储类别决定可用的容量编码。Local 和 Shared 的容量表见[公共类型](types.md#local-与-shared-分配容量)。
 
-## 序列和 Local 索引
+## 序列生成
 
 TCI/TCI_2D/TCI_ROW/TCI_COL 的 r/c 从输出 Part 的 0 开始；每个片段的 s 独立提供，库不根据 CELL 偏移调整起点。
-
-TGATHER 的 off 是源 Part 内的行号，必须小于源 Part 的有效行数；列坐标保持 Part 内的列号。TSCATTER 的 off 是目标 Part 内的行号；零初始化仅作用于本次目标 Part，不清除其他 Writer 片段。重复目标检查作用于本次调用，Writer 的各物理片段仍须互不重叠。索引不会因 CELL 偏移自动加减 Parent 行号。
 
 ## 按操作查询片段约束
 

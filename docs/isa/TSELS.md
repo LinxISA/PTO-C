@@ -38,7 +38,7 @@ void TSELS(D &&dst, P &&predicate, element_type_t<S> false_scalar,
 | `P` | `predicate` 的类型，PredicateTile；[PredicateReadable](../predicate.md) | 由实参推导 |
 | `S` | `src_true` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 
-D/P/S 独立推导；谓词逻辑有效形状和布局与 payload 匹配；比较 basis 不限制 payload 位宽，数值源目标 dtype 相同。
+D/P/S 独立推导；谓词与数值源、目标匹配逻辑有效形状，各自独立推导 M；比较 basis 不限制 payload 位宽，数值源目标 dtype 相同。
 
 ### 参数
 
@@ -73,11 +73,11 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| FP64、FP32、TF32、HF32、FP16、BF16、E4M3、E5M2、S/U 8、16、32、64（实现待验证） | Local RowMajor、CUBE_M16/M32；b64 CUBE 使用 M32 |
+| FP64、FP32、TF32、HF32、FP16、BF16、E4M3、E5M2、S/U 8、16、32、64 | Local RowMajor、CUBE_M4/M8/M16/M32；b64 CUBE 使用 M32 |
 
 - 源计算 dtype 与目标相同，等宽 backing 解释通过 [reinterpret_tile](../types.md#reinterpret_tile) 显式表达。
 - 数值输入与谓词输入分别使用 Readable 和 PredicateReadable；数值输出为 Writable。具体 basis、容量及分片约束见[Predicate](../predicate.md)。
-- [M16 排除 b64，M32 的 b64 使用双 CELL](../scalar-rules.md#编码发布与边界)。
+- [M4、M8、M16 采用 8/16/32 位载体，M32 的 b64 使用双 CELL](../scalar-rules.md#编码发布与边界)。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
 ## 约束

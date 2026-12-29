@@ -6,6 +6,27 @@
 
 头文件 `<common/pto_tileop.hpp>`，命名空间 `pto`。每个有效 lane 对 `base + index[r,c]` 执行一次原子更新。MGATHER 族把观察到的旧值写入 Local 输出；MSCATTER 族仅更新 GM。二者均返回 void，不能将 MSCATTER 当作有旧值输出的接口。比较交换单独见 [MGATHER_CAS](isa/MGATHER_CAS.md)。
 
+## 原子操作选择
+
+索引访存用 B.CATR.AtomicOp 区分普通传输和原子操作。下表中 0 为普通传输，空缺用“—”表示。
+
+| 操作 | MGATHER 返回旧值 | MSCATTER 只更新 GM |
+| --- | --- | --- |
+| 普通传输 | 0 | 0 |
+| CAS | 8 | — |
+| EXCH | 9 | — |
+| MAX | 10 | 19 |
+| MIN | 11 | 20 |
+| ADD | 12 | 21 |
+| INC | 14 | 22 |
+| DEC | 15 | 23 |
+| CLR（AND 接口先按位取反） | 16 | 24 |
+| OR | 17 | 25 |
+| XOR | 18 | 26 |
+| POPC | — | 27 |
+
+[选择码定义](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/memory/gm-atom-red-execution.asl) · [指令族与选择码组合](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/block/model/dispatch/tlsu-gm-atom-red.asl#L11-L20) · [规则矩形的 TSTORE 原子更新](isa/TSTORE.md#原子更新的约束)
+
 ## 公共参数合同
 
 | 参数 | 方向/单位 | 要求 |
@@ -18,7 +39,7 @@
 | validRow | in，元素数 | 默认 1；静态维度仍来自类型 |
 | range | in，闭区间起点包络 | 可选，位于 validCol 后、validRow 前；见 [范围合同](indexed-memory-rules.md#indexedbyterange) |
 
-所有 Tile 为 Local，布局类一致，有效形状一致。每个访问满足 payload 自然对齐和读写权限；输入必须已定义。使用独立 old 输出，不依赖输入/输出 alias。各操作的完整声明见页首链接。
+所有 Tile 为 Local，有效形状一致，M 布局按各自的物理几何独立推导。每个访问满足 payload 自然对齐和读写权限；输入必须已定义。使用独立 old 输出，不依赖输入/输出 alias。各操作的完整声明见页首链接。
 
 ## MGATHER_EXCH
 
@@ -80,7 +101,7 @@ void add_counters(uint32_t *counters, U &offset, U &increment, U &previous) {
 }
 ```
 
-offset 已初始化为 `4*i`，increment 全为 1，GM 原值全为 7 时，previous 全为 7，GM 更新为 8。若 offset 全为 0，则同一计数器增加 32，各 lane 获得不同旧值，不能假设按下标递增分配。示例未编译执行。
+offset 已初始化为 `4*i`，increment 全为 1，GM 原值全为 7 时，previous 全为 7，GM 更新为 8。若 offset 全为 0，则同一计数器增加 32，各 lane 获得不同旧值，不能假设按下标递增分配。
 
 ## Reader / Writer
 

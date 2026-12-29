@@ -34,7 +34,7 @@ void TRELU(D &&dst, S &&src);
 | `D` | `dst` 的类型，Local Tile；[Writable](../operand-roles.md#三类参数) | 由实参推导 |
 | `S` | `src` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 
-D/S 独立推导输出与输入视图类型；dst 为 out，src 为 in，均无默认实参。有效计算区域来自 src。源目标计算视图的 dtype、形状与布局须匹配。
+D/S 独立推导输出与输入视图类型；dst 为 out，src 为 in，均无默认实参。有效计算区域来自 src。源目标计算视图的 dtype 和逻辑有效形状须匹配，物理几何与 M 布局独立推导。
 
 ### 参数
 
@@ -62,7 +62,7 @@ void example(V &dst, V &src) {
 
 ### 边界核对
 
-FP32 signaling NaN 产生 profile quiet NaN 并记录 invalid。 这些结果由固定规范推导；编译和硬件运行未执行。
+FP32 signaling NaN 产生 profile quiet NaN 并记录 invalid。
 
 ## 类型、布局与容量
 
@@ -70,10 +70,10 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| S32、FP16、BF16、FP32（实现待验证） | 普通 RowMajor 或持久 Local CUBE_M16/M32，两个操作数必须一致 |
+| S32、FP16、BF16、FP32 | 普通 RowMajor 或持久 Local CUBE_M4/M8/M16/M32，源与目标分别推导 M |
 
-- [M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
-- 源目标计算视图的 dtype、形状与布局须匹配。
+- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
+- 源目标计算视图的 dtype 和逻辑有效形状须匹配，物理几何与 M 布局独立推导。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
 ## 约束

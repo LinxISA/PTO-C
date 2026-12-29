@@ -42,19 +42,19 @@
   <text x="670" y="42" text-anchor="middle" class="lbl">D · 输出（1×N）</text>
   <rect x="602" y="84" width="136" height="36" class="d"/>
   <path d="M 636 84 V 120 M 670 84 V 120 M 704 84 V 120" stroke="#4a7c50" stroke-width="0.6" fill="none"/>
-  <text x="670" y="108" text-anchor="middle" class="num" style="paint-order:stroke;stroke:white;stroke-width:3;stroke-opacity:.85">37</text>
-  <text x="30" y="200" class="dim">有效 K=35（物理 K=64）、N=8；vec 有效行数 1</text>
+  <text x="670" y="108" text-anchor="middle" class="num" style="paint-order:stroke;stroke:white;stroke-width:3;stroke-opacity:.85">26</text>
+  <text x="30" y="200" class="dim">有效 K=24（物理 K=32）、N=8；vec 有效行数 1</text>
   <rect x="441" y="168" width="110" height="34" class="c"/>
   <text x="496" y="190" text-anchor="middle" class="mid">C = 2</text>
   <line x1="496" y1="166" x2="496" y2="130" stroke="#555" stroke-width="1.6" marker-end="url(#arrow)"/>
   <text x="514" y="153" text-anchor="middle" class="x16">+</text>
   <text x="30" y="246" class="lbl">K 维累加与数值</text>
-  <rect x="30" y="258" width="186" height="18" class="a"/>
-  <rect x="216" y="258" width="154" height="18" fill="#f0f0f0" stroke="#bbb" stroke-dasharray="4 3"/>
-  <text x="123" y="271" text-anchor="middle" class="stagB">有效 K = 35</text>
-  <text x="293" y="271" text-anchor="middle" class="dim">物理 K = 64</text>
+  <rect x="30" y="258" width="255" height="18" class="a"/>
+  <rect x="285" y="258" width="85" height="18" fill="#f0f0f0" stroke="#bbb" stroke-dasharray="4 3"/>
+  <text x="157" y="271" text-anchor="middle" class="stagB">有效 K = 24</text>
+  <text x="327" y="271" text-anchor="middle" class="dim">填充</text>
   <text x="30" y="292" class="dim">padding 不参与计算</text>
-  <text x="30" y="326" class="mid">D = 35 + C(2) = 37（C 的有效元素均为 2）</text>
+  <text x="30" y="326" class="mid">D = 24 + C(2) = 26（C 的有效元素均为 2）</text>
   <text x="430" y="246" class="lbl">GEMV 要点</text>
   <text x="440" y="272" class="mid">数学为 vec[1,K] × mtx[K,N]，D 为 1×N</text>
   <text x="440" y="296" class="mid">仅 Local：Left（vec）有效行数为 1</text>

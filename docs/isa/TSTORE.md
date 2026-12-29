@@ -19,7 +19,7 @@ GM[dst.base + r * row_stride_bytes + c * sizeof(element)] = src[r,c]
 - `R`、`C` 是 `src` 的有效行数和有效列数，`0 <= r < R`，`0 <= c < C`。
 - `dst.base` 是 GM 视图的起始地址，`row_stride_bytes` 是相邻两行起点之间的字节距离，`sizeof(element)` 是单个元素的字节数。
 
-`global_tensor` 构造器的 stride 按**元素**表达，wrapper 的 `GetStrideBytes(3)` 换算为汇编所需**字节**跨度。传入 pitched 子矩阵时不能提前再乘一次元素字节数。packed 类型的地址关系按其存储格式计算，不能直接套用上面的 `sizeof(element)` 公式。普通非 packed 类型的子视图基址为 `base + row * stride + col`。packed 类型的起点必须落在可表示的完整存储单元边界；不允许通过截断字节地址静默舍弃半元素偏移。
+`global_tensor` 构造器的 stride 按**元素**表达，wrapper 的 `GetStrideBytes(3)` 换算为汇编所需**字节**跨度。传入 pitched 子矩阵时不能提前再乘一次元素字节数。普通传输的子视图基址按元素指针 `base + row * stride + col` 计算。
 
 写入有效矩形，GM 地址与行距来自 `global_tensor`，写入元素数由有效矩形确定。CUBE 形式按逻辑元素转换到 GM ND 布局；不能把 CUBE 原始 CELL 排列当作普通连续矩阵。GM dtype、可访问范围与源有效矩形必须匹配；不承诺把 padding 写入 GM。传输保留 dtype，不执行算术转换。
 
@@ -58,7 +58,7 @@ void TSTORE(G &dst, S &&src);
 using namespace pto;
 using V = Tile<Location::Vec, float, 32, 32, BankDistribution::Contiguous>;
 using G = global_tensor<float, RowMajor<32, 32>>;
-void example(float *output, V &src) {
+[[gnu::always_inline]] inline void example(float *output, V &src) {
   G dst(output);
   TSTORE(dst, src);
 }
@@ -74,14 +74,16 @@ Shared 值写回 GM：Normal 区（S1–S23）先以 [TMOV](TMOV.md) 搬运到 L
 
 ## 类型、布局与容量
 
+普通传输按 [TileRegularTLSUDataTypeSupported](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/dtype-layout.asl) 选择 8、16、32 或 64 位载体。
+
 Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用 CUBE 别名、`SharedTile` 与 `global_tensor` 视图）见[公共类型与单位](../types.md)。
 
-传输 dtype 同 [TLOAD 的类型表](TLOAD.md#类型布局与容量)。Local 支持普通 RowMajor 及合法 M16/M32/N8 转换，b64 按各布局专用规则检查。GM 视图元素行距转换为字节 B.IOR。源只读、目标只写有效矩形，padding 不写回。
+传输 dtype 同 [TLOAD 的类型表](TLOAD.md#类型布局与容量)。Local 支持普通 RowMajor 及合法 M4/M8/M16/M32 转换，b64 按各布局专用规则检查。GM 视图元素行距转换为字节 B.IOR。源只读、目标只写有效矩形，padding 不写回。
 
 | 源的形式 | 可写回的元素类型 | 布局限制 |
 | --- | --- | --- |
-| Local 源，普通 RowMajor | FP64/32、TF32、HF32、FP16、BF16、HiF8、E4M3、E5M2、E3M2、E2M3、UE8M0；E2M1、E1M2、HiF4、S4、U4；S/U 8、16、32、64（实现待验证） | 普通 RowMajor 传输按普通 TLSU 类型域检查。目标 GM 元素类型与存储源匹配 |
-| Local 源，CUBE 布局（`CubeM16`、`CubeM32`、`CubeN8`） | CUBE↔GM 布局转换采用 `BundleCubeTransportDataTypeSupported` 的类型域：HiF4 排除；M32 的 FP64/S64/U64 使用双 CELL；N8 的 U64 只用于 ND2N8 加载参数载体 | Local 支持合法 M16/M32/N8 转换，b64 按各布局专用规则检查 |
+| Local 源，普通 RowMajor | FP64/32、TF32、HF32、FP16、BF16、HiF8、E4M3、E5M2、E3M2、E2M3、UE8M0；S/U 8、16、32、64 | 普通 RowMajor 传输按普通 TLSU 类型域检查。目标 GM 元素类型与存储源匹配 |
+| Local CUBE 源（CubeM4、CubeM8、CubeM16、CubeM32） | 按源目标相同的传输 dtype 搬运，M 布局由容量、物理列和元素位宽推导。64 位元素使用 M32，每列两个 CELL | [Local CUBE 传输类型](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/block/model/dispatch/tlsu-layout-conversion.asl#L11-L26)要求类型同时满足普通 TLSU 与 CUBE 存储规则 |
 
 ## 约束
 
@@ -133,8 +135,8 @@ void TSTORE_ATOMIC_ADD(G &dst, S &&src, P &&active);
 
 | 重载 | `src` | `active` |
 | --- | --- | --- |
-| Local | Local RowMajor/M16/M32 | 无此参数 |
-| 谓词形式 | Local M16/M32 | 必填，Local PredicateReadable |
+| Local | Local RowMajor/M4/M8/M16/M32 | 无此参数 |
+| 谓词形式 | Local M4/M8/M16/M32 | 必填，Local PredicateReadable |
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
@@ -159,8 +161,10 @@ Predicate 的每个有效逻辑位置是一个布尔条件，规则见 [Predicat
 
 ### 原子更新的约束
 
-- Local 源支持 RowMajor/M16/M32，b64 使用 RowMajor/M32；原子族同样只接收 Local 源。
-- `active` 形式只允许 Local CUBE，布局及有效形状与源匹配；`PredInv` 默认 `false`，为 `true` 时反选。未活动位置不更新 GM，不做 zero-fill。
+- 普通写回使用 `Canonicalize=0, CMode=0`。原子写回由 B.DATR 的 `Canonicalize=1` 与 CMode 选择，B.CATR 省略或设置 `atom=0`。LB2 表示 GM 物理列数，默认 1，必须覆盖 ValidCol。B.IOR 行距以字节为单位。源的 CELL 排列由 Local 描述符决定。
+- 对相同地址的每个活动位置分别执行一次读改写，按实际执行次序取旧值。不同宽度的部分重叠访问会被拒绝。预检失败时本 Core 的本次请求没有原子副作用。首个更新提交后，剩余更新须各完成一次。[指令合同](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/memory-and-data-movement/regular/TSTORE.asl#L35-L59)
+- Local 源支持 RowMajor/M4/M8/M16/M32，b64 使用 RowMajor/M32；原子族同样只接收 Local 源。
+- `active` 形式只允许 Local CUBE，有效形状与源匹配，谓词和源分别推导 M 布局；`PredInv` 默认 `false`，为 `true` 时反选。未活动位置不更新 GM，不做 zero-fill。
 - 有效行列来自源计算视图。GM 元素类型与源相同，访问地址须满足该元素的读写权限和对齐。
 - 本请求先快照源并探测全部活动地址，成功后逐元素提交原子更新。谓词关闭的位置不访问 GM。一个请求的失败不撤回其他执行者已经提交的更新。
 - 同一请求若最后一个活动地址不可写，在首个原子效果前拒绝该请求。
@@ -172,7 +176,7 @@ Predicate 的每个有效逻辑位置是一个布尔条件，规则见 [Predicat
 using namespace pto;
 using V = Tile<Location::Vec, uint32_t, 1, 32, BankDistribution::Contiguous>;
 using G = global_tensor<uint32_t, RowMajor<1, 32>>;
-void example(uint32_t *memory, V &src) {
+[[gnu::always_inline]] inline void example(uint32_t *memory, V &src) {
   G dst(memory);
   TSTORE_ATOMIC_ADD(dst, src);
 }
@@ -186,18 +190,14 @@ using namespace pto;
 using Cube = VecTileM32<uint32_t, 32, 4, BankDistribution::Contiguous>;
 using Pred = PredicateTile<Cube>;
 using GM = global_tensor<uint32_t, RowMajor<32, 4>>;
-void selected_rows(uint32_t *memory, Cube &source, Cube &gate) {
+[[gnu::always_inline]] inline void selected_rows(uint32_t *memory, Cube &source, Pred &active) {
   GM dst(memory);
-  Pred active;
-  TCMPS<CmpMode::NE>(active, gate, uint32_t{0});
   TSTORE_ATOMIC_ADD<false>(dst, source, active);
 }
-void inverted_rows(uint32_t *memory, Cube &source, Cube &gate) {
+[[gnu::always_inline]] inline void inverted_rows(uint32_t *memory, Cube &source, Pred &active) {
   GM dst(memory);
-  Pred active;
-  TCMPS<CmpMode::NE>(active, gate, uint32_t{0});
   TSTORE_ATOMIC_ADD<true>(dst, source, active);
 }
 ```
 
-每个函数独立调用前将可读写且元素对齐的 `memory[128]` 初始化为 5，`source` 全部有效元素为 1。`gate` 在偶数行全 1、奇数行全 0。`selected_rows` 仅偶数行变为 6，奇数行保持 5；`inverted_rows` 反转所选行。载体容量：U32 M32 为 512 B，谓词按 PredicateCell 独立推导。结果按固定规范推导，编译及硬件运行未执行。
+每个函数独立调用前将可读写且元素对齐的 `memory[128]` 初始化为 5，`source` 全部有效元素为 1。`active` 由调用者使用 TCMPS 对 U32 M32 输入逐元素与零比较（NE）得到，偶数行全真、奇数行全假。`selected_rows` 仅偶数行变为 6，奇数行保持 5；`inverted_rows` 反转所选行。U32 M32 单平面占 512 B，四 Bank 合计 2048 B，谓词按 PredicateCell 独立推导。

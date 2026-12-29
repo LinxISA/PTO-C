@@ -10,7 +10,7 @@
 
 ## 数学语义
 
-每个 CUBE 行片中的表独立：M32 的每源表宽为 4 字节，索引 0..3 选 src0、4..7 选 src1；M16 每源为 8 字节，0..7 选 src0、8..15 选 src1。索引有效列数按每个目标元素的字节数扩展；例如 M16 U32 16×32 数据对应 U8 16×128 索引。目标有效维度为正，按本次操作的维度绑定确定，越界索引在发布前拒绝。
+每个 CELL 内每行每源的表宽 B 为 128/M 字节。M4、M8、M16、M32 分别对应 32、16、8、4 字节。索引 [0,B) 选 src0，[B,2B) 选 src1，源内偏移为索引对 B 取余。M32 的每源表宽为 4 字节，索引 0..3 选 src0、4..7 选 src1；M16 每源为 8 字节，0..7 选 src0、8..15 选 src1。索引与目标的 CELL 数相同，索引有效列数按每个目标元素的字节数扩展；例如 M16 U32 16×32 数据对应 U8 16×128 索引。目标有效维度为正，按本次操作的维度绑定确定，越界索引在发布前拒绝。
 
 ## C++ 接口
 
@@ -39,7 +39,7 @@ void TPERMUTE(D &&dst, A &&src0, B &&src1, I &&indices);
 | `src1` | in | 第二数值输入 | 必填 |
 | `indices` | in | 逐字节局部表索引 | 必填 |
 
-D/A/B 为同 dtype、几何和布局的数值载体，I 为 U8 字节索引。dst(out) 从 src0/src1(in) 按 indices(in) 为每个有效目标字节选值。四者必须同为 CUBE_M16 或 CUBE_M32；源可互相 alias，indices 不得与数值源 alias。
+D/A/B 为同 dtype、几何和布局的数值载体，I 为 U8 字节索引。dst(out) 从 src0/src1(in) 按 indices(in) 为每个有效目标字节选值。四者采用相同的 CUBE_M4/M8/M16/M32 布局；源可互相 alias，indices 不得与数值源 alias。
 
 维度选择、计算区域校验及输出元数据遵守[公共有效维度规则](../types.md#有效维度与输出元数据)。
 
@@ -61,18 +61,20 @@ a/b/indices 已定义，indices 与数值源不 alias，dst 独立。 indices �
 
 ### 边界核对
 
-M16索引8选择src1第0字节，索引16越界；M32索引4选src1第0字节，8越界。 此为固定规范推导；编译及硬件运行未执行。
+M16索引8选择src1第0字节，索引16越界；M32索引4选src1第0字节，8越界。
 
 ## 类型、布局与容量
+
+数值数据按 [TileCarrierOnlyDataTypeSupported](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/dtype-layout.asl) 选择 8、16、32 或 64 位载体。64 位 Local 载体使用 M32。
 
 Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用 CUBE 别名、`SharedTile` 与 `global_tensor` 视图）见[公共类型与单位](../types.md)。
 
 | 载体 | 数据域 | 布局 |
 | --- | --- | --- |
-| 数值源与目标 | 该布局已分配的 4/8/16/32 位数值类型，M32 另含 FP64/S64/U64；packed 元素按 raw 字节/word 参与，目标 dtype 保持 | [CUBE_M16/M32](../layout-rules.md#tpermute) |
-| indices | U8 字节索引 | 同上，四者必须同为 CUBE_M16 或 CUBE_M32 |
+| 数值源与目标 | 已分配的 8/16/32 位数值类型，M32 另含 FP64/S64/U64；按原始位搬运，目标 dtype 保持 | [CUBE_M4/M8/M16/M32](../layout-rules.md#tpermute) |
+| indices | U8 字节索引 | 同上，四者采用相同的 CUBE_M4/M8/M16/M32 布局 |
 
-- 索引有效列数按每个目标元素的字节数扩展；例如 M16 U32 16×32 数据对应 U8 16×128 索引。
+- 索引与目标的 CELL 数相同，索引有效列数按每个目标元素的字节数扩展；例如 M16 U32 16×32 数据对应 U8 16×128 索引。
 - 物理有效区域外使用 Null padding，其值保持未定义；只将本次有效输出作为已定义输入使用。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
@@ -80,7 +82,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 约束的对象 | 条件 |
 | --- | --- |
-| `dst`、`src0`、`src1`、`indices` | 四者必须同为 CUBE_M16 或 CUBE_M32；D/A/B 同 dtype、几何和布局 |
+| `dst`、`src0`、`src1`、`indices` | 四者采用相同的 CUBE_M4/M8/M16/M32 布局；D/A/B 同 dtype、几何和布局 |
 | `indices` 索引值 | 越界索引在发布前拒绝 |
 | alias | 源可互相 alias，indices 不得与数值源 alias |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果 |

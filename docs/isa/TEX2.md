@@ -62,7 +62,7 @@ void example(V &dst, V &src) {
 
 ### 边界核对
 
-普通输入的结果按默认舍入方式写回原类型；两种零都得到 1；+∞ 保持不变；−∞ 得到 +0；NaN 输入产生规范静默 NaN，信号 NaN 另置位无效操作标志 NV。 这些结果由固定规范推导；编译和硬件运行未执行。
+普通输入的结果按默认舍入方式写回原类型；两种零都得到 1；+∞ 保持不变；−∞ 得到 +0；NaN 输入产生规范静默 NaN，信号 NaN 另置位无效操作标志 NV。
 
 ## 类型、布局与容量
 
@@ -70,9 +70,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| FP16、BF16、FP32 | 普通 RowMajor 或持久 Local CUBE_M16/M32，源与目标一致 |
+| FP16、BF16、FP32 | 普通 RowMajor 或持久 Local CUBE_M4/M8/M16/M32，源与目标一致 |
 
-- [M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
+- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
 - 源可使用等位宽的非打包存储载体，指令按运算类型解释位模式，不转换源数据。
 - FP64 拒绝。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。

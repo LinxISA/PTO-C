@@ -64,7 +64,7 @@ void example(V &dst) {
 
 ### 边界核对
 
-S32起点INT32_MAX、默认步长{0,1}时前两项为INT32_MAX、INT32_MIN；步长{0,0}时整个有效区域均为起始值。 此为固定规范推导；编译及硬件运行未执行。
+S32起点INT32_MAX、默认步长{0,1}时前两项为INT32_MAX、INT32_MIN；步长{0,0}时整个有效区域均为起始值。
 
 ## 类型、布局与容量
 
@@ -72,7 +72,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 目标布局 |
 | --- | --- |
-| S8、S16、S32、FP16、BF16、FP32 | [Local RowMajor，有效行列均为正，支持多行](../irregular-rules.md#tcitci_2dtci_rowtci_col) |
+| S8、S16、S32、FP16、BF16、FP32 | [Local RowMajor，有效行数为 1..M，有效列数为 1..Col，M 按物理几何推导](../irregular-rules.md#tcitci_2dtci_rowtci_col) |
 
 - 这些操作不访问 GM；GM 索引访问见 IndexedMemory 公共规则。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
@@ -81,7 +81,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 约束的对象 | 条件 |
 | --- | --- |
-| 目标有效维度 | 有效行列均为正，支持多行；动态目标须预先提供本次有效行列 |
+| 目标有效维度 | 有效行数为 1..M，有效列数为 1..Col，M 按物理几何推导；动态目标须预先提供本次有效行列 |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果；不需初始化 |
 | `s` | 起始标量，类型与目标计算元素类型一致 |
 | `RowStep`、`ColStep` | 编译期 −1、0 或 1；省略时为 {0,1} |

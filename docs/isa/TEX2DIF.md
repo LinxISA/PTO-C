@@ -55,7 +55,7 @@ D/A/B 分别是输出/左输入/右输入的计算视图；dst 为 out，src0/1 
 #include <common/pto_tileop.hpp>
 using namespace pto;
 using V = Tile<Location::Vec, float, 2, 2, BankDistribution::Contiguous>;
-void example(V &dst, V &src0, V &src1) {
+[[gnu::always_inline]] inline void example(V &dst, V &src0, V &src1) {
   TEX2DIF(dst, src0, src1);
 }
 ```
@@ -66,7 +66,7 @@ void example(V &dst, V &src0, V &src1) {
 
 ### 边界核对
 
-先计算差值，再计算以 2 为底的指数；两步都在目标类型中按默认模式舍入；源类型较窄时，先将两个输入精确拓宽到 FP32。FP64 拒绝。 这些结果由固定规范推导；编译和硬件运行未执行。
+先计算差值，再计算以 2 为底的指数；两步都在目标类型中按默认模式舍入；源类型较窄时，先将两个输入精确拓宽到 FP32。FP64 拒绝。
 
 ## 类型、布局与容量
 
@@ -74,9 +74,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | （源运算类型，目标类型）配对 | 布局 |
 | --- | --- |
-| FP16→FP16、FP16→FP32、BF16→BF16、BF16→FP32、FP32→FP32 | Local RowMajor 或 CUBE_M16/M32；输入输出布局及逻辑有效形状相同 |
+| FP16→FP16、FP16→FP32、BF16→BF16、BF16→FP32、FP32→FP32 | 逻辑有效形状相同，各操作数按自身 dtype 独立推导 M4/M8/M16/M32 布局及容量 |
 
-- [M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
+- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
 - 两个输入使用相同的源运算类型；每个源可使用等位宽的非打包载体。
 - 源计算视图的操作类型与 backing 类型可通过等宽 [reinterpret_tile](../types.md#reinterpret_tile) 显式关联，须满足非 packed 及架构 carrier 兼容条件。
 - 物理容量按各自 dtype 推导。
@@ -84,10 +84,12 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 ## 约束
 
+[普通 Local 合同](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/elementwise-tile-tile/transcendental/TEX2DIF.asl#L5-L18)与[四 Bank 同类型路径](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/arch/dispatch/banked-reduction.asl#L274-L299)分别按下表校验。
+
 | 约束的对象 | 条件 |
 | --- | --- |
 | 本次计算区域 | 两轴均须为正，不超过各计算视图的物理行列 |
-| `src0`、`src1` | 两个源的分片容量、有效行数、全局起始行及列坐标逐片匹配；模式可以不同，结果继承主源的模式 |
+| src0、src1 | 普通 Local 形式匹配逻辑有效形状。四 Bank 同类型执行路径还逐片匹配容量、有效行数、物理列和有效列，结果继承主源分布 |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果 |
 | 同名源/目标 | 普通同名源/目标按操作前快照计算 |
 | 调用后的 `dst` | 除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状 |

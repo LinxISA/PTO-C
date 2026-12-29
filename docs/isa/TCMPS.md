@@ -14,7 +14,7 @@
 
 ### GPR 返回值编码
 
-`row`、`column` 为输入计算视图内从零开始的逻辑坐标。M16 的 `row_bits=16`，M32 的 `row_bits=32`。令 `columns_per_word = 64 / row_bits`，返回值中的位号为：
+`row`、`column` 为输入计算视图内从零开始的逻辑坐标。`row_bits` 取输入 src 的 M（4、8、16 或 32）。M16 的 32 位元素取 `columns_per_word = 2`，其余组合取 `columns_per_word = 64 / row_bits`，返回值中的位号为：
 
 ```text
 bit_index = row + (column % columns_per_word) * row_bits
@@ -24,6 +24,8 @@ bit_index = row + (column % columns_per_word) * row_bits
 
 | 布局 | High=false | High=true |
 | --- | --- | --- |
+| M4 8 位 | 第 0..15 列 | 第 16..31 列 |
+| M8 8 位 | 第 0..7 列 | 第 8..15 列 |
 | M16 8 位 | 第 0..3 列 | 第 4..7 列 |
 | M32 8 位 | 第 0..1 列 | 第 2..3 列 |
 
@@ -110,15 +112,19 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | 输出形式 | 操作类型 | 布局 |
 | --- | --- | --- |
 | RowMajor packed Predicate | S/U 8、16、32、64、FP16、BF16、FP32 | RowMajor |
-| CUBE PredicateTile | S8、S16、S32、U8、U16、U32、FP16、BF16、FP32；CUBE_M32 另支持 S64、U64 | CUBE_M16/M32，basis 为操作 dtype，存储为规范 U8 PredicateCell |
-| GPR 返回值 | FP32/FP16/BF16/S32/S16/U32/U16/U8/S8；M32 另支持 S64/U64 | Vec 位置、CUBE_M16/M32，正有效区域 |
+| CUBE PredicateTile | S8、S16、S32、U8、U16、U32、FP16、BF16、FP32；CUBE_M32 另支持 S64、U64 | CUBE_M4/M8/M16/M32，源与目标分别推导 M，有效形状相同，basis 为操作 dtype，存储为规范 U8 PredicateCell |
+| GPR 返回值 | FP32/FP16/BF16/S32/S16/U32/U16/U8/S8；M32 另支持 S64/U64 | Vec 位置、CUBE_M4/M8/M16/M32，正有效区域 |
 
 - GPR 形式的有效形状按下表限定。有效列数从 1 起，每次调用返回一个 64 位 word。表中的位宽适用于受支持的操作类型；“—”表示该组合不可用。
 
 | 布局 | 有效行数 | 8 位最大有效列数 | 16 位最大有效列数 | 32 位最大有效列数 | 64 位最大有效列数 |
 | --- | --- | --- | --- | --- | --- |
+| M4 | 1..4 | 32 | 16 | 16 | — |
+| M8 | 1..8 | 16 | 8 | 8 | — |
 | M16 | 1..16 | 8 | 4 | 2 | — |
 | M32 | 1..32 | 4 | 2 | 2 | 2 |
+
+[谓词列数与行位数](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/predicate-carriers.asl#L36-L66)按数值源的 M 计算。
 
 - 操作 dtype 与 backing 分别校验；通过 reinterpret_tile 选择跨类型解释时须等位宽且为非四位 carrier。M32 的 b64 backing 使用每逻辑列两个 CELL。
 - High=true 适用于 U8/S8；其他操作类型使用 High=false。操作类型由 src 的计算 dtype 决定。

@@ -19,23 +19,23 @@ Shared 槽位分两个区域：Normal 区（S1–S23）可按 TMOV 的布局和�
 
 `TileReader<SharedTile<Shape>>` 借用已发布的 Shared generation，`read<Part>(cell_offset)` 使用 128 B 单位，Part 描述 ND 子区域的物理容量和有效形状。范围不得越界，保持 parent 行距；不能通过改变 Part 列数伪装紧密排列的子列。Normal 区的 Shared 数据需要先通过 TMOV 搬到 Local，再用 TSTORE 写回 GM。Right 区不能参与 TMOV。如需写回，请保留可写回的 Local 数据。
 
-Shared ND→Local CUBE 读取必须覆盖连续 16/32 个完整物理行，起点为物理行边界，源行距不变；起始行不要求为 16/32 倍数。有效行数为 min(M,max(0,parent.ValidRow-origin_row))，有效列数沿用 parent，均须为正。目标精确容量推导的物理列数与源相等。目标有效形状按上述转换规则确定；不额外施加 C++ 静态模板逐轴相等的限制。
+Shared ND→Local CUBE 读取必须覆盖连续 M 个完整物理行（M 为 4、8、16 或 32），起点为物理行边界，源行距不变；起始行可以是任意满足 CELL 和行边界对齐的行。有效行数为 min(M,max(0,parent.ValidRow-origin_row))，有效列数沿用 parent，均须为正。目标精确容量推导的物理列数与源相等。目标有效形状按上述转换规则确定；不额外施加 C++ 静态模板逐轴相等的限制。
 
 ## Shared Writer
 
-`TileWriter<SharedTile<Shape>>` 的对象保存同一 Core-wide Sx 的目标身份与几何，阶段描述透传给底层。INIT 建立 generation，后续提交可直接通过同一 Sx 执行 MIDDLE/LAST；不要求每个对象先 first 再 last。合法阶段、覆盖和发布按整个 generation 判断。single 表示 INIT_LAST，不能解释为多次提交各写一次。
+`TileWriter<SharedTile<Shape>>` 的对象保存同一 Core-wide Sx 的目标身份与几何，阶段描述透传给底层。INIT 建立 generation，后续提交可直接通过同一 Sx 执行 MIDDLE/LAST；不要求每个对象先 first 再 last。合法阶段、覆盖和发布按整个 generation 判断。single 表示一次提交同时打开并关闭登记（INIT_LAST）。
 
 finish 仅交出该 Sx 的 SharedTile 句柄，不读取其他对象的 INIT 返回值，不增加硬件结束指令，也不完成同步或发布。持有句柄不等于 payload 已就绪；消费者必须遵守 Shared generation 的发布和读取规则。Writer 和输出描述本身不能构造 Reader；finish 不允许绕过未完成 generation 的输入限制。目标身份仍是架构 Shared 句柄；本页不定义其序列化或跨调用 ABI。详见 [Writer](writer.md#shared-writer目标身份与阶段透传)。
 
-整块 TMOV 由一次提交发布完整 parent；组装 TMOV 通过 Writer 的阶段描述完成。所有提交须一致地描述 parent、dtype、布局及 generation，写入不重叠并形成合法最终覆盖。各次提交的 CELL 偏移可以不同。
+整块 TMOV 一次提交完整 parent。分片 TMOV 以 INIT 开始、LAST 结束，所有提交绑定同一个 Sx 和同一轮 parent，各片 dtype 与 parent 一致。LAST 关闭登记。所有片段完整覆盖 parent 的 CELL 且数据就绪后，整个 generation 原子发布。不同片段重叠或越界会触发异常，精确重放同一次提交具有幂等性。[Shared 发布合同](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/block/model/operands/shared-generation.asl#L3-L14) · [TMOV 搬运合同](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/layout-and-rearrangement/layout/TMOV.asl#L28-L38)
 
-Shared→Local 的 ND2M16/ND2M32 方向禁止 B.VIEW.DST，输出只能是完整 Local CUBE Tile，不能使用 Writer 描述；源仍允许合法 Shared Reader 子视图。
+Shared ND→Local M 转换使用完整 Local CUBE 目标，源可选完整 Shared Tile 或合法的 Shared Reader 子视图。
 
-RowMajor TMOV 组装的各次提交使用一致的 parent 有效形状，Local 源物理容量及列数与 Shared parent 一致；实际片段从 Local 源第一行开始，按完整行写入。Writer Part 表达目标插入范围，不能强制它与 Local 源总容量相等。CUBE→ND 的源容量等于 Writer Part 容量；完整输出时才等于 parent。源物理列数由其 CUBE 容量精确推导，Shared parent 保持该列距；插入的字节范围为 [128*cell_offset, 128*cell_offset+PartBytes)。
+RowMajor TMOV 组装的各次提交使用一致的 parent 有效形状，Writer Part 描述本次目标插入范围，源和目标应满足该方向的形状及容量规则。CUBE→ND 的源容量等于 Writer Part 容量；完整输出时才等于 parent。源物理列数由其 CUBE 容量精确推导，Shared parent 保持该列距；插入的字节范围为 [128*cell_offset, 128*cell_offset+PartBytes)。
 
 ## 矩阵角色
 
-矩阵公开重载按声明使用完整 Left/Right/Acc/Bias/Scale 对象，逐角色满足 M/N/K、N8/M16/M32、scale 配对和 Shared 发布要求。
+矩阵公开重载按声明使用完整 Left/Right/Acc/Bias/Scale 对象，逐角色满足 M/N/K、M4/M8/M16/M32、scale 配对和 Shared 发布要求。
 
 K tiling 使用已完成 C 输入和独立 D 输出，raw_acc、acc_hint 仍由 Options 指定。源 A/B 的分块可通过分别加载或受支持的 Shared 转换产生，不能用未完成 Writer 作为 C。
 

@@ -56,6 +56,8 @@ void TADD(D &&dst, A &&src0, B &&src1,
 
 维度选择、计算区域校验及输出元数据遵守[公共有效维度规则](../types.md#有效维度与输出元数据)。
 
+四 Bank 路径逐 Bank 检查两个源的有效行数相等、有效列数等于 LB0、物理列数等于 LB2。各 Bank 的有效行合计须等于 LB1。例如两个源各有 65×64 个有效元素，按 32、32、1、0 行放置，则本次行数为 65。直接传入 64 会导致行数校验失败。[形状校验](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/arch/dispatch/banked-reduction.asl#L265-L320)
+
 ## 示例
 
 下面的[设备函数](../terms.md#常用术语)将 [GM](../terms.md#常用术语)（全局内存）中两个 32×32 的 FP32 矩阵逐元素相加，并把结果写回 GM。调用者提供两个已初始化的输入区域和一个独立的可写区域，每个区域容纳 1024 个 float。
@@ -65,9 +67,9 @@ void TADD(D &&dst, A &&src0, B &&src1,
 using namespace pto;
 using AddTile = Tile<Location::Vec, float, 32, 32, BankDistribution::Contiguous, BLayout::RowMajor>;
 using AddGM = global_tensor<float, RowMajor<32, 32>>;
-using AddGMInput = global_tensor<const float, RowMajor<32, 32>>;
+using AddGMInput = global_tensor<float, RowMajor<32, 32>>;
 
-void add32(float *out, const float *left, const float *right) {
+void add32(float *out, float *left, float *right) {
   AddGMInput gx(left), gy(right);
   AddGM gz(out);
   AddTile x, y, z;
@@ -82,7 +84,7 @@ void add32(float *out, const float *left, const float *right) {
 
 一个线程也可以分批执行这个函数。假设三个 GM 数组各有 4096 个元素，线程在循环中以变量 `i`（0 至 3）调用 `add32(out + 1024 * i, left + 1024 * i, right + 1024 * i)`，便会依次写入四段不重叠的 GM 输出。每轮使用独立的 `x`、`y` 和 `z`。GM 分块由调用者传入的指针决定。
 
-U32 输入 `UINT32_MAX` 与 `1`，结果为 0。这些结果由固定规范推导；编译和硬件运行未执行。
+U32 输入 `UINT32_MAX` 与 `1`，结果为 0。
 
 ## 类型、布局与容量
 
@@ -90,9 +92,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| S/U 8、16、32、64、FP16、BF16、FP32（实现待验证） | 普通 RowMajor 或持久 Local CUBE_M16/M32，三个参数必须一致 |
+| S/U 8、16、32、64、FP16、BF16、FP32 | 普通 RowMajor 或持久 Local CUBE_M4/M8/M16/M32，三个参数必须一致 |
 
-- [M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
+- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
 - 三个操作数为独立类型；计算视图的 dtype、物理形状、布局和容量匹配。
 - 存储为 Local；不接受 Shared 作为普通逐元素输入。
 - 有效区域装入物理载体；Local 活动[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
@@ -103,9 +105,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | --- | --- |
 | `UserValidCol`、`UserValidRow` | 按每一轴独立选择有效维度：非零参数为本次覆写，零参数取第一数值输入计算视图的有效维度 |
 | 本次计算区域 | 两轴均须为正，不超过各计算视图的物理行列 |
-| `src0`、`src1` | 输入必须已定义。有效区域须覆盖本次计算区域 |
+| `src0`、`src1` | 输入必须已定义。两个源的实际有效行、有效列须分别等于本次计算行、列 |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果 |
-| `UserPhysicalCol` | 非零值以元素为单位，须覆盖本次有效列且不超过类型 `Cols`，并满足布局及容量规则。它改变本次操作的[寻址几何](../types.md#物理列覆写)，不执行裁剪或布局转换 |
+| `UserPhysicalCol` | 非零值以元素为单位，须覆盖本次有效列且不超过类型 `Cols`，并满足布局及容量规则。取值须匹配两个源视图的[物理列数](../types.md#物理列覆写) |
 | 同名或重复的源 | 同一调用重复使用一个已定义源合法。普通目标与源同名时执行 read-old/write-new |
 | 调用后的 `dst` | 除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状 |
 

@@ -12,7 +12,7 @@
 
 TGEMV 参数先写 mtx 后写 vec，但数学运算是 **vec[1,K]×mtx[K,N]**，D 为 1×N。输入顺序按声明中的 mtx、vec 传入。先从零累加乘积，再按列加上 bias，最后执行 options 选定的后处理；有效输出为 1×N，mtx 为 Right，vec 为 Left。
 
-逻辑 K 按索引递增累加，每项执行一次融合乘加，并舍入到声明的物理累加类型。普通浮点输入使用 FP32 累加，有符号和无符号整数分别使用 S32、U32。基础操作从零开始；BIAS 在完整点积结束后按结果类型相加。偏置在K维乘积累加完成后通过MatrixBiasResult加入，浮点舍入顺序按这一顺序执行。点积完成后按 Options 执行逐元素后处理、最终 D 类型的辅助规约，再一起发布输出与状态。不读取旧结果；输出 [padding](../terms.md#常用术语) 不属于数学结果。GEMV 仅 Local，Left 的有效行数为 1；不支持 Shared、transpose 或 CScale。浮点异常值、渐进下溢和编码规则见[数值参考](../numerics.md)。
+从零开始。按 K 递增顺序计算。浮点乘积先按 FP32 RNE 舍入，再与累加值相加并独立按 FP32 RNE 舍入。整数乘加每步保留低 32 位。点积结束后加偏置，浮点另做一次 FP32 RNE 加法。整数偏置加法保留低 32 位。随后按 Options 执行逐元素后处理、最终 D 类型的辅助规约，再一起发布输出与状态。不读取旧结果；输出 [padding](../terms.md#常用术语) 不属于数学结果。GEMV 仅 Local，Left 的有效行数为 1；不支持 Shared、transpose 或 CScale。浮点异常值、渐进下溢和编码规则见[数值参考](../numerics.md)。
 
 ## C++ 接口
 
@@ -56,7 +56,7 @@ void TGEMV_BIAS(tile_shape_d &d, tile_shape_mtx &mtx,
 
 表中“必填”适用于包含该参数的重载；按选中重载的参数列表提供实参。
 
-`d` 是输出，不读取旧结果，dtype 由 options 决定；`bias` 为 Local CUBE_N8，逻辑 1×N，沿 M 广播，不能传完整 C 代替。K 分片使用已完成 C 输入与独立 D 输出形成累加链，对应 [TGEMV_ACC](TGEMV_ACC.md)；raw_acc 结果为完整可读 Tile。本页各重载按声明接受完整 Left/Right/Acc/Bias/Scale 角色对象，见[三类参数](../operand-roles.md#三类参数)。
+`d` 是输出，不读取旧结果，dtype 由 options 决定；`bias` 为 Local 独立 M 布局，逻辑 1×N，沿 M 广播，不能传完整 C 代替。K 分片使用已完成 C 输入与独立 D 输出形成累加链，对应 [TGEMV_ACC](TGEMV_ACC.md)；raw_acc 结果为完整可读 Tile。本页各重载按声明接受完整 Left/Right/Acc/Bias/Scale 角色对象，见[三类参数](../operand-roles.md#三类参数)。
 
 ## 示例
 
@@ -69,10 +69,10 @@ namespace tgemv_bias_local {
 using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, 1, 8>;
 using Row = VecTileM16<float, 16, 2, BankDistribution::Contiguous, 1, 1>;
 using Bias = CubeBias<float, 8, BankDistribution::Contiguous>;
-using A16 = CubeTileM16<__half, 16, 64, BankDistribution::Contiguous, 1, 35>;
-using B16 = CubeTileN8<__half, 64, 8, BankDistribution::Contiguous, 35, 8>;
+using A16 = CubeTileM16<__half, 16, 32, BankDistribution::Contiguous, 1, 24>;
+using B16 = CubeMatrixB<__half, 32, 8, BankDistribution::Contiguous, 24, 8>;
 
-void product(D &by_attr, D &by_options, Row &row, A16 &a, B16 &b, Bias &bias) {
+[[gnu::always_inline]] inline void product(D &by_attr, D &by_options, Row &row, A16 &a, B16 &b, Bias &bias) {
   TGEMV_BIAS(by_attr, b, a, bias);
   TGEMV_BIAS(by_options, b, a, bias, fixp::keep_acc().row_max(row));
 }
@@ -80,9 +80,9 @@ void product(D &by_attr, D &by_options, Row &row, A16 &a, B16 &b, Bias &bias) {
 }
 ```
 
-输入的有效 K=35，物理 K=64；有效 M=1、N=8。所有 primary 的有效元素取数值1。bias 的8个有效元素均为2，乘积和完成后加入。所有输入已经定义；各输出与数学输入、另一个输出分配独立对象。Options调用额外输出每行最大值row，其物理容量128B、有效M×1；本例各列值相同，因此row等于该行任一D元素。
+输入的有效 K=24，物理 K=32；有效 M=1、N=8。所有 primary 的有效元素取数值1。bias 的8个有效元素均为2，乘积和完成后加入。所有输入已经定义；各输出与数学输入、另一个输出分配独立对象。Options调用额外输出每行最大值 row，单个 M16 平面占 128 B，逻辑有效形状 M×1；本例各列值相同，因此row等于该行任一D元素。
 
-两个输出的每个有效元素均为35 + 2 = 37。以上为库数学合同的预期；示例的声明选择与数值执行验证分别记录。
+两个输出的每个有效元素均为24 + 2 = 26。以上为库数学合同的预期；示例的声明选择与数值执行验证分别记录。
 
 | 声明序号 | 本节调用函数 |
 | --- | --- |
@@ -101,13 +101,11 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 操作数 | 物理/有效描述 |
 | --- | --- |
-| `vec`（Left） | Local CUBE_M16 或 CUBE_M32，与 D 同 M 布局，有效行数为 1，逻辑 1×K |
-| `mtx`（Right） | Local CUBE_N8，逻辑 K×N |
-| `bias` | Local CUBE_N8，逻辑 1×N，dtype 为累加类型 |
+| `vec`（Left） | Local CUBE_M4/M8/M16/M32，与 D 同 M 布局，有效行数为 1，逻辑 1×K |
+| `mtx`（Right） | Local CUBE_M4/M8/M16/M32，按 B 自身几何推导，逻辑 K×N |
+| `bias` | Local 独立 M 布局，逻辑 1×N，dtype 为累加类型 |
 | `d` | Local，与 `vec` 同 M 布局，逻辑 1×N |
 
-- 普通矩阵的浮点输入产生 FP32 累加；有符号输入产生 S32，无符号输入产生 U32。完整 dtype 配对见 [TMATMUL_ACC dtype 配对](TMATMUL_ACC.md#类型布局与容量)。
-- A/B 可以取同一行内的不同类型，不能跨行混合；S8×U8 不合法。
 - packed 低精度类型不能按 C++ 的 `sizeof` 推导逻辑元素数。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
@@ -115,16 +113,15 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 约束的对象 | 条件 |
 | --- | --- |
-| `mtx`、`vec` 的数值类 | 可以取同一行内的不同类型，不能跨行混合 |
-| `mtx`、`vec` 的元素类型 | 本接口的矩阵输入类型限于 dtype 配对集合 |
+| `mtx`、`vec` 的元素类型 | vec 为左、mtx 为右，按[普通矩阵配对](../matrix-rules.md#普通矩阵配对)逐行选择 |
 | `mtx`、`vec` 的有效 K | 必须相同 |
 | `mtx`、`vec` 的内容 | 所有数学输入先初始化 |
-| `bias` | Local CUBE_N8，逻辑 1×N，dtype 为累加类型；沿 M 广播，不能传完整 C 代替 |
+| `bias` | Local 独立 M 布局，逻辑 1×N，dtype 为累加类型；沿 M 广播，不能传完整 C 代替 |
 | 存储 | GEMV 仅 Local，Left 的有效行数为 1；不支持 Shared、transpose 或 CScale |
 | `d` | 不读取旧结果；各输出与数学输入、另一个输出分配独立对象 |
 | `options` 借用的对象 | 可借用参数及辅助输出，必须存活到调用结束 |
-| 必须拒绝的调用 | K 不匹配、非法角色/存储组合、dtype 类冲突、后处理与输出 dtype 不匹配 |
-| 检查方式 | 编译期可判定的 dtype 类、K、布局和 options 冲突由模板检查拒绝；运行时有效维度按本次计算合同校验。运行时地址/Shared 发布错误不统一表现为 C++ 异常 |
+| 必须拒绝的调用 | K 不匹配、非法角色/存储组合、左右输入配对不合法、后处理与输出 dtype 不匹配 |
+| 检查方式 | 编译期可判定的输入配对、K、布局和 options 冲突由模板检查拒绝；运行时有效维度按本次计算合同校验。运行时地址/Shared 发布错误不统一表现为 C++ 异常 |
 
 本接口同时遵守[Matrix 公共规则](../matrix-rules.md)。该页中的规则与本页声明共同构成调用合同。
 

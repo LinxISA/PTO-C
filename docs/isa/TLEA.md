@@ -25,7 +25,7 @@ void TLEA(D &&dst, S &&src, unsigned element_bits);
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
-| `D` | `dst` 的类型，Local Tile，S64/U64 输出；[Writable](../operand-roles.md#三类参数) | 由实参推导 |
+| `D` | `dst` 的类型，Local Tile，U64 输出；[Writable](../operand-roles.md#三类参数) | 由实参推导 |
 | `S` | `src` 的类型，Local Tile，S32/S64/U32/U64 索引；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 
 ### 参数
@@ -45,18 +45,18 @@ D/S 独立推导输出与输入视图类型；`dst` 为 out，`src` 为 in，`el
 ```cpp
 #include <common/pto_tileop.hpp>
 using namespace pto;
-using I = Tile<Location::Vec, int32_t, 8, 32, BankDistribution::Contiguous>;
-using O = Tile<Location::Vec, int64_t, 8, 32, BankDistribution::Contiguous>;
-void offsets(O &dst, I &index) { TLEA(dst, index, 16); }
+using I = VecTileM32<int32_t, 32, 8, BankDistribution::Contiguous>;
+using O = VecTileM32<uint64_t, 32, 8, BankDistribution::Contiguous>;
+[[gnu::always_inline]] inline void offsets(O &dst, I &index) { TLEA(dst, index, 16); }
 ```
 
-index 为 -1、0、3 时结果分别为 -2、0、6 字节。
+index 为 −1、0、3 时，字节位移为 −2、0、6。对应的 U64 结果依次为 0xfffffffffffffffe、0、6。
 
-`I` 与 `O` 是元素为 int32_t / int64_t、形状 8×32 的 [Tile](../terms.md#常用术语)。
+`I` 与 `O` 是元素为 int32_t / uint64_t、形状 32×8 的 [Tile](../terms.md#常用术语)。
 
 ### 边界核对
 
-S32 -1、element_bits64得到S64 -8；element_bits4非法。 此为固定规范推导；编译及硬件运行未执行。
+S32 索引 −1 经符号扩展并乘以 8（element_bits=64），所得 U64 位模式为 0xfffffffffffffff8。[指令合同](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/tile-scalar-and-immediate/arithmetic/TLEA.asl#L5-L15)
 
 ## 类型、布局与容量
 
@@ -64,14 +64,14 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | src dtype | dst dtype | 扩展方式 |
 | --- | --- | --- |
-| S32、S64 | S64 | 符号扩展到 64 位 |
+| S32、S64 | U64 | 符号扩展到 64 位 |
 | U32、U64 | U64 | 零扩展到 64 位 |
 
 表中列出全部类型配对，结果保留缩放乘积的低 64 位。
 
-- 源目标为 Local，相同 RowMajor 或 CUBE_M32 布局、相同有效形状；目标容量和物理几何按 64 位 dtype 独立推导。
-- Shared、M16、N8 不允许。
-- S64/U64 直接 alias 读取旧源。
+- 源目标均为 Local，有效形状相同。源按自身几何推导 M 布局，目标为 U64 M32，每个物理列占两个 CELL。
+- 源的操作类型与底层存储类型相同。
+- U64 同名输入输出读取操作前的源值。
 - 输出 padding 按数值 padding 合同。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
@@ -82,8 +82,8 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | `element_bits` | 必须为 8、16、32、64，不接受 0 或 packed 4-bit |
 | `src` 的 dtype | S32、S64、U32 或 U64，与 `dst` 的配对见类型表 |
 | `src` | 输入必须已定义 |
-| `src`、`dst` 的布局 | 源目标为 Local，相同 RowMajor 或 CUBE_M32 布局、相同有效形状；Shared、M16、N8 不允许 |
-| `src`、`dst` 同名 | S64/U64 直接 alias 读取旧源 |
+| `src`、`dst` 的布局 | 源目标均为 Local，有效形状相同。源按自身几何推导 M 布局，目标使用 M32 双 CELL |
+| `src`、`dst` 同名 | U64 同名输入输出读取操作前的源值 |
 | `dst` | 目标容量和物理几何按 64 位 dtype 独立推导 |
 | 结果 | 保留缩放乘积的低 64 位，不饱和、不产生溢出 fault |
 | 输出 padding | 按数值 padding 合同 |

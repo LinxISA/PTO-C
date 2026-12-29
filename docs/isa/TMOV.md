@@ -19,14 +19,14 @@
 
 ### Local CUBE / Shared ND 转换
 
-两种形式都要求 dtype 相同；Local 为 M16/M32，Shared 为 unboxed RowMajor。转换保持逻辑坐标及元素原始编码。N8、RCPE6M2 不支持。
+两种形式都要求 dtype 相同；Local 为 M4/M8/M16/M32，Shared 为 unboxed RowMajor。转换保持逻辑坐标及元素原始编码。RCPE6M2 不支持。
 
 | 方向 | 容量/形状 | 参与规则 |
 | --- | --- | --- |
 | CUBE→ND | 整块输出：源容量等于 Shared parent；Writer 输出：源容量等于 Part 容量。两者的目标列距均等于源精确物理列数 | 整块形式由一次调用发布完整 parent；组装形式经 Writer 输出描述分片提交 |
-| ND→CUBE | 完整源物理行数为 16/32，源容量等于目标 | 一次调用获得完整 Local 结果，不自动分片 |
+| ND→CUBE | 选中连续的 M 个完整物理行，M 为 4、8、16 或 32，所选范围的容量等于目标 | 一次调用获得完整 Local 结果，不自动分片 |
 
-ND→CUBE 不支持 M16 b64；M32 b64 使用双 CELL 映射。Shared 源必须已发布。目标有效形状按源描述符及转换规则确定。输出 padding 写原始零，但仍不属于有效区域。
+ND→CUBE 的 64 位元素使用 M32 双 CELL 映射。Shared 源必须已发布。目标有效形状按源描述符及转换规则确定。输出 padding 写原始零，但仍不属于有效区域。
 
 ### 窗口移位（0B PAD）
 
@@ -79,11 +79,11 @@ void TMOV(D &dst, S &&src);
 
 ### Local→Local
 
-源与目标类型分别推导，location、dtype、物理形状、有效形状、布局和容量一致。支持 unboxed RowMajor、CUBE_M16/M32。复制保留 padding 的 definedness。
+源与目标类型分别推导，location、dtype、物理形状、有效形状、布局和容量一致。支持 unboxed RowMajor、CUBE_M4/M8/M16/M32。复制保留 padding 的 definedness。
 
 ### Shared 方向
 
-整块发布由一次调用完成；组装调用经 Writer 输出描述提交分片。源/目标布局决定 RowMajor 复制、CUBE→ND 或 ND→CUBE，源与目标 dtype 保持一致。`is_cube_layout_v<D>` 查询计算视图是否为 CUBE 布局；Shared→Local CUBE 的目标使用完整 Local M16/M32 Tile。
+整块发布由一次调用完成；组装调用经 Writer 输出描述提交分片。源/目标布局决定 RowMajor 复制、CUBE→ND 或 ND→CUBE，源与目标 dtype 保持一致。`is_cube_layout_v<D>` 查询计算视图是否为 CUBE 布局；Shared→Local CUBE 的目标使用完整 Local M4/M8/M16/M32 Tile。
 
 维度选择、计算区域校验及输出元数据遵守[公共有效维度规则](../types.md#有效维度与输出元数据)。
 
@@ -93,7 +93,7 @@ void TMOV(D &dst, S &&src);
 #include <common/pto_tileop.hpp>
 using namespace pto;
 using V = Tile<Location::Vec, float, 32, 32, BankDistribution::Contiguous>;
-void example(V &dst, V &src) {
+[[gnu::always_inline]] inline void example(V &dst, V &src) {
   TMOV(dst, src);
 }
 ```
@@ -109,7 +109,7 @@ void example(V &dst, V &src) {
 using namespace pto;
 using ND = Tile<Location::Vec, float, 16, 8, BankDistribution::Contiguous>;
 using Cube = VecTileM16<float, 16, 8, BankDistribution::Contiguous>;
-void shared_to_cube(Cube &dst, SharedTile<ND> &src) {
+[[gnu::always_inline]] inline void shared_to_cube(Cube &dst, SharedTile<ND> &src) {
   TMOV(dst, src);
 }
 ```
@@ -118,27 +118,31 @@ src已发布、512B、有效16×8且全为3，得到相同逻辑元素的M16结�
 
 `ND` 是[Local Tile](../terms.md#常用术语)类型，`Cube` 是 [M16 CUBE Tile](../terms.md#常用术语)别名。
 
-### 单线程依次提交的 Shared single
+### 四片组装一个 Shared Tile
+
+本例将四个已定义的 Local M16 FP32 片段写入同一个 Shared RowMajor 目标。每片为 16×8，容量 512 B，正好占 4 个 CELL。目标为 64×8，共 16 个 CELL。
 
 ```cpp
 #include <common/pto_tileop.hpp>
 using namespace pto;
-namespace shared_single {
-using Shape = Tile<Location::Vec, uint64_t, 4, 16, BankDistribution::Contiguous,
-                   BLayout::RowMajor, 4, 8>;
-using Part = Tile<Location::Vec, uint64_t, 1, 16, BankDistribution::Contiguous,
-                  BLayout::RowMajor, 1, 8>;
-SharedTile<Shape> publish(Shape &local, size_t part) {
-  TileWriter<SharedTile<Shape>> writer;
-  TMOV(writer.single<Part>(part), local);
+namespace shared_rows {
+using Parent = Tile<Location::Vec, float, 64, 8, BankDistribution::Contiguous, BLayout::RowMajor>;
+using Rows = Tile<Location::Vec, float, 16, 8, BankDistribution::Contiguous, BLayout::RowMajor>;
+using Source = VecTileM16<float, 16, 8, BankDistribution::Contiguous>;
+
+[[gnu::always_inline]] inline SharedTile<Parent>
+publish(Source &a, Source &b, Source &c, Source &d) {
+  TileWriter<SharedTile<Parent>> writer;
+  TMOV(writer.first<Rows>(0), a);    // INIT，行 0..15
+  TMOV(writer.middle<Rows>(4), b);   // MIDDLE，行 16..31
+  TMOV(writer.middle<Rows>(8), c);   // MIDDLE，行 32..47
+  TMOV(writer.last<Rows>(12), d);    // LAST，行 48..63
   return writer.finish();
 }
 }
 ```
 
-单线程依次执行四次提交，part分别为0..3，同一 Shared 目标须映射到同一个Sx与生产身份。各Local源容量512B、有效4×8，元素`(r,c)`初始化为`0x1000 + part*0x100 + r*16 + c`。本次只复制每个源第一物理行的128B范围，目标offset分别为0/1/2/3 CELL；发布后Shared有效4×8，第r行第c列为`0x1000 + r*0x100 + c`，列8..15保留未定义padding。
-
-每个请求编码INIT_LAST；首个请求建立generation，其余请求加入同一generation，全部提交且覆盖完整后发布。调用者按顺序提交各分片，无须等待汇合。提交身份与发布规则见 [Shared Writer](../storage-boundaries.md#shared-writer)。
+若 a、b、c、d 分别全为 1、2、3、4，发布后第 32 行至第 47 行的每个元素均为 3。偏移以 128 B 的 CELL 为单位。LAST 关闭本轮登记，已登记片段全部完成后硬件发布结果。finish() 交出 Shared 句柄，消费者按发布规则读取。见 [Shared Writer](../storage-boundaries.md#shared-writer)。
 
 ### Local CUBE→Shared ND
 
@@ -148,7 +152,7 @@ using namespace pto;
 using C = VecTileM16<float, 16, 8, BankDistribution::Contiguous>;
 using N = Tile<Location::Vec, float, 16, 8, BankDistribution::Contiguous>;
 using S = SharedTile<N>;
-void example(S &dst, C &src) {
+[[gnu::always_inline]] inline void example(S &dst, C &src) {
   TMOV(dst, src);
 }
 ```
@@ -161,12 +165,12 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 方向 | 载体与容量 | 布局 |
 | --- | --- | --- |
-| Local→Local | location、dtype、物理形状、有效形状、布局和容量一致 | [unboxed RowMajor、CUBE_M16/M32](../transport-rules.md#tmov)；本 Local→Local 重载不接受 N8、ColumnMajor、boxed |
+| Local→Local | location、dtype、物理形状、有效形状、布局和容量一致 | [unboxed RowMajor、CUBE_M4/M8/M16/M32](../transport-rules.md#tmov)；本 Local→Local 重载不接受 ColumnMajor、boxed |
 | CUBE→ND | 整块输出：源容量等于 Shared parent；Writer 输出：源容量等于 Part 容量 | 目标列距等于源精确物理列数 |
-| ND→CUBE | 完整源物理行数为 16/32，源容量等于目标 | 一次调用获得完整 Local 结果 |
+| ND→CUBE | 选中连续的 M 个完整物理行，M 为 4、8、16 或 32，所选范围的容量等于目标 | 一次调用获得完整 Local 结果 |
 
-- ND→CUBE 不支持 M16 b64；M32 b64 使用双 CELL 映射。
-- 转换保持逻辑坐标及元素原始编码；N8、RCPE6M2 不支持。输出 padding 写原始零，但仍不属于有效区域。
+- ND→CUBE 的 64 位元素使用 M32 双 CELL 映射。
+- 转换保持逻辑坐标及元素原始编码；RCPE6M2 不支持。Shared ND→Local CUBE 的输出 padding 写原始零，仍在有效区域之外。
 - 完整输出要求源和 Shared parent 容量相等；cell_offset 使用 128B 单位，插入范围须完全落在 parent 内。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 

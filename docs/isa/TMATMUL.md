@@ -17,7 +17,7 @@ acc[r,n] = C[r,n] + sum(A[r,k] * B[k,n], k = 0..K-1)
 D = selected_postprocess(acc)
 ```
 
-基础操作从零开始，ACC 从显式 C 开始。逻辑 K 按索引递增累加，每项执行一次融合乘加，并舍入到声明的物理累加类型。点积完成后按 Options 执行逐元素后处理、最终 D 类型的辅助规约，再一起发布输出与状态。有效输出为 M×N。不读取旧结果；输出 [padding](../terms.md#常用术语) 不属于数学结果。浮点异常值、渐进下溢和编码规则见[数值参考](../numerics.md)。
+从零开始。按 K 递增顺序计算。浮点乘积先按 FP32 RNE 舍入，再与累加值相加并独立按 FP32 RNE 舍入。整数乘加每步保留低 32 位。随后按 Options 执行逐元素后处理、最终 D 类型的辅助规约，再一起发布输出与状态。有效输出为 M×N。不读取旧结果；输出 [padding](../terms.md#常用术语) 不属于数学结果。浮点异常值、渐进下溢和编码规则见[数值参考](../numerics.md)。
 
 ## C++ 接口
 
@@ -134,7 +134,7 @@ template <typename T> constexpr auto s8(T &parameter);
 }
 ```
 
-keep_acc 保留 FP32/S32/U32 accumulator；f16/bf16 要求 FP32 accumulator 并分别产生 FP16/BF16。convert 只接受 None/F322F16/F322BF16。scalar/vector 只接受对应参数类别的 mode；s8 是 QF322S8Pre/VQF322S8Pre 快捷入口。不能仅凭 D 类型选择 mode，必须同时匹配 A/B 派生的 accumulator 类。
+keep_acc 保留 FP32/S32 accumulator；f16/bf16 要求 FP32 accumulator 并分别产生 FP16/BF16。convert 只接受 None/F322F16/F322BF16。scalar/vector 只接受对应参数类别的 mode；s8 是 QF322S8Pre/VQF322S8Pre 快捷入口。不能仅凭 D 类型选择 mode，必须同时匹配 A/B 派生的 accumulator 类。
 
 以下是 Options 对象的成员声明，auto 返回新的具体 Options 类型：
 
@@ -160,7 +160,7 @@ constexpr auto acc_hint() const;
 | --- | --- |
 | `relu()` | 不需要 operand；启用 ReLU |
 | `lrelu(descriptor)` | 输入，低 19 位 FP19 slope，高位零 |
-| `prelu(parameter)` | 输入，Local U64 CUBE_N8，有效 1×N，每项低 19 位 FP19 slope，高位零 |
+| `prelu(parameter)` | 输入，Local U64 CUBE_M32，有效 1×N，每项低 19 位 FP19 slope，高位零 |
 | `row_max(output)` | 输出，fresh reduction，有效 M×1 |
 | `row_max(input, output)` | 输入/输出分离，将已有 row maximum 纳入结果，均为 M×1 |
 | `group_max<GroupN>(output)` | 输出，M×ceil(N/GroupN)；GroupN 为 8/16/32/48/64/80/96/112/128 |
@@ -173,9 +173,9 @@ constexpr auto acc_hint() const;
 
 ### groupM 与 Bank 的行分布
 
-`groupM`：核级行数 1..128，仅 TMATMUL Local-A/Shared-B 形式；有 options 时位于其后。B 使用 SharedTile 时（A 可为 Local 或 Shared），groupM 指定输出 D 的核级总行数，一次调用完成整个 groupM×N 的计算。
+Local A、Shared B 形式显式传入核级总行数 groupM（1..128），使用 options 时将 groupM 放在 options 之后。Shared A 形式按逻辑 M 推导 groupM，TransA=0 时取存储有效行数，TransA=1 时取存储有效列数。一次调用计算 groupM×N 个结果。
 
-D 为 Local CUBE，物理 M 布局随 groupM 选择：groupM≤64 时为 M16，每 Bank 物理行块为 16；否则为 M32，每 Bank 物理行块为 32。主结果和已启用的 GroupMax 继承 Local A 的分片边界：下列公式描述 Local A 已按 Contiguous 放置时的输出；使用 Shared A 时结果固定按 Contiguous 分配。第 i 个 Bank 的实际有效行数为：
+D 为 Local CUBE。Local 主操作数的 Rows 为每 Bank 物理高度，ValidRows 为核级总有效行数。Local A 决定 Bank 高度与各 Bank 的有效行前缀，主结果和已启用的 GroupMax 继承这些分片边界。Shared A 的结果按 Contiguous 放置。设每 Bank 的物理高度为 rowsPerBank，Contiguous 放置时第 i 个 Bank 的有效行数为：
 
 ```
 validM(i) = clamp(groupM - i * rowsPerBank, 0, rowsPerBank)
@@ -184,10 +184,13 @@ validM(i) = clamp(groupM - i * rowsPerBank, 0, rowsPerBank)
 | groupM | 每 Bank 物理行块 | Bank0 | Bank1 | Bank2 | Bank3 |
 | --- | --- | --- | --- | --- | --- |
 | [20](#local-a-与-shared-b显式-groupm) | 16 | 16 | 4 | 0 | 0 |
+| 33 | 32 | 32 | 1 | 0 | 0 |
 | [64](../programming-model.md#一次矩阵乘的-bank-行分布) | 16 | 16 | 16 | 16 | 16 |
 | [70](#groupm-大于-64-的-m32-尾行) | 32 | 32 | 32 | 6 | 0 |
 
-显式 groupM 超出 1..128 会触发运行时 trap。不能将 groupM 当作单个 Bank 的行数。
+例如 FP16 Local A 使用四个 M32 Bank、groupM 为 33 时，Contiguous 放置得到表中的 32、1、0、0；Split 放置得到 9、8、8、8。[矩阵分片规则](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/execution/banked-matrix.asl#L5-L12)
+
+groupM 的合法范围为 1..128，且须容纳在四个 Bank 内。
 
 ### 同族接口
 
@@ -195,7 +198,7 @@ validM(i) = clamp(groupM - i * rowsPerBank, 0, rowsPerBank)
 | --- | --- | --- |
 | TMATMUL / TGEMV | 零 | 无 |
 | 后缀 _ACC | 显式 C | C 与 D 同有效形状，dtype 为累加类型 |
-| 后缀 _BIAS | 零；乘积和完成后再加 Bias | Local CUBE_N8，逻辑 1×N，dtype 为累加类型 |
+| 后缀 _BIAS | 零；乘积和完成后再加 Bias | Local 独立 M 布局，逻辑 1×N，dtype 为累加类型 |
 | 名称含 _MX | 对 A/B 按 K 分组缩放后乘加 | 由各侧 dtype 决定 scale 是否存在 |
 
 [TMATMUL_ACC dtype 配对](TMATMUL_ACC.md#类型布局与容量)写明：带 MX scale 的操作是独立 TMATMUL_MX_ACC 接口，不能给本函数随意追加 scale 参数。
@@ -208,19 +211,19 @@ using namespace pto;
 namespace tmatmul_local {
 using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, 16, 8>;
 using Row = VecTileM16<float, 16, 2, BankDistribution::Contiguous, 16, 1>;
-using A16 = CubeTileM16<__half, 16, 64, BankDistribution::Contiguous, 16, 35>;
-using B16 = CubeTileN8<__half, 64, 8, BankDistribution::Contiguous, 35, 8>;
+using A16 = CubeTileM16<__half, 16, 32, BankDistribution::Contiguous, 16, 24>;
+using B16 = CubeMatrixB<__half, 32, 8, BankDistribution::Contiguous, 24, 8>;
 
-void product(D &by_attr, D &by_options, Row &row, A16 &a, B16 &b) {
+[[gnu::always_inline]] inline void product(D &by_attr, D &by_options, Row &row, A16 &a, B16 &b) {
   TMATMUL(by_attr, a, b);
   TMATMUL(by_options, a, b, fixp::keep_acc().row_max(row));
 }
 }
 ```
 
-输入的有效 K=35，物理 K=64；有效 M=16、N=8。所有 primary 的有效元素取数值 1。所有输入已经定义；各输出与数学输入、另一个输出分配独立对象。Options 调用额外输出每行最大值 `row`，其物理容量 128 B、有效 M×1；本例各列值相同，因此 `row` 等于该行任一 D 元素。
+输入的有效 K=24，物理 K=32；有效 M=16、N=8。所有 primary 的有效元素取数值 1。所有输入已经定义；各输出与数学输入、另一个输出分配独立对象。Options 调用额外输出每行最大值 `row`，单个 M16 平面占 128 B，核级有效形状为 M×1；本例各列值相同，因此 `row` 等于该行任一 D 元素。
 
-两个输出的每个有效元素均为 35。以上为库数学合同的预期；示例的声明选择与数值执行验证分别记录。
+两个输出的每个有效元素均为 24。以上为库数学合同的预期；示例的声明选择与数值执行验证分别记录。
 
 `A16`、`B16`、`D` 分别表达矩阵左输入、矩阵右输入、累加结果，见[布局](#布局)。
 
@@ -230,14 +233,16 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 ### dtype 配对
 
-| A/B 数值类 | 各自可选 dtype | 累加类型 | 无转换 D |
-| --- | --- | --- | --- |
-| 浮点 | FP32、TF32、HF32、FP16、BF16、HiF8、E4M3、E5M2、E3M2、E2M3、E2M1、E1M2（实现待验证） | FP32 | FP32 |
-| 有符号整数 | S16、S8、S4（实现待验证） | S32 | S32 |
-| 无符号整数 | U16、U8、U4（实现待验证） | U32 | U32 |
+| 左输入 | 可配的右输入 | 累加类型及未转换的 D |
+| --- | --- | --- |
+| S8 | S8、S4 | S32 |
+| FP16 | S8、FP16、S4、E4M3 | FP32 |
+| BF16 | S8、BF16、S4、E4M3 | FP32 |
+| FP32 | FP32 | FP32 |
+| HiF8 | HiF8 | FP32 |
+| E4M3 | E4M3、E5M2 | FP32 |
+| E5M2 | E4M3、E5M2 | FP32 |
 
-- 普通矩阵的浮点输入产生 FP32 累加；有符号输入产生 S32，无符号输入产生 U32。
-- A/B 可以取同一行内的不同类型，不能跨行混合；S8×U8 不合法。
 - 本接口的矩阵输入类型限于上述集合。
 - packed 低精度类型不能按 C++ 的 `sizeof` 推导逻辑元素数。
 
@@ -247,7 +252,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 模式 | accumulator → 输出 | 中间计算 |
 | --- | --- | --- |
-| None | FP32/S32/U32 → 原类型 | 保留累加结果；启用激活时按激活路径计算 |
+| None | FP32/S32 → 原类型 | 保留累加结果；启用激活时按激活路径计算 |
 | F322F16 / F322BF16 | FP32 → FP16/BF16 | 按目标格式舍入 |
 | REQS8 / QF322S8（含 vector） | S32 / FP32 → S8 | `S9_sat(round(y)) + signed9(offset)`，再编码 S8 |
 | QF322S4（含 vector） | FP32 → S4 | `S5_sat(round(y)) + signed5(offset)`，再编码 packed S4 |
@@ -256,17 +261,17 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | DEQF16 / QS322BF16 | S32 → FP16/BF16 | 对 y 执行目标浮点编码 |
 | 其他 QF322 浮点模式 | FP32 → 对应浮点格式 | 对 y 执行目标浮点编码；FP8 的目标为 E4M3 |
 
-REQ/DEQ/SHIFT 和 QS322 类接受 S32 accumulator；QF322 类接受 FP32。U32 只支持 None。未列编码保留。输出分别为名称所示 S4/S8/S16/FP16/BF16/FP8/HiF8/FP32；FP8 模式的目标为 E4M3。处理顺序和特殊值见[后处理计算](../options.md#后处理计算)。
+REQ/DEQ/SHIFT 和 QS322 类接受 S32 accumulator；QF322 类接受 FP32。未列编码保留。输出分别为名称所示 S4/S8/S16/FP16/BF16/FP8/HiF8/FP32；FP8 模式的目标为 E4M3。处理顺序和特殊值见[后处理计算](../options.md#后处理计算)。
 
 ### 布局
 
 | 操作数 | 物理/有效描述 |
 | --- | --- |
-| Local A | CUBE_M16 或 CUBE_M32，与 D 同 M 布局，逻辑 M×K |
-| Local B | CUBE_N8，逻辑 K×N，不允许 TransB |
+| Local A | CUBE_M4/M8/M16/M32，与 D 同 M 布局，逻辑 M×K |
+| Local B | CUBE_M4/M8/M16/M32，按 B 自身几何推导，逻辑 K×N，不允许 TransB |
 | Shared A | 非 boxed RowMajor；TransA=0 为 groupM×K，TransA=1 为 K×groupM |
 | Shared B | 非 boxed RowMajor；Normal 区（S1–S23）TransB=0 存 [N,K]、TransB=1 存 [K,N]；Right 区（S24–S31）存 [N,K] 且 K 连续，不支持 TransB |
-| D | Local CUBE_M16/M32 |
+| D | Local CUBE_M4/M8/M16/M32 |
 
 下列别名模板参数均为 `<Element, Rows, Cols, BankDistribution Distribution, ValidRows=Rows, ValidCols=Cols>`，定义见[公共类型页](../types.md#常用-cube-别名)：
 
@@ -274,7 +279,7 @@ REQ/DEQ/SHIFT 和 QS322 类接受 S32 accumulator；QF322 类接受 FP32。U32 �
 | --- | --- | --- |
 | `VecTileM16` / `VecTileM32` | Vec | CubeM16 / CubeM32 |
 | `CubeTileM16` / `CubeTileM32` | Left | CubeM16 / CubeM32 |
-| `CubeTileN8` | Right | CubeN8 |
+| `CubeMatrixB` | Right | CubeM4 / CubeM8 / CubeM16 / CubeM32 |
 | `CubeAccumulatorM16` / `CubeAccumulatorM32` | Acc | CubeM16 / CubeM32 |
 
 这些类型分别表达向量运算、矩阵左输入、矩阵右输入、累加结果，不能只因 float 相同就互换角色。
@@ -292,15 +297,14 @@ REQ/DEQ/SHIFT 和 QS322 类接受 S32 accumulator；QF322 类接受 FP32。U32 �
 
 | 约束的对象 | 条件 |
 | --- | --- |
-| `a`、`b` 的数值类 | 可以取同一行内的不同类型，不能跨行混合 |
-| `a`、`b` 的元素类型 | 本接口的矩阵输入类型限于[上述集合](#dtype-配对) |
+| `a`、`b` 的元素类型 | A 为左、B 为右，按[普通矩阵配对](../matrix-rules.md#普通矩阵配对)逐行选择 |
 | `a`、`b` 的有效 K | 必须相同 |
 | `a`、`b` 的内容 | 所有数学输入先初始化 |
-| Local `a` | CUBE_M16 或 CUBE_M32，与 D 同 M 布局；M16 最多 16 行，M32 最多 32 行 |
-| Local `b` | CUBE_N8，逻辑 K×N，不允许 TransB |
+| Local `a` | CUBE_M4/M8/M16/M32，与 D 同 M 布局；单平面有效行数至多为该平面高度，四 Bank 形式按各 Bank 的有效行数求和 |
+| Local `b` | CUBE_M4/M8/M16/M32，按 B 自身几何推导，逻辑 K×N，不允许 TransB |
 | Shared `a`、`b` | 非 boxed RowMajor；Shared 输入必须已经完成 generation 发布 |
 | `a`、`b` 的存储组合 | Shared TMATMUL 只接受 Local-A/Shared-B 或 Shared-A/Shared-B；Shared A + Local B 不支持 |
-| `groupM` | 核级行数 1..128，仅 TMATMUL Local-A/Shared-B 形式；显式 groupM 超出 1..128 会触发运行时 trap。不能将 groupM 当作单个 Bank 的行数 |
+| `groupM` | Local A、Shared B 形式显式传入核级有效总行数，范围为 1..128，与 A 各 Bank 的有效行数之和相等 |
 | 行分布 | D 的有效行按 Bank 行块分布；零行 Bank 没有可读的有效元素 |
 | N、K | 须可由所选 dtype 的 CELL 物理存储承载 |
 | Shared Matrix 有任一 4 位 primary | K 及该 packed parent 的物理列距均为偶数；TransA 保持此条件。此条件作用于 Shared packed primary，Local packed A 搭配非 packed Shared B 按原 Local 几何校验 |
@@ -308,58 +312,58 @@ REQ/DEQ/SHIFT 和 QS322 类接受 S32 accumulator；QF322 类接受 FP32。U32 �
 | 输出 | 不读取旧结果；各输出与数学输入、另一个输出分配独立对象 |
 | `Attr` | 只能选择不需额外 operand 的设置 |
 | `options` 借用的对象 | 可借用参数及辅助输出，必须存活到调用结束 |
-| RowMax/GroupMax | 基于最终编码后的 D，输入/输出 dtype 必须等于 D，且 D 只允许 FP32/FP16/BF16。RowMax carrier 使用与 primary 相同的 M16/M32 布局及输出 dtype，有效形状 M×1；物理列数和 CELL 容量按该 dtype 的合法 CUBE 几何推导。辅助输出也须满足最小 CELL 容量，不可只按有效元素字节数分配。禁止与数学输入或 D 非法 alias |
+| RowMax/GroupMax | 基于最终编码后的 D，输入/输出 dtype 必须等于 D，且 D 只允许 FP32/FP16/BF16。RowMax carrier 使用与 primary 相同的 M 布局及输出 dtype，有效形状 M×1；物理列数和 CELL 容量按该 dtype 的合法 CUBE 几何推导。辅助输出也须满足最小 CELL 容量，不可只按有效元素字节数分配。禁止与数学输入或 D 非法 alias |
 | options 的非法组合 | 重复配置同类 operand、max_abs 缺少规约、raw_acc 与后处理并用、acc_hint 用于非 ACC |
-| 必须拒绝的调用 | K 不匹配、非法角色/存储组合、dtype 类冲突、后处理与输出 dtype 不匹配 |
-| 检查方式 | 编译期可判定的 dtype 类、K、布局和 options 冲突由模板检查拒绝；运行时有效维度按本次计算合同校验。运行时地址/Shared 发布错误不统一表现为 C++ 异常 |
+| 必须拒绝的调用 | K 不匹配、非法角色/存储组合、左右输入配对不合法、后处理与输出 dtype 不匹配 |
+| 检查方式 | 编译期可判定的输入配对、K、布局和 options 冲突由模板检查拒绝；运行时有效维度按本次计算合同校验。运行时地址/Shared 发布错误不统一表现为 C++ 异常 |
 
 ## 特殊用法
 
 ### Local A 与 Shared B：显式 groupM
 
-一次调用完成核级 groupM=20 的输出。Bank0/1/2/3 的有效行数依次为 16/4/0/0，物理行块均为 16。调用者构造核级的 D 和 Row，有效形状分别为 20×8 与 20×1，有效行按 Bank 分布；A 使用 `(20, 35)` 构造并覆盖核级行块；Shared 输入及其 scale 均须已经发布。Bank2/3 无有效行，D 的对应行号没有可读的有效元素。
+一次调用完成核级 groupM=20 的输出。Bank0/1/2/3 的有效行数依次为 16/4/0/0，物理行块均为 16。D 和 Row 的单 Bank 物理形状分别为 16×8 和 16×2，ValidRows 均为 20，核级有效形状分别为 20×8 和 20×1。Local A 每 Bank 最多 16 行，有效 K 为 35。Shared 输入及其 scale 均须已经发布。Bank2/3 无有效行，D 的对应行号没有可读的有效元素。
 
 ```cpp
 #include <common/pto_tileop.hpp>
 using namespace pto;
 namespace tmatmul_mixed {
-using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, DYNAMIC, 8>;
-using Row = VecTileM16<float, 16, 2, BankDistribution::Contiguous, DYNAMIC, 1>;
-using A16 = CubeTileM16<__half, 16, 64, BankDistribution::Contiguous, DYNAMIC, 35>;
+using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, 20, 8>;
+using Row = VecTileM16<float, 16, 2, BankDistribution::Contiguous, 20, 1>;
+using A16 = CubeTileM16<__half, 16, 64, BankDistribution::Contiguous, 20, 35>;
 using B16 = SharedTile<SharedMatrixRight<__half, 8, 64, BankDistribution::Contiguous, 8, 35>>;
 
-void product(D &by_attr, D &by_options, Row &row, A16 &a, B16 &b) {
+[[gnu::always_inline]] inline void product(D &by_attr, D &by_options, Row &row, A16 &a, B16 &b) {
   TMATMUL(by_attr, a, b, size_t{20});
   TMATMUL(by_options, a, b, fixp::keep_acc().row_max(row), size_t{20});
 }
 }
 ```
 
-Shared B 按 N×K 存储，有效 8×35、物理 8×64；所有 primary 的有效元素取数值 1。所有输入已经定义；各输出与数学输入、另一个输出分配独立对象。Options 调用额外输出每行最大值 `row`，其物理容量 128 B、有效 M×1；本例各列值相同，因此 `row` 等于该行任一 D 元素。
+Shared B 按 N×K 存储，有效 8×35、物理 8×64；所有 primary 的有效元素取数值 1。所有输入已经定义；各输出与数学输入、另一个输出分配独立对象。Options 调用额外输出每行最大值 `row`，单个 M16 平面占 128 B，核级有效形状为 M×1；本例各列值相同，因此 `row` 等于该行任一 D 元素。
 
 两个输出的每个有效元素均为 35。以上为库数学合同的预期；示例的声明选择与数值执行验证分别记录。
 
 ### Shared A 与 Shared B：推导 groupM
 
-一次调用完成核级 groupM=20 的输出。Bank0/1/2/3 的有效行数依次为 16/4/0/0，物理行块均为 16。调用者构造核级的 D 和 Row，有效形状分别为 20×8 与 20×1，有效行按 Bank 分布；Shared 输入及其 scale 均须已经发布。Bank2/3 无有效行，D 的对应行号没有可读的有效元素。
+一次调用完成核级 groupM=20 的输出。Bank0/1/2/3 的有效行数依次为 16/4/0/0，物理行块均为 16。D 和 Row 的单 Bank 物理形状分别为 16×8 和 16×2，ValidRows 均为 20，核级有效形状分别为 20×8 和 20×1。Shared 输入及其 scale 均须已经发布。Bank2/3 无有效行，D 的对应行号没有可读的有效元素。
 
 ```cpp
 #include <common/pto_tileop.hpp>
 using namespace pto;
 namespace tmatmul_shared {
-using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, DYNAMIC, 8>;
-using Row = VecTileM16<float, 16, 2, BankDistribution::Contiguous, DYNAMIC, 1>;
+using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, 20, 8>;
+using Row = VecTileM16<float, 16, 2, BankDistribution::Contiguous, 20, 1>;
 using A16 = SharedTile<SharedMatrixLeft<__half, 32, 64, BankDistribution::Contiguous, 20, 35>>;
 using B16 = SharedTile<SharedMatrixRight<__half, 8, 64, BankDistribution::Contiguous, 8, 35>>;
 
-void product(D &by_attr, D &by_options, Row &row, A16 &a, B16 &b) {
+[[gnu::always_inline]] inline void product(D &by_attr, D &by_options, Row &row, A16 &a, B16 &b) {
   TMATMUL(by_attr, a, b);
   TMATMUL(by_options, a, b, fixp::keep_acc().row_max(row));
 }
 }
 ```
 
-Shared B 按 N×K 存储，有效 8×35、物理 8×64；Shared A 有效 20×35、物理 32×64；所有 primary 的有效元素取数值 1。所有输入已经定义；各输出与数学输入、另一个输出分配独立对象。Options 调用额外输出每行最大值 `row`，其物理容量 128 B、有效 M×1；本例各列值相同，因此 `row` 等于该行任一 D 元素。
+Shared B 按 N×K 存储，有效 8×35、物理 8×64；Shared A 有效 20×35、物理 32×64；所有 primary 的有效元素取数值 1。所有输入已经定义；各输出与数学输入、另一个输出分配独立对象。Options 调用额外输出每行最大值 `row`，单个 M16 平面占 128 B，核级有效形状为 M×1；本例各列值相同，因此 `row` 等于该行任一 D 元素。
 
 两个输出的每个有效元素均为 35。以上为库数学合同的预期；示例的声明选择与数值执行验证分别记录。
 
@@ -369,17 +373,17 @@ Shared B 按 N×K 存储，有效 8×35、物理 8×64；Shared A 有效 20×35�
 #include <common/pto_tileop.hpp>
 using namespace pto;
 namespace matrix_group70 {
-using A = CubeTileM32<__half, 32, 64, BankDistribution::Contiguous, DYNAMIC, 35>;
+using A = CubeTileM32<__half, 32, 64, BankDistribution::Contiguous, 70, 35>;
 using B = SharedTile<SharedMatrixRight<__half, 8, 64, BankDistribution::Contiguous, 8, 35>>;
-using D = CubeAccumulatorM32<float, 32, 8, BankDistribution::Contiguous, DYNAMIC, 8>;
-using Row = VecTileM32<float, 32, 1, BankDistribution::Contiguous, DYNAMIC, 1>;
-void product(D &dst, Row &row, A &a, B &b) {
+using D = CubeAccumulatorM32<float, 32, 8, BankDistribution::Contiguous, 70, 8>;
+using Row = VecTileM32<float, 32, 1, BankDistribution::Contiguous, 70, 1>;
+[[gnu::always_inline]] inline void product(D &dst, Row &row, A &a, B &b) {
   TMATMUL(dst, a, b, fixp::keep_acc().row_max(row), size_t{70});
 }
 }
 ```
 
-每 Bank 物理行块为 32，实际有效行为 32/32/6/0；D 为 M32 CUBE，A/D/Row 的有效形状分别为 70×35、70×8、70×1，有效行按 Bank 分布。B 已发布。Row 的物理容量 128 B，D 为 1024 B；Bank3 没有有效输出元素。primary 有效元素均为 1；`product` 的 D 及 Row 均为 35。
+每 Bank 物理行块为 32，实际有效行为 32/32/6/0；D 为 M32 CUBE，A/D/Row 的有效形状分别为 70×35、70×8、70×1，有效行按 Bank 分布。B 已发布。单个 Bank 的 Row 物理容量 128 B，D 为 1024 B；Bank3 没有有效输出元素。primary 有效元素均为 1；`product` 的 D 及 Row 均为 35。
 
 ### K 分块累加
 
@@ -389,10 +393,10 @@ void product(D &dst, Row &row, A &a, B &b) {
 #include <common/pto_tileop.hpp>
 using namespace pto;
 using Left  = CubeTileM16<float, 16, 16, BankDistribution::Contiguous>;
-using Right = CubeTileN8<float, 16, 8, BankDistribution::Contiguous>;
+using Right = CubeMatrixB<float, 16, 8, BankDistribution::Contiguous>;
 using Acc   = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous>;
 
-void multiply(Acc &result, Left &a0, Right &b0, Left &a1, Right &b1) {
+[[gnu::always_inline]] inline void multiply(Acc &result, Left &a0, Right &b0, Left &a1, Right &b1) {
     Acc partial;
     TMATMUL(partial, a0, b0, fixp::keep_acc().raw_acc());
     TMATMUL_ACC(result, partial, a1, b1, fixp::keep_acc().acc_hint());
@@ -410,24 +414,24 @@ void multiply(Acc &result, Left &a0, Right &b0, Left &a1, Right &b1) {
 using namespace pto;
 namespace options_reductions {
 using A = CubeTileM16<float, 16, 16, BankDistribution::Contiguous>;
-using B = CubeTileN8<float, 16, 16, BankDistribution::Contiguous>;
+using B = CubeMatrixB<float, 16, 16, BankDistribution::Contiguous>;
 using F16 = CubeAccumulatorM16<__half, 16, 16, BankDistribution::Contiguous>;
 using HalfRow = VecTileM16<__half, 16, 4, BankDistribution::Contiguous, 16, 1>;
 using HalfGroups = VecTileM16<__half, 16, 4, BankDistribution::Contiguous, 16, 2>;
 using F32 = CubeAccumulatorM16<float, 16, 16, BankDistribution::Contiguous>;
 using FloatRow = VecTileM16<float, 16, 2, BankDistribution::Contiguous, 16, 1>;
 using FloatGroups = VecTileM16<float, 16, 2, BankDistribution::Contiguous>;
-void fresh(F16 &dst, HalfRow &row, HalfGroups &groups, A &a, B &b) {
+[[gnu::always_inline]] inline void fresh(F16 &dst, HalfRow &row, HalfGroups &groups, A &a, B &b) {
   auto options = fixp::f16().relu().row_max(row).group_max<8>(groups).max_abs();
   TMATMUL(dst, a, b, options);
 }
-void merge(F32 &dst, FloatRow &previous, FloatRow &row,
+[[gnu::always_inline]] inline void merge(F32 &dst, FloatRow &previous, FloatRow &row,
            FloatGroups &groups, A &a, B &b) {
   auto options = fixp::keep_acc().row_max(previous, row)
                                 .group_max<8>(groups).max_abs();
   TMATMUL(dst, a, b, options);
 }
-void compile_time_attr(F16 &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void compile_time_attr(F16 &dst, A &a, B &b) {
   TMATMUL<FixpAttr::f16(FixpReluMode::Relu)>(dst, a, b);
 }
 }
@@ -446,13 +450,13 @@ void compile_time_attr(F16 &dst, A &a, B &b) {
 using namespace pto;
 namespace options_conversion {
 using A = CubeTileM16<__half, 16, 16, BankDistribution::Contiguous>;
-using B = CubeTileN8<__half, 16, 8, BankDistribution::Contiguous>;
+using B = CubeMatrixB<__half, 16, 8, BankDistribution::Contiguous>;
 using F32 = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous>;
 using BF16 = CubeAccumulatorM16<__bf16, 16, 8, BankDistribution::Contiguous>;
-void preserve(F32 &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void preserve(F32 &dst, A &a, B &b) {
   TMATMUL(dst, a, b, fixp::convert());
 }
-void to_bf16(BF16 &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void to_bf16(BF16 &dst, A &a, B &b) {
   TMATMUL(dst, a, b, fixp::bf16());
 }
 }
@@ -467,29 +471,29 @@ A/B 有效元素全部为 1 时，两种结果均为精确的 16；F32 容量 51
 using namespace pto;
 namespace options_quantization {
 using A = CubeTileM16<float, 16, 16, BankDistribution::Contiguous>;
-using B = CubeTileN8<float, 16, 8, BankDistribution::Contiguous>;
+using B = CubeMatrixB<float, 16, 8, BankDistribution::Contiguous>;
 using S8 = CubeAccumulatorM16<int8_t, 16, 8, BankDistribution::Contiguous>;
-using Params = CubeTileN8<uint64_t, 2, 8, BankDistribution::Contiguous, 1, 8>;
+using Params = VecTileM32<uint64_t, 32, 8, BankDistribution::Contiguous, 1, 8>;
 constexpr uint64_t descriptor = (uint64_t{128 << 10} << 13) |
                                  (uint64_t{3} << 37);
-void scalar_quant(S8 &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void scalar_quant(S8 &dst, A &a, B &b) {
   auto options = fixp::scalar<FixpPreQuantMode::QF322S8Pre>(descriptor);
   TMATMUL(dst, a, b, options);
 }
-void vector_quant(S8 &dst, A &a, B &b, Params &parameter) {
+[[gnu::always_inline]] inline void vector_quant(S8 &dst, A &a, B &b, Params &parameter) {
   auto options = fixp::vector<FixpPreQuantMode::VQF322S8Pre>(parameter);
   TMATMUL(dst, a, b, options);
 }
-void short_scalar(S8 &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void short_scalar(S8 &dst, A &a, B &b) {
   TMATMUL(dst, a, b, fixp::s8(descriptor));
 }
-void short_vector(S8 &dst, A &a, B &b, Params &parameter) {
+[[gnu::always_inline]] inline void short_vector(S8 &dst, A &a, B &b, Params &parameter) {
   TMATMUL(dst, a, b, fixp::s8(parameter));
 }
 }
 ```
 
-A/B 全部为 1 时 acc=16。descriptor 的 scale=2、offset=3；parameter 的 8 个有效 U64 元素均存该 descriptor。四个函数均得到 S8 的 35。Params 物理 2×8=128 B，有效 1×8；S8 输出 16×8=128 B。量化参数由调用者按 U64 载体准备，保留位为零。
+A/B 全部为 1 时 acc=16。descriptor 的 scale=2、offset=3；parameter 的 8 个有效 U64 元素均存该 descriptor。四个函数均得到 S8 的 35。Params 物理 32×8=2048 B，有效 1×8；S8 输出 16×8=128 B。量化参数由调用者按 U64 载体准备，保留位为零。
 
 ### LReLU 与 PReLU
 
@@ -498,19 +502,19 @@ A/B 全部为 1 时 acc=16。descriptor 的 scale=2、offset=3；parameter 的 8
 using namespace pto;
 namespace options_slopes {
 using A = CubeTileM16<float, 16, 16, BankDistribution::Contiguous>;
-using B = CubeTileN8<float, 16, 8, BankDistribution::Contiguous>;
+using B = CubeMatrixB<float, 16, 8, BankDistribution::Contiguous>;
 using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous>;
-using Slopes = CubeTileN8<uint64_t, 2, 8, BankDistribution::Contiguous, 1, 8>;
-void scalar_slope(D &dst, A &a, B &b) {
+using Slopes = VecTileM32<uint64_t, 32, 8, BankDistribution::Contiguous, 1, 8>;
+[[gnu::always_inline]] inline void scalar_slope(D &dst, A &a, B &b) {
   TMATMUL(dst, a, b, fixp::keep_acc().lrelu(uint64_t{126 << 10}));
 }
-void vector_slope(D &dst, A &a, B &b, Slopes &slopes) {
+[[gnu::always_inline]] inline void vector_slope(D &dst, A &a, B &b, Slopes &slopes) {
   TMATMUL(dst, a, b, fixp::keep_acc().prelu(slopes));
 }
 }
 ```
 
-A 全为 −1、B 全为 1，累加值为 −16；FP19 的 `126<<10` 表示 0.5。slopes 的每个有效 U64 元素低 19 位存该编码，高位为零。两个函数的 D 均为 −8；Slopes 使用 N8 的 128 B 参数载体。
+A 全为 −1、B 全为 1，累加值为 −16；FP19 的 `126<<10` 表示 0.5。slopes 的每个有效 U64 元素低 19 位存该编码，高位为零。两个函数的 D 均为 −8；Slopes 使用 M32，物理 32×8=2048 B，有效 1×8。
 
 ### Shared 输入的转置
 
@@ -518,10 +522,10 @@ A 全为 −1、B 全为 1，累加值为 −16；FP19 的 `126<<10` 表示 0.5�
 #include <common/pto_tileop.hpp>
 using namespace pto;
 namespace options_shared_transpose {
-using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, DYNAMIC, 8>;
+using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, 20, 8>;
 using A = SharedTile<SharedMatrixLeft<__half, 64, 32, BankDistribution::Contiguous, 35, 20>>;
 using B = SharedTile<SharedMatrixRight<__half, 64, 8, BankDistribution::Contiguous, 35, 8>>;
-void ordinary(D &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void ordinary(D &dst, A &a, B &b) {
   auto options = fixp::keep_acc().transpose_a().transpose_b();
   TMATMUL(dst, a, b, options);
 }
