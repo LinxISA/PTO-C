@@ -24,14 +24,16 @@ MIN/MAX 按 dtype 符号比较。
 
 本请求先快照源并探测全部活动地址，成功后逐元素提交原子更新。谓词关闭的位置不访问 GM。一个请求的失败不撤回其他执行者已经提交的更新。GM 写入的跨执行者可见性遵守适用的内存顺序与同步规则。
 
+行距、地址重叠和故障处理见 [TSTORE 原子更新约束](TSTORE.md#原子更新的约束)。
+
 ## C++ 接口
 
 本页按下列顺序列出全部重载；实参类型与参数列表共同决定选择。0.60 起原子族与普通 TSTORE 一致，只接收 Local 源。
 
 | 重载 | `src` | `active` |
 | --- | --- | --- |
-| Local | Local RowMajor/M16/M32 | 无此参数 |
-| 谓词形式 | Local M16/M32 | 必填，Local PredicateReadable |
+| Local | Local RowMajor/M4/M8/M16/M32 | 无此参数 |
+| 谓词形式 | Local M4/M8/M16/M32 | 必填，Local PredicateReadable |
 
 ```cpp
 template <GlobalMemoryView G, Readable S>
@@ -72,7 +74,7 @@ void TSTORE_ATOMIC_MAX(G &dst, S &&src, P &&active);
 using namespace pto;
 using V = Tile<Location::Vec, uint32_t, 1, 32, BankDistribution::Contiguous>;
 using G = global_tensor<uint32_t, RowMajor<1, 32>>;
-void example(uint32_t *memory, V &src) {
+[[gnu::always_inline]] inline void example(uint32_t *memory, V &src) {
   G dst(memory);
   TSTORE_ATOMIC_MAX(dst, src);
 }
@@ -88,25 +90,21 @@ using namespace pto;
 using Cube = VecTileM32<uint32_t, 32, 4, BankDistribution::Contiguous>;
 using Pred = PredicateTile<Cube>;
 using GM = global_tensor<uint32_t, RowMajor<32, 4>>;
-void selected_rows(uint32_t *memory, Cube &source, Cube &gate) {
+[[gnu::always_inline]] inline void selected_rows(uint32_t *memory, Cube &source, Pred &active) {
   GM dst(memory);
-  Pred active;
-  TCMPS<CmpMode::NE>(active, gate, uint32_t{0});
   TSTORE_ATOMIC_MAX<false>(dst, source, active);
 }
-void inverted_rows(uint32_t *memory, Cube &source, Cube &gate) {
+[[gnu::always_inline]] inline void inverted_rows(uint32_t *memory, Cube &source, Pred &active) {
   GM dst(memory);
-  Pred active;
-  TCMPS<CmpMode::NE>(active, gate, uint32_t{0});
   TSTORE_ATOMIC_MAX<true>(dst, source, active);
 }
 ```
 
-每个函数独立调用前将可读写且元素对齐的 `memory[128]` 初始化为 5，`source` 全部有效元素为 1。`gate` 在偶数行全 1、奇数行全 0。`selected_rows` 仅偶数行变为 5，奇数行保持 5；`inverted_rows` 反转所选行。载体容量：U32 M32 为 512 B，谓词按 PredicateCell 独立推导。结果按固定规范推导，编译及硬件运行未执行。
+每个函数独立调用前将可读写且元素对齐的 `memory[128]` 初始化为 5，`source` 全部有效元素为 7。`active` 由调用者使用 TCMPS 对 U32 M32 输入逐元素与零比较（NE）得到，偶数行全真、奇数行全假。`selected_rows` 仅偶数行变为 7，奇数行保持 5；`inverted_rows` 反转所选行。U32 M32 单平面占 512 B，四 Bank 合计 2048 B，谓词按 PredicateCell 独立推导。
 
 ### 边界核对
 
-INC 的 limit0 始终写 0，DEC 的 old0 写 limit；同一请求若最后一个活动地址不可写，在首个原子效果前拒绝。
+S32 的旧值为 −1、源为 1 时，结果为 1；同一请求若最后一个活动地址不可写，在首个原子效果前拒绝。
 
 ## 类型、布局与容量
 
@@ -115,14 +113,14 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | 载体 | 约束 |
 | --- | --- |
 | `src` dtype | S32/S64/U32/U64，GM dtype 相同 |
-| Local 源 | RowMajor/M16/M32，b64 使用 RowMajor/M32 |
-| `active` | Local CUBE，布局及有效形状与源匹配 |
+| Local 源 | RowMajor/M4/M8/M16/M32，b64 使用 RowMajor/M32 |
+| `active` | Local CUBE，有效形状与源匹配，谓词和源分别推导 M 布局 |
 
 ## 约束
 
 | 约束的对象 | 条件 |
 | --- | --- |
-| `active` 形式 | 只允许 Local CUBE，布局及有效形状与源匹配；`PredInv` 默认 `false`，为 `true` 时反选 |
+| `active` 形式 | 只允许 Local CUBE，有效形状与源匹配，谓词和源分别推导 M 布局；`PredInv` 默认 `false`，为 `true` 时反选 |
 | 未活动位置 | 固定 Zero=0，不更新 GM，不做 zero-fill |
 | 失败边界 | 同一请求若最后一个活动地址不可写，在首个原子效果前拒绝 |
 

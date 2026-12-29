@@ -22,14 +22,14 @@
 
 | 术语 | 含义 |
 | --- | --- |
-| [Tile](types.md#tile) | 编译器管理的 Tile 值及几何描述。类型 `Tile<Location, Element, Rows, Cols, Layout, ValidRows, ValidCols, ...>` 的前几个模板参数依次是操作数角色、元素类型、物理行数、物理列数、布局、有效行数、有效列数 |
+| [Tile](types.md#tile) | 编译器管理的 Tile 值及几何描述。类型 `Tile<Location, Element, Rows, Cols, Distribution, Layout, ValidRows, ValidCols, ...>` 的前几个模板参数依次是操作数角色、元素类型、物理行数、物理列数、Bank 行分布、布局、有效行数、有效列数 |
 | [元素类型](types.md#tile) | 模板参数 `Element`，即 backing dtype。packed 低精度类型不能按 C++ 的 `sizeof` 推导逻辑元素数 |
 | [物理形状](types.md#形状与容量) | `Rows`、`Cols` 和布局；CUBE 的物理映射按 CELL 和布局推导。物理形状确定元素位置和所需存储 |
-| [有效形状](types.md#形状与容量) | 静态有效维，或动态轴在对象中保存的值；描述有效矩形。`ValidRows`/`ValidCols` 默认覆盖物理矩形，`DYNAMIC` 表示运行时维度。操作页规定本次计算取哪个操作数的维度 |
+| [有效形状](types.md#形状与容量) | 静态有效维，或动态轴在对象中保存的值；描述有效矩形。`ValidRows`/`ValidCols` 默认取 `Rows`/`Cols`，四 Bank 的总有效行按 `Distribution` 分配，`DYNAMIC` 表示运行时维度。操作页规定本次计算取哪个操作数的维度 |
 | [分配容量](types.md#形状与容量) | 根据元素类型、布局及物理形状选择可编码的容量，确定 Tile 占用的存储字节数。库根据 dtype、布局和物理形状计算所需存储，向上选择至少 128 B 的最小可用容量；容量按二次幂选择 |
 | [padding](types.md#单位padding-与掩码) | 有效区域外的物理元素。输出 padding 不属于数学结果。默认 Null padding 未定义；输入 padding 除非该操作明确允许，否则不可消费 |
-| [布局](types.md#tile) | 模板参数 `Layout` 与 `SubLayout` 共同描述存储。`Layout` 可取 RowMajor、ColMajor 或 CubeM16/CubeM32/CubeN8，操作逐项限制。CUBE 执行矩阵乘 |
-| [Bank 行分布](types.md#local-tile-的-bank-行分布) | 模板参数 `Distribution`，取 `BankDistribution::Contiguous` 或 `BankDistribution::Split`；视图、TileArray 和临时 Tile 从父 Tile 提取分布 |
+| [布局](types.md#tile) | 模板参数 `Layout` 与 `SubLayout` 共同描述存储。`Layout` 可取 RowMajor、ColMajor 或 CubeM4/CubeM8/CubeM16/CubeM32，操作逐项限制。CUBE 执行矩阵乘 |
+| [Bank 行分布](types.md#local-tile-的-bank-行分布) | 模板参数 `Distribution`，取 `BankDistribution::Contiguous` 或 `BankDistribution::Split`；分片视图和临时 Tile 从父 Tile 提取分布 |
 | [Contiguous](types.md#local-tile-的-bank-行分布) | 连续分布：行按每 Bank 行块连续填充 |
 | [Split](types.md#local-tile-的-bank-行分布) | 将有效行按 Bank 均分；只对支持该分布的 Local 创建路径开放 |
 | [操作数角色](types.md#常用-cube-别名) | 模板参数 `Loc`，取值为 Vec、Left、Right、Acc、Bias 等操作数角色。矩阵乘的 Local 输入分别用 Left 和 Right 角色指定存储布局 |

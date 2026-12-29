@@ -6,19 +6,39 @@
 
 ## TCVT 类型配对
 
-普通类型集合为 FP64、FP32、TF32、HF32、FP16、BF16、HiF8、E4M3、E5M2、E3M2、E2M3，以及 S8/S16/S32/S64、U8/U16/U32/U64、S4/U4。集合内源与目标可独立选择，并满足 [TCVT 形状和布局](compare-convert-rules.md#tcvt)。S4/U4 按逻辑4位元素转换。下表列出其余类型的完整配对规则。
+下表逐行列出 0.60 TCVT 的 98 组有向类型配对。同一行中任一源类型均可转换到该行列出的任一目标类型。第三列给出内部转换规则允许的舍入模式；库的双操作数接口和指令编码见 [TCVT](isa/TCVT.md)。
 
-| 特殊类型 | 合法另一侧 | 限制 |
+| 源类型 | 目标类型 | 内部舍入模式 |
 | --- | --- | --- |
-| UE8M0 | FP16/BF16/FP32 | 双向 |
-| E6M2 | FP16/BF16 | 双向，仅 RNE/RNA |
-| RCPE6M2 | FP16/BF16 | 仅作源，仅 RNE/RNA |
-| E2M1/E1M2 | FP16/BF16/FP32 | 恰好一侧为 packed |
-| HiF4 | 无 | TCVT 排除此类型 |
+| FP32 | FP16、BF16 | RNE、RNA、RTM、RTP、RTZ、RTO、RSR |
+| FP16、BF16 | FP32、E6M2 | RNE |
+| FP16 | BF16、FP16、S4、U8、S8、S16、U32、S32 | RNE、RNA、RTM、RTP、RTZ |
+| BF16 | FP16、BF16、S4、U8、S8、S16、U32、S32 | RNE、RNA、RTM、RTP、RTZ |
+| FP32、FP16、BF16 | HiF8 | RNA、RHY |
+| HiF8 | FP32、FP16、BF16 | RNE |
+| FP32、FP16、BF16 | UE8M0 | RTM、RTP |
+| UE8M0 | FP32、BF16 | RNE |
+| UE8M0 | FP16 | RNE、RNA、RTM、RTP、RTZ |
+| FP32 | FP32、S16、U32、S32、U64、S64 | RNE、RNA、RTM、RTP、RTZ |
+| FP32 | E4M3、E5M2 | RNE、RNA、RTM、RTP、RTZ、RSR |
+| FP16、BF16 | E4M3、E5M2、E2M1 | RNE、RNA、RTM、RTP、RTZ、RSR |
+| E4M3、E5M2、E1M2、E2M1、RCPE6M2、E6M2 | FP16、BF16 | RNE |
+| FP16、BF16 | E1M2 | RNE、RNA、RTM、RTP、RTZ、RHY |
+| U8 | FP16、BF16、U16、U32 | RNE |
+| S8 | FP16、BF16、S16、S32 | RNE |
+| S4 | FP16、BF16、S16 | RNE |
+| S16 | FP32、S4、U8、U32、S32 | RNE |
+| S16 | FP16、BF16 | RNE、RNA、RTM、RTP、RTZ |
+| U32、S32 | FP16、BF16、FP32 | RNE、RNA、RTM、RTP、RTZ |
+| S64、U64 | FP32 | RNE、RNA、RTM、RTP、RTZ |
+| U16 | U8、U32 | RNE |
+| U32 | U8、U16、S16 | RNE |
+| S32 | U8、U16、S16、S64 | RNE |
+| S64 | S32 | RNE |
 
 配对依据：[HardwareTCVTTypePairSupported](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/numeric/e8m0-conversion.asl)、[TCVT 类型与布局合同](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/elementwise-tile-tile/format-conversion/TCVT.asl)。数值按源格式解码、目标格式舍入和编码；HiF8 的数值 1 编码为 `0x08`，FP32 的数值 1 编码为 `0x3f800000`。
 
-舍入模式编码、默认值及同类型 round-integral 行为见 [TCVT 参数与操作数角色](isa/TCVT.md#参数)。
+舍入模式编码、默认值及同类型 round-integral 行为见 [TCVT 舍入规则](isa/TCVT.md#数学语义)。
 
 公共 TCVT 使用 Sat=0，通过 RMode 选择舍入。整数转整数溢出时保留目标位宽的低位；无效浮点转整数返回目标类型的 indefinite 值并记录 NV：有符号类型为最小值，无符号类型为最大值。例如 NaN→S32 返回 `0x80000000`，NaN→U32 返回 `0xffffffff`。浮点输出的溢出遵守目标格式规则。
 
@@ -36,7 +56,7 @@ CScale 与上述两者不同：U8 code 直接表示 C 乘 `2^-code`，见 [Optio
 
 TCVT 发布时汇总各有效元素的 NV/DZ/OF/UF/NX 状态；padding 与无效 mask 元素不等于数学输入。转换的零/NaN/无穷处理须按具体格式解释，不按 backing uint8_t 的整数含义解释。
 
-TEXP/TLOG/TRECIP/TSQRT/TRSQRT 的近似精度、NaN 传播、浮点规约次序和融合细节依赖其规范与 numeric profile。接口文档中的 exp/sum 等公式描述数学意图，不承诺逐位 libm 等价。若算法需要误差或逐位保证，应固定目标 profile 并使用该 profile 的数值约束；本次未运行数值测试。
+TEX2/TLG2/TRECIP/TSQRT/TRSQRT 的近似精度、NaN 传播、浮点规约次序和融合细节依赖其规范与 numeric profile。接口文档中的 exp2/sum 等公式描述数学意图，不承诺逐位 libm 等价。若算法需要误差或逐位保证，应固定目标 profile 并使用该 profile 的数值约束。
 
 ## 固定版本规范
 
@@ -48,7 +68,7 @@ TEXP/TLOG/TRECIP/TSQRT/TRSQRT 的近似精度、NaN 传播、浮点规约次序�
 
 下列定义以本页固定 PTO 提交为准。逐元素及标量操作采用相同的元素函数；广播仅改变源坐标。计算使用所选操作 dtype；整数加减乘按该位宽取模，逻辑运算保留低位且不产生数值状态。浮点加减乘除由 `TileProfileBinaryWithFlags` 调用 `ScalarFPBinaryProfile`，默认控制使用 RNE。浮点 REM 采用 `ReferenceTileFloatingModulo`。MIN/MAX 通过 `TileFloatingMinMaxValue` 使用 `HardwareNumericFloatingMinMax` 的 NaN、符号零和 invalid 选择规则。
 
-这些函数同时定义结果与状态位，具体 profile 的编码规则构成本接口的逐位数值依据。低精度计算逐元素使用其操作 dtype，不隐式提升为 FP32；TEXPDIF 的显式混合精度配对单独规定。
+这些函数同时定义结果与状态位，具体 profile 的编码规则构成本接口的逐位数值依据。低精度计算逐元素使用其操作 dtype，不隐式提升为 FP32；TEX2DIF 的显式混合精度配对单独规定。
 
 依据：[TileProfileBinaryWithFlags、TileIntegerDivRemValue、TileSignedModulo](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/execution/elementwise.asl)；[TileFloatingMinMaxValue](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/execution/minmax.asl).
 
@@ -56,8 +76,8 @@ TEXP/TLOG/TRECIP/TSQRT/TRSQRT 的近似精度、NaN 传播、浮点规约次序�
 
 | 操作 | 已定义的特殊输入结果 |
 | --- | --- |
-| TEXP | ±0→+1，+∞→+∞，−∞→+0；NaN→quiet NaN，signaling NaN记录invalid |
-| TLOG | +1→+0，±0→−∞并记录divide-by-zero；负非零→quiet NaN并记录invalid；signaling NaN记录invalid |
+| TEX2 | ±0→+1，+∞→+∞，−∞→+0；NaN→quiet NaN，signaling NaN记录invalid |
+| TLG2 | +1→+0，±0→−∞并记录divide-by-zero；负非零→quiet NaN并记录invalid；signaling NaN记录invalid |
 | TRECIP | ±0→同号∞并记录divide-by-zero，±∞→同号0；NaN→quiet NaN，signaling NaN记录invalid |
 | TSQRT | 保留±0和+∞；负非零→quiet NaN并记录invalid；signaling NaN记录invalid |
 | TRSQRT | ±0→同号∞并记录divide-by-zero，+∞→+0；负非零→quiet NaN并记录invalid |

@@ -59,15 +59,17 @@ void example(V &dst, V &a, V &b) {
 
 ### 边界核对
 
-0x0202将0x44332211和0x88776655组为0x66552211；0x0302非法。 此为固定规范推导；编译及硬件运行未执行。
+0x0202将0x44332211和0x88776655组为0x66552211；0x0302非法。
 
 ## 类型、布局与容量
+
+本页列出库的无符号目标重载。[TPACK 的指令合同](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/layout-and-rearrangement/layout/TPACK.asl#L1-L10)按 8、16、32、64 位原始载体解释目标，64 位载体使用 M32。
 
 Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用 CUBE 别名、`SharedTile` 与 `global_tensor` 视图）见[公共类型与单位](../types.md)。
 
 | 源 backing | 目标 dtype | 布局 |
 | --- | --- | --- |
-| 非 packed 8/16/32 位；M32 另支持 64 位 | U8/U16/U32；M32 另支持 U64 | [两源使用 Local Numeric CUBE_M16/M32](../layout-rules.md#tpack)，目标与源布局和有效行数相同 |
+| 非 packed 8/16/32 位；M32 另支持 64 位 | U8/U16/U32；M32 另支持 U64 | [两源使用 Local Numeric CUBE_M4/M8/M16/M32](../layout-rules.md#tpack)，目标与源布局和有效行数相同 |
 
 - 两源的布局、有效行数和每行 raw-word 数相同。每个 word 仅选取各自低 W0/W1 字节；选中字节必须在对应源的逻辑有效字节范围内，且其包含元素已定义。
 - 每个源 raw word 生成一个 32 位完整结果 word，目标有效列数为 `raw_words * 4 / sizeof(element_type_t<D>)`。U64 将相邻低/高 word 合成一个元素，要求每行 raw-word 数为偶数。

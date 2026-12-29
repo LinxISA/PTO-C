@@ -40,7 +40,7 @@ void TFMA(D &&dst, A &&src0, B &&src1, C &&src2);
 | `B` | `src1` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 | `C` | `src2` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 
-D/A/B/C 独立推导输出及三个输入的计算视图；dst 为 out，src0/1/2 为 in，无默认参数。四者物理形状、有效形状、dtype 和所选布局相同。
+D/A/B/C 独立推导输出及三个输入的计算视图；dst 为 out，src0/1/2 为 in，无默认参数。四者有效形状与 dtype 相同，物理形状与 M 布局独立推导。
 
 ### 参数
 
@@ -70,7 +70,7 @@ void example(V &dst, V &src0, V &src1, V &src2) {
 
 ### 边界核对
 
-U64 输入 UINT64_MAX、1、1，结果为 0；U32 不在本操作类型集合。 这些结果由固定规范推导；编译和硬件运行未执行。
+U64 输入 UINT64_MAX、1、1，结果为 0；U32 不在本操作类型集合。
 
 ## 类型、布局与容量
 
@@ -78,11 +78,10 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| S/U 16、32、64、FP16、BF16、FP32（实现待验证） | 普通 RowMajor 或持久 Local CUBE_M32，四个操作数必须一致 |
-| S/U 16、32、FP16、BF16、FP32（实现待验证） | Local CUBE_M16，四个操作数必须一致 |
+| S/U 16、32、64、FP16、BF16、FP32 | Local RowMajor 或 CUBE_M4/M8/M16/M32，64 位使用 M32，四个视图分别推导布局 |
 
-- [M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
-- 四者物理形状、有效形状、dtype 和所选布局相同。
+- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
+- 四者有效形状与 dtype 相同，物理形状与 M 布局独立推导。
 - M32 的 S64/U64 使用每逻辑列两个 CELL 的映射。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 

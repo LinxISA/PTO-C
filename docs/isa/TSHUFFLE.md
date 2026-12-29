@@ -10,7 +10,7 @@
 
 ## 数学语义
 
-lane 为当前行在 M16/M32 CELL 中的行号，segment_base 为该 lane 所在分段的起始行号，local_lane=lane−segment_base。
+lane 为当前行在 M4/M8/M16/M32 CELL 中的行号，segment_base 为该 lane 所在分段的起始行号，local_lane=lane−segment_base。
 
 在每个 segment 内，UP 读取 lane−b，DOWN 读取 lane+b，BFLY 读取 segment_base+(local_lane XOR b)，IDX 读取 segment_base+(b mod width)。越出 segment 或源有效行时，SELF 读取自己的行，ZERO 写零。列/word 位置不变。
 
@@ -21,7 +21,7 @@ controls 的每个 U32 元素低 5 bit 为 b，高位忽略。
 | 标量 control 位 | 含义 |
 | --- | --- |
 | [7:0] | mode：0 UP，1 DOWN，2 BFLY，3 IDX |
-| [15:8] | segment code：0..4 对应宽度 2、4、8、16、32；M16 不允许 32 |
+| [15:8] | segment code：0..4 对应宽度 2、4、8、16、32；分段宽度须小于等于 M |
 | [23:16] | boundary：0 SELF，1 ZERO |
 | [63:32] | 必须为 0；[31:24] 不参与字段选择 |
 
@@ -51,7 +51,7 @@ void TSHUFFLE(D &&dst, S &&src, C &&controls, uint64_t control);
 | `controls` | in | 逐 word 控制输入 | 必填 |
 | `control` | in | 控制字；字段见本节 | 必填 |
 
-D/S 为同 dtype、几何和布局的 Local CUBE_M16/M32 数值视图。C 为同布局、同有效行数、同 CELL 数的 U32 控制视图，每个有效源行的 32-bit word 对应一个控制元素。目标与两个输入分别使用独立存储；实际读取的源元素及控制 word 须已定义。
+D/S 为同 dtype、几何和布局的 Local CUBE_M4/M8/M16/M32 数值视图。C 为同布局、同有效行数、同 CELL 数的 U32 控制视图，每个有效源行的 32-bit word 对应一个控制元素。目标与两个输入分别使用独立存储；实际读取的源元素及控制 word 须已定义。
 
 维度选择、计算区域校验及输出元数据遵守[公共有效维度规则](../types.md#有效维度与输出元数据)。
 
@@ -72,15 +72,17 @@ void example(V &dst, V &src, V &controls) {
 
 ### 边界核对
 
-control0x0302为M16宽16 BFLY SELF，b=1交换相邻行；UP在lane0、b1、ZERO输出零。 此为固定规范推导；编译及硬件运行未执行。
+control0x0302为M16宽16 BFLY SELF，b=1交换相邻行；UP在lane0、b1、ZERO输出零。
 
 ## 类型、布局与容量
+
+数值数据按 [TileCarrierOnlyDataTypeSupported](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/dtype-layout.asl) 选择 8、16、32 或 64 位载体。64 位 Local 载体使用 M32。
 
 Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用 CUBE 别名、`SharedTile` 与 `global_tensor` 视图）见[公共类型与单位](../types.md)。
 
 | 载体 | 数据域 | 布局 |
 | --- | --- | --- |
-| 数值源与目标 | 该布局已分配的 4/8/16/32 位数值类型，M32 另含 FP64/S64/U64；packed 元素按 raw 字节/word 参与，目标 dtype 保持 | [CUBE_M16/M32](../layout-rules.md#tshuffle)；FP64/S64/U64 使用 M32 双 CELL 映射，M16 接受其合法的非 64 位数值载体 |
+| 数值源与目标 | 已分配的 8/16/32 位数值类型，M32 另含 FP64/S64/U64；按原始位搬运，目标 dtype 保持 | [CUBE_M4/M8/M16/M32](../layout-rules.md#tshuffle)；FP64/S64/U64 使用 M32 双 CELL 映射，M4、M8、M16 使用 8/16/32 位载体 |
 | controls | U32 控制视图 | 同布局、同有效行数、同 CELL 数；每个有效源行的 32-bit word 对应一个控制元素 |
 
 - 64 位形式的 controls 有效列数为 src 有效列数的两倍。
@@ -91,7 +93,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 约束的对象 | 条件 |
 | --- | --- |
-| `control` | mode/segment/boundary 合法；[63:32] 必须为 0；M16 不允许 segment 宽度 32 |
+| `control` | mode/segment/boundary 合法；[63:32] 必须为 0；segment 宽度须小于等于 M |
 | `controls` | 每个元素低 5 bit 为 b，高位忽略；实际读取的控制 word 须已定义 |
 | alias | 目标与两个输入分别使用独立存储 |
 | 发布 | 非法 mode、segment、boundary 和目标 alias 由目标合法性检查拒绝 |

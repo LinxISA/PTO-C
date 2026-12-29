@@ -70,7 +70,7 @@ void example(D &dst, D &src0, B &src1) {
 
 ### 边界核对
 
-FP16 M16 使用 BroadcastByteOffset=2 选择第1列；偏移1违反元素对齐，应诊断。 这些结果由固定规范推导；编译和硬件运行未执行。
+FP16 M16 使用 BroadcastByteOffset=2 选择第1列；偏移1违反元素对齐，应诊断。
 
 ## 类型、布局与容量
 
@@ -78,9 +78,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| S/U 16、32、64、FP16、BF16、FP32 | Local 源目标布局必须一致；RowMajor 及受支持的 CUBE_M 布局使用相应广播视图 |
+| S/U 16、32、64、FP16、BF16、FP32 | 各 Local 操作数独立推导 M4/M8/M16/M32 布局、物理列和容量，广播关系按有效形状确定 |
 
-- [RowMajor 只允许偏移 0，slot=0；CUBE_M16/M32 的偏移编码范围为 0..7](../broadcast-rules.md#广播偏移)。令 E 为操作 dtype 的元素字节数，要求偏移是 E 的倍数，slot=offset/E，小于广播源有效列数及该类型每 CELL 的逻辑列数。M16 偏移必须小于 8；M32 非 b64 必须小于 4，b64 M32 使用双 CELL 的 8 字节组，且只允许偏移 0。M16 不支持 b64。
+- [广播偏移](../broadcast-rules.md#广播偏移)以字节计，范围为 0..7，须满足元素对齐和广播源的 CELL 范围。
 - 不接受 Shared handle 代替 Local 数学输入。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 

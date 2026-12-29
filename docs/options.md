@@ -22,7 +22,7 @@ template <is_local_tile_v T> constexpr auto s8(T &parameter);
 }
 ```
 
-keep_acc 保留 FP32/S32/U32 accumulator；f16/bf16 要求 FP32 accumulator 并分别产生 FP16/BF16。convert 只接受 None/F322F16/F322BF16。scalar/vector 只接受对应参数类别的 mode；s8 是 QF322S8Pre/VQF322S8Pre 快捷入口。不能仅凭 D 类型选择 mode，必须同时匹配 A/B 派生的 accumulator 类。
+keep_acc 保留 FP32/S32 accumulator；f16/bf16 要求 FP32 accumulator 并分别产生 FP16/BF16。convert 只接受 None/F322F16/F322BF16。scalar/vector 只接受对应参数类别的 mode；s8 是 QF322S8Pre/VQF322S8Pre 快捷入口。不能仅凭 D 类型选择 mode，必须同时匹配 A/B 派生的 accumulator 类。
 
 ## 链式方法
 
@@ -50,7 +50,7 @@ constexpr auto acc_hint() const;
 | --- | --- |
 | relu | 不需要 operand；启用 ReLU |
 | lrelu | in，低 19 位 FP19 slope，高位零 |
-| prelu | in，Local U64 CUBE_N8，有效 1×N，每项低 19 位 FP19 slope，高位零 |
+| prelu | in，Local U64 CUBE_M32，有效 1×N，每项低 19 位 FP19 slope，高位零 |
 | row_max(output) | out，fresh reduction，有效 M×1 |
 | row_max(input,output) | in/out 分离，将已有 row maximum 纳入结果，均为 M×1 |
 | group_max<GroupN> | out，M×ceil(N/GroupN)；GroupN 为 8/16/32/48/64/80/96/112/128 |
@@ -63,7 +63,7 @@ constexpr auto acc_hint() const;
 
 CScale 的精确公式为 `scaled_C[r,n] = C[r,n] * 2^(-scale[r,0])`。U8 0 表示不缩放，1 表示乘 1/2，255 表示乘 2^-255（浮点舍入/下溢仍适用）。它是输入变换，raw_acc 允许合法 CScale。keep_acc 不自动开启 raw_acc 或 acc_hint。
 
-RowMax/GroupMax 基于最终编码后的 D，输入/输出 dtype 必须等于 D，且 D 只允许 FP32/FP16/BF16。RowMax carrier 使用与 primary 相同的 M16/M32 布局及输出 dtype，有效形状 M×1；物理列数和 CELL 容量按该 dtype 的合法 CUBE 几何推导。辅助输出也须满足最小 CELL 容量，不可只按有效元素字节数分配。禁止与数学输入或 D 非法 alias。
+RowMax/GroupMax 基于最终编码后的 D，输入/输出 dtype 必须等于 D，且 D 只允许 FP32/FP16/BF16。RowMax carrier 使用与 primary 相同的 M 布局及输出 dtype，有效形状 M×1；物理列数和 CELL 容量按该 dtype 的合法 CUBE 几何推导。辅助输出也须满足最小 CELL 容量，不可只按有效元素字节数分配。禁止与数学输入或 D 非法 alias。
 
 ## PreQuantMode 枚举
 
@@ -85,11 +85,11 @@ RowMax/GroupMax 基于最终编码后的 D，输入/输出 dtype 必须等于 D�
 | 34 / 36 | QF322BF16Pre / VQF322BF16Pre | scalar / vector |
 | 35 / 39 | QS322BF16Pre / VQS322BF16Pre | scalar / vector |
 
-REQ/DEQ/SHIFT 和 QS322 类接受 S32 accumulator；QF322 类接受 FP32。U32 只支持 None。未列编码保留。输出分别为名称所示 S4/S8/S16/FP16/BF16/FP8/HiF8/FP32；FP8 模式的目标为 E4M3。
+REQ/DEQ/SHIFT 和 QS322 类接受 S32 accumulator；QF322 类接受 FP32。未列编码保留。输出分别为名称所示 S4/S8/S16/FP16/BF16/FP8/HiF8/FP32；FP8 模式的目标为 E4M3。
 
 ## Descriptor 与 vector 参数
 
-scalar descriptor 是 uint64_t；vector 参数是 Local U64 CUBE_N8 Tile，有效 1×N，物理基本 CELL 为 K2×N8，每项使用相同编码。所有未使用位必须为零。
+scalar descriptor 是 uint64_t；vector 参数是 Local U64 CUBE_M32 Tile，有效 1×N，每个物理列占两个 128 B CELL，每项使用相同编码。所有未使用位必须为零。
 
 | 模式 | 有效位域 |
 | --- | --- |
@@ -119,7 +119,7 @@ constexpr uint64_t s8_descriptor(uint32_t encoded_fp19, int16_t offset) {
 
 | 模式 | accumulator → 输出 | 中间计算 |
 | --- | --- | --- |
-| None | FP32/S32/U32 → 原类型 | 保留累加结果；启用激活时按激活路径计算 |
+| None | FP32/S32 → 原类型 | 保留累加结果；启用激活时按激活路径计算 |
 | F322F16 / F322BF16 | FP32 → FP16/BF16 | 按目标格式舍入 |
 | REQS8 / QF322S8（含 vector） | S32 / FP32 → S8 | `S9_sat(round(y)) + signed9(offset)`，再编码 S8 |
 | QF322S4（含 vector） | FP32 → S4 | `S5_sat(round(y)) + signed5(offset)`，再编码 packed S4 |
@@ -130,7 +130,7 @@ constexpr uint64_t s8_descriptor(uint32_t encoded_fp19, int16_t offset) {
 
 本库现有 Options 声明采用 B.DATR 默认 RMode=NONE、Sat=0。固定浮点模式 1/16/26/32/33/34/36/37 使用 RNE；HiF8 模式 25/28 使用 RHB；其他可配置模式的默认 numeric control 使用 RNE。中间 S5/S9/S17 饱和始终执行，最终整数编码在 Sat=0 下保留目标低位。SHIFT 固定执行 S16 饱和。默认舍入依据 [ResolveTileNumericExecutionControl](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/block/model/dispatch/numeric-control.asl)。特殊值、浮点溢出与状态位按下列固定函数定义。
 
-例如 `fixp::s8((uint64_t{128 << 10} << 13) | (uint64_t{3} << 37))` 表示 scale=2、offset=3。x=10 时 y=20，中间 S9 为20，结果 S8 为23；x=200 时 y=400，中间饱和为255，加3后为258，默认最终 S8 编码为低8位 `0x02`。两个输入均为整数精确值，因此不依赖平局舍入。示例为规范推导，未编译运行。
+例如 `fixp::s8((uint64_t{128 << 10} << 13) | (uint64_t{3} << 37))` 表示 scale=2、offset=3。x=10 时 y=20，中间 S9 为20，结果 S8 为23；x=200 时 y=400，中间饱和为255，加3后为258，默认最终 S8 编码为低8位 `0x02`。两个输入均为整数精确值，因此不依赖平局舍入。
 
 数值来源：[MatrixSelectedMultiplier、MatrixPostQuantBaseWithFlags](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/execution/matrix-postprocess.asl)、[MatrixQuantizedAffine、MatrixShiftS32ToS16](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/execution/matrix-quantization.asl)、[B.FPATR 模式与舍入控制](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/block/attributes/B.FPATR.asl)。辅助载体依据 [matrix-postprocess 合法性](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/matrix-postprocess.asl)。
 
@@ -160,24 +160,24 @@ auto final = fixp::f16().relu();
 using namespace pto;
 namespace options_reductions {
 using A = CubeTileM16<float, 16, 16, BankDistribution::Contiguous>;
-using B = CubeTileN8<float, 16, 16, BankDistribution::Contiguous>;
+using B = CubeMatrixB<float, 16, 16, BankDistribution::Contiguous>;
 using F16 = CubeAccumulatorM16<__half, 16, 16, BankDistribution::Contiguous>;
 using HalfRow = VecTileM16<__half, 16, 4, BankDistribution::Contiguous, 16, 1>;
 using HalfGroups = VecTileM16<__half, 16, 4, BankDistribution::Contiguous, 16, 2>;
 using F32 = CubeAccumulatorM16<float, 16, 16, BankDistribution::Contiguous>;
 using FloatRow = VecTileM16<float, 16, 2, BankDistribution::Contiguous, 16, 1>;
 using FloatGroups = VecTileM16<float, 16, 2, BankDistribution::Contiguous>;
-void fresh(F16 &dst, HalfRow &row, HalfGroups &groups, A &a, B &b) {
+[[gnu::always_inline]] inline void fresh(F16 &dst, HalfRow &row, HalfGroups &groups, A &a, B &b) {
   auto options = fixp::f16().relu().row_max(row).group_max<8>(groups).max_abs();
   TMATMUL(dst, a, b, options);
 }
-void merge(F32 &dst, FloatRow &previous, FloatRow &row,
+[[gnu::always_inline]] inline void merge(F32 &dst, FloatRow &previous, FloatRow &row,
            FloatGroups &groups, A &a, B &b) {
   auto options = fixp::keep_acc().row_max(previous, row)
                                 .group_max<8>(groups).max_abs();
   TMATMUL(dst, a, b, options);
 }
-void compile_time_attr(F16 &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void compile_time_attr(F16 &dst, A &a, B &b) {
   TMATMUL<FixpAttr::f16(FixpReluMode::Relu)>(dst, a, b);
 }
 }
@@ -196,13 +196,13 @@ void compile_time_attr(F16 &dst, A &a, B &b) {
 using namespace pto;
 namespace options_conversion {
 using A = CubeTileM16<__half, 16, 16, BankDistribution::Contiguous>;
-using B = CubeTileN8<__half, 16, 8, BankDistribution::Contiguous>;
+using B = CubeMatrixB<__half, 16, 8, BankDistribution::Contiguous>;
 using F32 = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous>;
 using BF16 = CubeAccumulatorM16<__bf16, 16, 8, BankDistribution::Contiguous>;
-void preserve(F32 &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void preserve(F32 &dst, A &a, B &b) {
   TMATMUL(dst, a, b, fixp::convert());
 }
-void to_bf16(BF16 &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void to_bf16(BF16 &dst, A &a, B &b) {
   TMATMUL(dst, a, b, fixp::bf16());
 }
 }
@@ -217,29 +217,29 @@ A/B有效元素全部为1时，两种结果均为精确的16；F32容量512B，B
 using namespace pto;
 namespace options_quantization {
 using A = CubeTileM16<float, 16, 16, BankDistribution::Contiguous>;
-using B = CubeTileN8<float, 16, 8, BankDistribution::Contiguous>;
+using B = CubeMatrixB<float, 16, 8, BankDistribution::Contiguous>;
 using S8 = CubeAccumulatorM16<int8_t, 16, 8, BankDistribution::Contiguous>;
-using Params = CubeTileN8<uint64_t, 2, 8, BankDistribution::Contiguous, 1, 8>;
+using Params = VecTileM32<uint64_t, 32, 8, BankDistribution::Contiguous, 1, 8>;
 constexpr uint64_t descriptor = (uint64_t{128 << 10} << 13) |
                                 (uint64_t{3} << 37);
-void scalar_quant(S8 &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void scalar_quant(S8 &dst, A &a, B &b) {
   auto options = fixp::scalar<FixpPreQuantMode::QF322S8Pre>(descriptor);
   TMATMUL(dst, a, b, options);
 }
-void vector_quant(S8 &dst, A &a, B &b, Params &parameter) {
+[[gnu::always_inline]] inline void vector_quant(S8 &dst, A &a, B &b, Params &parameter) {
   auto options = fixp::vector<FixpPreQuantMode::VQF322S8Pre>(parameter);
   TMATMUL(dst, a, b, options);
 }
-void short_scalar(S8 &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void short_scalar(S8 &dst, A &a, B &b) {
   TMATMUL(dst, a, b, fixp::s8(descriptor));
 }
-void short_vector(S8 &dst, A &a, B &b, Params &parameter) {
+[[gnu::always_inline]] inline void short_vector(S8 &dst, A &a, B &b, Params &parameter) {
   TMATMUL(dst, a, b, fixp::s8(parameter));
 }
 }
 ```
 
-A/B全部为1时acc=16。descriptor的scale=2、offset=3；parameter的8个有效U64元素均存该descriptor。四个函数均得到S8的35。Params物理2×8=128B，有效1×8；S8输出16×8=128B。量化参数由调用者按U64载体准备，保留位为零。
+A/B全部为1时acc=16。descriptor的scale=2、offset=3；parameter的8个有效U64元素均存该descriptor。四个函数均得到S8的35。Params 物理 32×8=2048 B，有效1×8；S8输出16×8=128B。量化参数由调用者按U64载体准备，保留位为零。
 
 ### LReLU 与 PReLU
 
@@ -248,19 +248,19 @@ A/B全部为1时acc=16。descriptor的scale=2、offset=3；parameter的8个有�
 using namespace pto;
 namespace options_slopes {
 using A = CubeTileM16<float, 16, 16, BankDistribution::Contiguous>;
-using B = CubeTileN8<float, 16, 8, BankDistribution::Contiguous>;
+using B = CubeMatrixB<float, 16, 8, BankDistribution::Contiguous>;
 using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous>;
-using Slopes = CubeTileN8<uint64_t, 2, 8, BankDistribution::Contiguous, 1, 8>;
-void scalar_slope(D &dst, A &a, B &b) {
+using Slopes = VecTileM32<uint64_t, 32, 8, BankDistribution::Contiguous, 1, 8>;
+[[gnu::always_inline]] inline void scalar_slope(D &dst, A &a, B &b) {
   TMATMUL(dst, a, b, fixp::keep_acc().lrelu(uint64_t{126 << 10}));
 }
-void vector_slope(D &dst, A &a, B &b, Slopes &slopes) {
+[[gnu::always_inline]] inline void vector_slope(D &dst, A &a, B &b, Slopes &slopes) {
   TMATMUL(dst, a, b, fixp::keep_acc().prelu(slopes));
 }
 }
 ```
 
-A全为−1、B全为1，累加值为−16；FP19的 `126<<10` 表示0.5。slopes的每个有效U64元素低19位存该编码，高位为零。两个函数的D均为−8；Slopes使用N8的128B参数载体。
+A全为−1、B全为1，累加值为−16；FP19的 `126<<10` 表示0.5。slopes的每个有效U64元素低19位存该编码，高位为零。两个函数的D均为−8；Slopes 使用 M32，物理 32×8=2048 B，有效 1×8。
 
 ### CScale、raw_acc 与 acc_hint 的两步累加
 
@@ -269,11 +269,11 @@ A全为−1、B全为1，累加值为−16；FP19的 `126<<10` 表示0.5。slope
 using namespace pto;
 namespace options_acc_chain {
 using A = CubeTileM16<__half, 16, 16, BankDistribution::Contiguous>;
-using B = CubeTileN8<__half, 16, 8, BankDistribution::Contiguous>;
+using B = CubeMatrixB<__half, 16, 8, BankDistribution::Contiguous>;
 using Acc = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous>;
 using Result = CubeAccumulatorM16<__half, 16, 8, BankDistribution::Contiguous>;
 using CScale = VecTileM32<uint8_t, 32, 4, BankDistribution::Contiguous, 16, 1>;
-void two_steps(Result &dst, Acc &initial, CScale &scale,
+[[gnu::always_inline]] inline void two_steps(Result &dst, Acc &initial, CScale &scale,
                A &a0, B &b0, A &a1, B &b1) {
   Acc partial;
   auto first = fixp::keep_acc().cscale_enable().cscale(scale)
@@ -293,7 +293,7 @@ initial全为8，scale有效16×1全部为U8的1，两组A/B全部为1。第一�
 #include <common/pto_tileop.hpp>
 using namespace pto;
 namespace options_shared_transpose {
-using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, DYNAMIC, 8>;
+using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, 20, 8>;
 using A = SharedTile<SharedMatrixLeft<__half, 64, 32, BankDistribution::Contiguous, 35, 20>>;
 using B = SharedTile<SharedMatrixRight<__half, 64, 8, BankDistribution::Contiguous, 35, 8>>;
 using MXA = SharedTile<SharedMatrixLeft<__fp8_e4m3, 64, 32, BankDistribution::Contiguous, 35, 20>>;
@@ -302,11 +302,11 @@ using SA = SharedTile<Tile<Location::Vec, __fp8_e8m0, 32, 4, BankDistribution::C
                            BLayout::RowMajor, 20, 2>>;
 using SB = SharedTile<Tile<Location::Vec, __fp8_e8m0, 8, 16, BankDistribution::Contiguous,
                            BLayout::RowMajor, 8, 2>>;
-void ordinary(D &dst, A &a, B &b) {
+[[gnu::always_inline]] inline void ordinary(D &dst, A &a, B &b) {
   auto options = fixp::keep_acc().transpose_a().transpose_b();
   TMATMUL(dst, a, b, options);
 }
-void scaled(D &dst, MXA &a, SA &sa, MXB &b, SB &sb) {
+[[gnu::always_inline]] inline void scaled(D &dst, MXA &a, SA &sa, MXB &b, SB &sb) {
   auto options = fixp::keep_acc().transpose_a<true>().transpose_b<true>();
   TMATMUL_MX(dst, a, sa, b, sb, options);
 }
@@ -315,7 +315,7 @@ void scaled(D &dst, MXA &a, SA &sa, MXB &b, SB &sb) {
 
 两侧primary均按转置后的存储轴准备：A有效K×groupM=35×20，B有效K×N=35×8；运算仍为20×35乘35×8。SA有效20×2、SB有效8×2，按未转置的行/N与K组索引。所有Shared输入已经发布；D的20个有效行按Bank分布为16/4/0/0，零行Bank无结果可读。
 
-primary全部为1；scale第0组为 `0x7f`、第1组为 `0x80` 时，ordinary每个有效结果为35，scaled的数学预期为32+3×2×2=44。MX 先缩放各侧输入，再按 K 顺序执行融合乘加。
+primary全部为1；scale第0组为 `0x7f`、第1组为 `0x80` 时，ordinary每个有效结果为35，scaled的数学预期为32+3×2×2=44。MX 在计算乘积前对各侧输入精确缩放。UE8M0 的 0xff 向乘积传播静默 NaN。按 K 递增顺序计算。浮点乘积先按 FP32 RNE 舍入，再与累加值相加并独立按 FP32 RNE 舍入。
 
 这些例子按[矩阵操作数合法性](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/matrix-operands.asl)、[辅助操作数合法性](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/matrix-postprocess.asl)及本页后处理规则逐参数推导。
 

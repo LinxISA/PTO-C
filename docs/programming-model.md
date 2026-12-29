@@ -2,7 +2,11 @@
 ---
 # TileOP 编程模型
 
-本页给出 TileOP 的基本使用模型。
+示例中以 Tile 引用为参数的设备辅助函数使用 `[[gnu::always_inline]]`，使 Tile 值保留在调用者的计算流中。
+
+## 执行上下文与能力
+
+一个物理 TCore 可提供八个独立的 Core。每个 Core 有自己的程序计数器、指令顺序和异常状态。CORE_ID 标识系统中的 Core，THREAD_ID 标识它在物理 TCore 上的 SMT 位置。软件通过 LCFR 和 LCFR_EN 确定可用的指令和几何能力。下文的 Bank 描述一次 Tile 操作内的数据分布，同一个 Core 发出整次操作。[0.60 执行上下文](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/arch/programming-model/core-pe-topology.asl#L13-L28)
 
 ## 单线程计算一块数据
 
@@ -13,9 +17,9 @@
 using namespace pto;
 using AddTile = Tile<Location::Vec, float, 32, 32, BankDistribution::Contiguous, BLayout::RowMajor>;
 using AddGM = global_tensor<float, RowMajor<32, 32>>;
-using AddGMInput = global_tensor<const float, RowMajor<32, 32>>;
+using AddGMInput = global_tensor<float, RowMajor<32, 32>>;
 
-void add32(float *out, const float *left, const float *right) {
+void add32(float *out, float *left, float *right) {
   AddGMInput gx(left), gy(right);
   AddGM gz(out);
   AddTile x, y, z;
@@ -32,7 +36,7 @@ void add32(float *out, const float *left, const float *right) {
 
 ## 把有效行分到多个 Bank
 
-Local Tile 的物理行分属 4 个 Bank。`Tile` 模板的第 5 个参数 `BankDistribution` 描述 Bank 行分布：`Contiguous` 按物理行连续填充，`Split` 将有效行按 Bank 均分。分布参数没有默认值，声明 Tile 类型时必须显式指定。物理 128 行、65 行有效的加载按下表落入各 Bank。
+在四 Bank 配置下，Local Tile 的物理行分属 4 个 Bank。`Tile` 模板的第 5 个参数 `BankDistribution` 描述 Bank 行分布：`Contiguous` 按物理行连续填充，`Split` 将有效行按 Bank 均分。分布参数没有默认值，声明 Tile 类型时必须显式指定。物理 128 行、65 行有效的加载按下表落入各 Bank。
 
 | 分布 | 各 Bank 的有效行数 |
 | --- | --- |
@@ -58,22 +62,29 @@ TSTORE(go, out);
 
 ## 单线程依次提交一个 Shared Tile
 
-下面是设备函数体内的一段 Local→Shared 搬运代码。线程持有一组已初始化的 Local 源 `local`（每个元素类型为 `Shape`），循环四次执行同一个 `TMOV` 提交位置，编号 `part`（0 至 3）既选择源，也给出目标 CELL 偏移。四次提交写入同一轮的同一个 Shared 目标。
+本例将四个已定义的 Local M16 FP32 片段写入同一个 Shared RowMajor 目标。每片为 16×8，容量 512 B，正好占 4 个 CELL。目标为 64×8，共 16 个 CELL。
 
 ```cpp
-using Shape = Tile<Location::Vec, uint64_t, 4, 16, BankDistribution::Contiguous, BLayout::RowMajor, 4, 8>;
-using Row = Tile<Location::Vec, uint64_t, 1, 16, BankDistribution::Contiguous, BLayout::RowMajor, 1, 8>;
+#include <common/pto_tileop.hpp>
+using namespace pto;
+namespace shared_rows {
+using Parent = Tile<Location::Vec, float, 64, 8, BankDistribution::Contiguous, BLayout::RowMajor>;
+using Rows = Tile<Location::Vec, float, 16, 8, BankDistribution::Contiguous, BLayout::RowMajor>;
+using Source = VecTileM16<float, 16, 8, BankDistribution::Contiguous>;
 
-TileWriter<SharedTile<Shape>> writer;
-for (size_t part = 0; part < 4; ++part) {
-  TMOV(writer.single<Row>(part), local[part]);
+[[gnu::always_inline]] inline SharedTile<Parent>
+publish(Source &a, Source &b, Source &c, Source &d) {
+  TileWriter<SharedTile<Parent>> writer;
+  TMOV(writer.first<Rows>(0), a);    // INIT，行 0..15
+  TMOV(writer.middle<Rows>(4), b);   // MIDDLE，行 16..31
+  TMOV(writer.middle<Rows>(8), c);   // MIDDLE，行 32..47
+  TMOV(writer.last<Rows>(12), d);    // LAST，行 48..63
+  return writer.finish();
 }
-auto shared = writer.finish();
+}
 ```
 
-每次提交复制 `local[part]` 第一行的 128 B。一行占 16 个 uint64_t，即一个 128 B CELL，其中前 8 个元素有效。`part` 在这里用作目标 CELL 偏移，因此 `local[2]` 提供的 8 个值落在 Shared 结果第 2 行（从 0 计数）。
-
-四次提交收齐并满足覆盖条件后，这一轮写入的 Shared 结果发布。`finish()` 返回句柄 `shared`，指向这次写入产生的 Shared Tile。此后可以通过 Shared→Local 的 TMOV 读取已发布的结果，得到 Local 副本。具体提交身份、发布时机和源目标形状按传输方向查询。[TMOV](isa/TMOV.md) · [Shared 存储合同](storage-boundaries.md)
+若 a、b、c、d 分别全为 1、2、3、4，发布后第 32 行至第 47 行的每个元素均为 3。偏移以 128 B 的 CELL 为单位。LAST 关闭本轮登记，已登记片段全部完成后硬件发布结果。finish() 交出 Shared 句柄，消费者按发布规则读取。见 [TMOV](isa/TMOV.md) 和 [Shared Writer](storage-boundaries.md#shared-writer)。
 
 ## 用 CUBE 计算矩阵乘
 
@@ -83,10 +94,10 @@ CUBE 执行矩阵乘。对于逻辑形状为 M×K 的 A 和 K×N 的 B，输出 
 #include <common/pto_tileop.hpp>
 using namespace pto;
 using Left  = CubeTileM16<float, 16, 16, BankDistribution::Contiguous>;
-using Right = CubeTileN8<float, 16, 8, BankDistribution::Contiguous>;
+using Right = CubeMatrixB<float, 16, 8, BankDistribution::Contiguous>;
 using Acc   = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous>;
 
-void multiply(Acc &result, Left &a0, Right &b0, Left &a1, Right &b1) {
+[[gnu::always_inline]] inline void multiply(Acc &result, Left &a0, Right &b0, Left &a1, Right &b1) {
     Acc partial;
     TMATMUL(partial, a0, b0, fixp::keep_acc().raw_acc());
     TMATMUL_ACC(result, partial, a1, b1, fixp::keep_acc().acc_hint());
@@ -107,9 +118,9 @@ using namespace pto;
 namespace shared_matmul {
 using A = SharedTile<SharedMatrixLeft<__half, 64, 32, BankDistribution::Contiguous, 64, 32>>;
 using B = SharedTile<SharedMatrixRight<__half, 8, 32, BankDistribution::Contiguous, 8, 32>>;
-using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, DYNAMIC, 8>;
+using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, 64, 8>;
 
-void product(D &d, A &a, B &b) {
+[[gnu::always_inline]] inline void product(D &d, A &a, B &b) {
     TMATMUL(d, a, b, fixp::keep_acc());
 }
 }
@@ -126,9 +137,9 @@ A 的有效形状为 64×32。B 的数学形状为 K×N，在默认转置设置�
 
 每个结果元素累加 32 项乘积。若 A/B 全为 1，D 的 512 个元素均为 32。后续可使用 TSTORE 把 D 写入 C 对应的 GM 区域；D 有效 64×8，按连续行存储共 512 个 float。Shared 输入由前序加载或单线程搬运发布，发布和就绪条件须在消费时满足，见 [Shared 存储合同](storage-boundaries.md)。
 
-尾部 M=20 时，使用动态有效行数的输出类型，A 按 Contiguous 放置时 D 的 20 个有效行按 Bank 依次为 16、4、0、0。零行 Bank 没有可读的有效元素。完整类型及 Local A/Shared B 的显式 groupM 重载见 [TMATMUL](isa/TMATMUL.md)。
+尾部 M=20 时，D 的 Rows 仍为 16，ValidRows 取 20，A 按 Contiguous 放置时 D 的 20 个有效行按 Bank 依次为 16、4、0、0。零行 Bank 没有可读的有效元素。完整类型及 Local A/Shared B 的显式 groupM 重载见 [TMATMUL](isa/TMATMUL.md)。
 
-在 LinxISA 汇编中，两种形式都从 BSTART.TMATMUL 开始。Shared 形式用 B.IOS 绑定 Shared 矩阵输入：矩阵 B 可使用 Right 区（S24–S31）或 Normal 区（S1–S23），矩阵 A 使用 Normal 区，Local A 形式下 A 路以 S0 占位；TransB 仅对 Normal 区 B 有效，Right 区 B 按 [N,K] 存储且 K 连续、不可转置。B.IOT 绑定不再携带旧 PEMask 参数。B.DIM 的 LB0 表示核级的 groupM。判断 Shared 形式可直接看这个矩阵 bundle 中的 B.IOS。Shared 角色与转置规则见 [矩阵绑定约束](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/docs/reader/tile-paragraphs.md#L260-L266) 和 [矩阵 Shared 约束](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/docs/reader/tile-paragraphs.md#L286-L292)。
+在 LinxISA 汇编中，普通矩阵乘使用 `BSTART.CUBE TMATMUL`，累加形式使用 `BSTART.CUBE TMATMUL_ACC`。Shared 形式用 B.IOS 绑定 Shared 矩阵输入：矩阵 B 可使用 Right 区（S24–S31）或 Normal 区（S1–S23），矩阵 A 使用 Normal 区，Local A 形式下 A 路以 S0 占位；TransB 仅对 Normal 区 B 有效，Right 区 B 按 [N,K] 存储且 K 连续、不可转置。B.DIM 的 LB0 表示核级的 groupM。判断 Shared 形式可直接看这个矩阵 bundle 中的 B.IOS。Shared 角色与转置规则见 [矩阵绑定约束](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/docs/reader/tile-paragraphs.md#L260-L266) 和 [矩阵 Shared 约束](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/docs/reader/tile-paragraphs.md#L286-L292)。
 
 ## 从已有 Tile 读一片，把多个结果组装为一个 Tile
 
@@ -137,10 +148,10 @@ A 的有效形状为 64×32。B 的数学形状为 K×N，在默认转置设置�
 | 步骤 | 数据位置和读取时机 |
 | --- | --- |
 | Reader 选取输入片段 | 从已完成的 BF16 Tile 借用片段。每片占 2048 B，四个起点依次为 0、16、32、48 CELL。消费这份描述的操作读取片段数据。 |
-| 量化并写入 Writer | 每片 FP4 结果占 512 B。最后的 TCVT 将结果直接写入目标的 0、4、8、12 CELL 处。四次生产操作依次使用 first、middle、middle、last 输出描述。 |
+| 量化并写入 Writer | 每片 FP4 结果占 512 B。最后一步按 [TCVT](isa/TCVT.md) 的库接口完成转换，Writer 输出描述指定目标的 0、4、8、12 CELL 处。四次生产操作依次使用 first、middle、middle、last 输出描述。 |
 | 交出 FP4 结果 | LAST 完成组装后，finish 返回完整的 FP4 Tile `p`。 |
 | 压紧 scale | 四组 scale code 分别转换成 U32 Tile，经三次 TPACK 得到 `packedScaleWords`，每个字内的字节顺序为 group0、group1、group2、group3。 |
 | 取得 UE8M0 scale Tile | 使用 [TSTORE](isa/TSTORE.md) 通过 U32 视图将 `packedScaleWords` 的 128 B 数据写入 GM 临时区。随后为同一 GM 区域建立 UE8M0 读取视图，使用 [TLOAD](isa/TLOAD.md) 将数据加载至有效形状为 32×4 的 `pScale`，供后续 `TMATMUL_MX` 使用。整个过程保留缩放因子的原始字节，不执行数值转换。 |
-| 计算 P×V | TMATMUL_MX 读取 `p`、`pScale`，以及已加载的 V 数据 `v` 和对应 scale `vScale`，产生本轮矩阵乘结果。 |
+| 计算 P×V | 以 E2M1×E2M1 为例，TMATMUL_MX 读取 `p`、`pScale`，以及已加载的 V 数据 `v` 和对应 scale `vScale`，产生本轮矩阵乘结果。 |
 
 分片偏移使用 128 B CELL，有效行列使用元素数。输入和输出 dtype 不同时，两侧迭代器可以遍历相同数量的片段，每次按各自的物理容量推进。[Reader](reader.md) · [Writer](writer.md) · [片段位置与范围](fragment-geometry.md)

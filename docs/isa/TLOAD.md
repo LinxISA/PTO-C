@@ -88,9 +88,9 @@ Shared 加载由本线程一次调用发布完整目标。矩阵 B 的 Right SRE
 using namespace pto;
 using Matrix = VecTileM32<float, 32, 32, BankDistribution::Contiguous>;
 using GM = global_tensor<float, RowMajor<32, 32>>;
-using GMInput = global_tensor<const float, RowMajor<32, 32>>;
+using GMInput = global_tensor<float, RowMajor<32, 32>>;
 
-void load_matrix(Matrix &dst, const float *input) {
+[[gnu::always_inline]] inline void load_matrix(Matrix &dst, float *input) {
   GMInput src(input);
   TLOAD(dst, src);
 }
@@ -102,16 +102,17 @@ void load_matrix(Matrix &dst, const float *input) {
 
 ## 类型、布局与容量
 
+普通传输按 [TileRegularTLSUDataTypeSupported](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/dtype-layout.asl) 选择 8、16、32 或 64 位载体。
+
 Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用 CUBE 别名、`SharedTile` 与 `global_tensor` 视图）见[公共类型与单位](../types.md)。
 
 | 传输形式 | 元素类型 | 要求 |
 | --- | --- | --- |
-| 非 CUBE 重载 | FP64/32、TF32、HF32、FP16、BF16、HiF8、E4M3、E5M2、E3M2、E2M3、UE8M0；E2M1、E1M2、HiF4、S4、U4；S/U 8、16、32、64（实现待验证） | 同类型传输；普通 RowMajor 传输按普通 TLSU 类型域检查。源 GM 必须可读，元素类型与加载目标匹配 |
-| Local CUBE 目标（`CubeM16`→ND2M16，`CubeM32`→ND2M32，`CubeN8`→ND2N8） | CUBE↔GM 布局转换采用 `BundleCubeTransportDataTypeSupported` 的类型域：HiF4 排除；M32 的 FP64/S64/U64 使用双 CELL；N8 的 U64 只用于 ND2N8 加载参数载体 | CUBE 路径显式要求源目标 dtype 相同。Local 边界：M16 排除 b64；N8 的 U64 仅用于允许的参数载体加载，后续消费者仍检查自身类型域。CUBE CELL 存储必须装入目标容量 |
-| 卷积权重加载到 Shared | FP32/TF32/HF32/S32/U32；FP16/BF16/S16/U16；HiF8/E4M3/E5M2/UE8M0/S8/U8（实现待验证） | 其余 dtype 不属于该权重加载模式 |
+| 非 CUBE 重载 | FP64/32、TF32、HF32、FP16、BF16、HiF8、E4M3、E5M2、E3M2、E2M3、UE8M0；S/U 8、16、32、64 | 同类型传输；普通 RowMajor 传输按普通 TLSU 类型域检查。源 GM 必须可读，元素类型与加载目标匹配 |
+| Local CUBE 目标（CubeM4、CubeM8、CubeM16、CubeM32） | 按源目标相同的传输 dtype 搬运，M 布局由容量、物理列和元素位宽推导。64 位元素使用 M32，每列两个 CELL | [Local CUBE 传输类型](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/block/model/dispatch/tlsu-layout-conversion.asl#L11-L26)要求类型同时满足普通 TLSU 与 CUBE 存储规则 |
+| 卷积权重加载到 Shared | FP32/TF32/HF32/S32/U32；FP16/BF16/S16/U16；HiF8/E4M3/E5M2/UE8M0/S8/U8 | 其余 dtype 不属于该权重加载模式 |
 
 - 普通 `TLOAD` 没有目标转换 dtype 参数，不用于数值 cast。
-- packed 类型的地址关系按其存储格式计算，不能直接套用上面的 `sizeof(element)` 公式。
 - 容量：Local 活动容量 128 B～64 KiB，Shared 为 128 B～256 KiB。
 
 ## 约束
@@ -137,18 +138,18 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 ```cpp
 #include <common/pto_tileop.hpp>
 using namespace pto;
-using Shape = Tile<Location::Vec, __half, 8, 16, BankDistribution::Contiguous>;
-using Shared = SharedTile<Shape>;
-using GMInput = global_tensor<const __half, RowMajor<8, 16>>;
-Shared load_shared(const __half *input) {
+using SharedShape = Tile<Location::Vec, __half, 8, 16, BankDistribution::Contiguous>;
+using Shared = SharedTile<SharedShape>;
+using GMInput = global_tensor<__half, RowMajor<8, 16>>;
+[[gnu::always_inline]] inline Shared load_shared(__half *input) {
   GMInput source(input);
-  return TLOAD<Shape>(source);
+  return TLOAD<SharedShape>(source);
 }
-void load_into_shared(Shared &dst, const __half *input) {
+[[gnu::always_inline]] inline void load_into_shared(Shared &dst, __half *input) {
   GMInput source(input);
   TLOAD(dst, source);
 }
-void load_weights(Shared &dst, const __half *weights) {
+[[gnu::always_inline]] inline void load_weights(Shared &dst, __half *weights) {
   GMInput source(weights);
   auto params = make_weight_tload_params(16, 8, 1, 1);
   TLOAD<OHWI2NK>(dst, source, params);
@@ -207,15 +208,13 @@ C0 为 32 字节中的元素数，不以 128 B CELL 对齐代替。
 #include <common/pto_tileop.hpp>
 using namespace pto;
 using Tail = VecTileM32<float, 32, 8, BankDistribution::Contiguous, 20, 5>;
-using Source = global_tensor<const float, RowMajor<20, 5>>;
-void load_tail(Tail &dst, const float *input) {
+using Source = global_tensor<float, RowMajor<20, 5>>;
+[[gnu::always_inline]] inline void load_tail(Tail &dst, float *input) {
   Source src(input);
   TLOAD<TmaPadValue::Null>(dst, src);
 }
 ```
 
-`TmaPadValue` 的枚举为 Zero=0、Max=1、Min=2、Null=3。input 指向 100 个连续可读 FP32 值，结果有效 20×5 逐元素相等；物理 M32 32×8 为 1024 B，其余位置为未定义 Null padding。Pad=Zero 时尾部写原始零，Max/Min 分别使用 dtype 对应的极值 padding。
+`TmaPadValue` 的枚举为 Zero=0、Max=1、Min=2、Null=3。input 指向 100 个连续可读 FP32 值，结果有效 20×5 逐元素相等；M32 的单平面 32×8 占 1024 B，四 Bank 合计 4096 B，其余位置为未定义 Null padding。Pad=Zero 时尾部写原始零，Max/Min 分别使用 dtype 对应的极值 padding。
 
 CUBE 有效区按目标坐标加载、尾部按 Pad。普通加载的有效区外数据不作为已定义结果使用。普通模式的 padding 不作为有效输入。
-
-以上示例及边界按规范推导，尚未编译或运行硬件。

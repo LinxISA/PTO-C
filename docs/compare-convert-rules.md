@@ -27,7 +27,7 @@ void compare(P &positive, P &less, F &x, F &y) {
 }
 ```
 
-x 全为 1、y 全为 2 时两个输出的有效谓词均为 true，可供 [TSEL](isa/TSEL.md) 使用。示例未编译执行。不要用 TSTORE 数值数组的方式假定 Predicate 的位存储布局。
+x 全为 1、y 全为 2 时两个输出的有效谓词均为 true，可供 [TSEL](isa/TSEL.md) 使用。不要用 TSTORE 数值数组的方式假定 Predicate 的位存储布局。
 
 ## TCVT
 

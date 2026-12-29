@@ -29,5 +29,5 @@
   <path class="dgrid" d="M 405 40 V 84 M 430 40 V 84 M 455 40 V 84 M 480 40 V 84 M 505 40 V 84 "/>
   <g class="num" text-anchor="middle"><text x="392.5" y="66" text-anchor="middle">10</text><text x="417.5" y="66" text-anchor="middle">11</text><text x="442.5" y="66" text-anchor="middle">12</text><text x="467.5" y="66" text-anchor="middle">13</text><text x="492.5" y="66" text-anchor="middle">…</text><text x="517.5" y="66" text-anchor="middle">41</text></g>
   </g>
-  <text class="dim" x="310" y="196" text-anchor="middle">dst[r,c] = s+c（descending=0）或 s-c（descending=1），ValidRow=1</text>
+  <text class="dim" x="310" y="196" text-anchor="middle">dst[r,c] = s + r × RowStep + c × ColStep</text>
 </svg>

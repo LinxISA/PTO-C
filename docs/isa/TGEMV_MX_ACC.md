@@ -12,7 +12,7 @@
 
 TGEMV 参数先写 mtx 后写 vec，但数学运算是 **vec[1,K]×mtx[K,N]**，D 为 1×N。输入顺序按声明中的 mtx、vec 传入。以C为初值，加上按组缩放后的乘积之和，再执行 options 选定的后处理；有效输出为 1×N，mtx 为 Right，vec 为 Left。
 
-逻辑 K 按索引递增累加，每项执行一次融合乘加，并舍入到声明的物理累加类型。MX 先解码每侧的 scale 并缩放对应逻辑输入，再执行 FP32 融合乘加。UE8M0 的 0xff 使对应乘积项及累加结果成为 canonical NaN。HiF4 使用 U32 scale 和 64 元素分组条款；GEMV 另按其类型域排除 HiF4。基础操作从零开始，ACC 从显式 C 开始；点积完成后按 Options 执行逐元素后处理、最终 D 类型的辅助规约，再一起发布输出与状态。不读取旧 D；C 是显式输入 Tile。输出 [padding](../terms.md#常用术语) 不属于数学结果。GEMV 仅 Local，Left 的有效行数为 1；不支持 Shared、transpose 或 CScale。浮点异常值、渐进下溢和编码规则见[数值参考](../numerics.md)。
+从显式 C 开始。MX 在计算乘积前对各侧输入精确缩放。UE8M0 的 0xff 向乘积传播静默 NaN。按 K 递增顺序计算。浮点乘积先按 FP32 RNE 舍入，再与累加值相加并独立按 FP32 RNE 舍入。随后按 Options 执行逐元素后处理、最终 D 类型的辅助规约，再一起发布输出与状态。不读取旧 D；C 是显式输入 Tile。输出 [padding](../terms.md#常用术语) 不属于数学结果。GEMV 仅 Local，Left 的有效行数为 1；不支持 Shared、transpose 或 CScale。浮点异常值、渐进下溢和编码规则见[数值参考](../numerics.md)。
 
 ## C++ 接口
 
@@ -46,15 +46,6 @@ template <typename D, typename C, typename Mtx, typename Vec,
 void TGEMV_MX_ACC(D &d, C &c, Mtx &mtx, Vec &vec,
                                     const Options &options);
 
-template <typename D, typename C, typename Mtx, typename Vec,
-          typename ScaleVec, typename Options>
-  requires(tile_role_v<Mtx> == Location::Right &&
-           tile_role_v<Vec> == Location::Left &&
-           mx_scale_mask_v<Vec, Mtx> == 1)
-void TGEMV_MX_ACC(D &d, C &c, Mtx &mtx, Vec &vec,
-                                    ScaleVec &scale_vec,
-                                    const Options &options);
-
 template <typename D, typename C, typename Mtx, typename ScaleMtx,
           typename Vec, typename Options>
   requires(tile_role_v<Mtx> == Location::Right &&
@@ -70,14 +61,6 @@ template <FixpAttr Attr = FixpAttr{}, typename D, typename C,
            tile_role_v<Vec> == Location::Left &&
            mx_scale_mask_v<Vec, Mtx> == 0)
 void TGEMV_MX_ACC(D &d, C &c, Mtx &mtx, Vec &vec);
-
-template <FixpAttr Attr = FixpAttr{}, typename D, typename C,
-          typename Mtx, typename Vec, typename ScaleVec>
-  requires(tile_role_v<Mtx> == Location::Right &&
-           tile_role_v<Vec> == Location::Left &&
-           mx_scale_mask_v<Vec, Mtx> == 1)
-void TGEMV_MX_ACC(D &d, C &c, Mtx &mtx, Vec &vec,
-                                    ScaleVec &scale_vec);
 
 template <FixpAttr Attr = FixpAttr{}, typename D, typename C,
           typename Mtx, typename ScaleMtx, typename Vec>
@@ -105,7 +88,6 @@ void TGEMV_MX_ACC(D &d, C &c, Mtx &mtx,
 | `C` | `c` 的类型，Local 矩阵 Tile（累加输入） | 由实参推导 |
 | `Mtx` | `mtx` 的类型，Local 矩阵 Tile（Right 输入） | 由实参推导 |
 | `Vec` | `vec` 的类型，Local 矩阵 Tile（Left 输入） | 由实参推导 |
-| `ScaleVec` | `scale_vec` 的类型，Local scale Tile | 由实参推导 |
 | `ScaleMtx` | `scale_mtx` 的类型，Local scale Tile | 由实参推导 |
 
 ### 参数
@@ -119,12 +101,11 @@ void TGEMV_MX_ACC(D &d, C &c, Mtx &mtx,
 | `vec` | in | Left 向量输入，逻辑 1×K | 必填 |
 | `svec` | in | vec 的分组 scale | 必填 |
 | `options` | in | 后处理及累加选项，字段见 Options | 必填 |
-| `scale_vec` | in | vec 的分组 scale | 必填 |
 | `scale_mtx` | in | mtx 的分组 scale | 必填 |
 
 表中“必填”适用于包含该参数的重载；按选中重载的参数列表提供实参。
 
-Attr 完整参数形式要求两个 scale 均存在（ScaleMask=3）。Options 完整参数形式中，ScaleMask 的 bit0 对应 A/vec，bit1 对应 B/mtx；置位的槽传完整 scale Tile，清零的槽传 `NoOperand`。便利重载省略缺失的 scale 参数。实际 scale 为 Local Tile，与对应 primary 配对。具体类型、形状和掩码组合见 [MX 重载约束](../matrix-rules.md#mx-重载约束)。
+Attr 完整参数形式要求两个 scale 均存在（ScaleMask=3）。Options 完整参数形式中，ScaleMask 的 bit0 对应 A/vec，bit1 对应 B/mtx；置位的槽传完整 scale Tile，清零的槽传 `fixp::NoOperand`。便利重载省略缺失的 scale 参数。实际 scale 为 Local Tile，与对应 primary 配对。具体类型、形状和掩码组合见 [MX 重载约束](../matrix-rules.md#mx-重载约束)。
 
 `d` 是输出，不读取旧结果，dtype 由 options 决定；`c` 是输入，AccType、1×N，与 `d` 不同 Tile 索引。K 分片使用已完成 C 输入与独立 D 输出形成累加链；raw_acc 结果为完整可读 Tile。本页各重载按声明接受完整 Left/Right/Acc/Bias/Scale 角色对象，见[三类参数](../operand-roles.md#三类参数)。
 
@@ -138,74 +119,61 @@ using namespace pto;
 namespace tgemv_mx_acc_local {
 using D = CubeAccumulatorM16<float, 16, 8, BankDistribution::Contiguous, 1, 8>;
 using Row = VecTileM16<float, 16, 2, BankDistribution::Contiguous, 1, 1>;
-using A16 = CubeTileM16<__half, 16, 64, BankDistribution::Contiguous, 1, 35>;
-using B16 = CubeTileN8<__half, 64, 8, BankDistribution::Contiguous, 35, 8>;
-using A8 = CubeTileM16<__fp8_e4m3, 16, 64, BankDistribution::Contiguous, 1, 35>;
-using B8 = CubeTileN8<__fp8_e4m3, 64, 8, BankDistribution::Contiguous, 35, 8>;
-using SA = VecTileM32<__fp8_e8m0, 32, 4, BankDistribution::Contiguous, 1, 2>;
-using SB = VecTileM32<__fp8_e8m0, 32, 4, BankDistribution::Contiguous, 8, 2>;
+using A16 = CubeTileM16<__half, 16, 32, BankDistribution::Contiguous, 1, 24>;
+using B16 = CubeMatrixB<__half, 32, 8, BankDistribution::Contiguous, 24, 8>;
+using A8 = CubeTileM16<__fp8_e4m3, 16, 32, BankDistribution::Contiguous, 1, 24>;
+using B4 = CubeMatrixB<__fp4_e2m1x2, 32, 8, BankDistribution::Contiguous, 24, 8>;
+using SA = VecTileM32<__fp8_e8m0, 32, 4, BankDistribution::Contiguous, 1, 1>;
+using SB = VecTileM32<__fp8_e8m0, 32, 4, BankDistribution::Contiguous, 8, 1>;
 
-void scale0(D &by_attr, D &by_options, Row &row, D &c, A16 &a, B16 &b) {
+[[gnu::always_inline]] inline void scale0(D &by_attr, D &by_options, Row &row, D &c, A16 &a, B16 &b) {
   TGEMV_MX_ACC(by_attr, c, b, a);
   TGEMV_MX_ACC(by_options, c, b, a, fixp::keep_acc().row_max(row));
 }
 
-void scale1(D &by_attr, D &by_options, Row &row, D &c, A8 &a, SA &sa, B16 &b) {
-  TGEMV_MX_ACC(by_attr, c, b, a, sa);
-  TGEMV_MX_ACC(by_options, c, b, a, sa, fixp::keep_acc().row_max(row));
-}
-
-void scale2(D &by_attr, D &by_options, Row &row, D &c, A16 &a, B8 &b, SB &sb) {
+[[gnu::always_inline]] inline void scale2(D &by_attr, D &by_options, Row &row, D &c, A16 &a, B4 &b, SB &sb) {
   TGEMV_MX_ACC(by_attr, c, b, sb, a);
   TGEMV_MX_ACC(by_options, c, b, sb, a, fixp::keep_acc().row_max(row));
 }
 
-void scale3(D &by_attr, D &by_options, Row &row, D &c, A8 &a, SA &sa, B8 &b, SB &sb) {
+[[gnu::always_inline]] inline void scale3(D &by_attr, D &by_options, Row &row, D &c, A8 &a, SA &sa, B4 &b, SB &sb) {
   TGEMV_MX_ACC(by_attr, c, b, sb, a, sa);
   TGEMV_MX_ACC(by_options, c, b, sb, a, sa, fixp::keep_acc().row_max(row));
 }
 
-void explicit_slots0(D &dst, D &c, A16 &a, B16 &b) {
-  NoOperand absent;
+[[gnu::always_inline]] inline void explicit_slots0(D &dst, D &c, A16 &a, B16 &b) {
+  fixp::NoOperand absent;
   TGEMV_MX_ACC<0>(dst, c, b, absent, a, absent, fixp::keep_acc());
 }
 
-void explicit_slots1(D &dst, D &c, A8 &a, SA &sa, B16 &b) {
-  NoOperand absent;
-  TGEMV_MX_ACC<1>(dst, c, b, absent, a, sa, fixp::keep_acc());
-}
-
-void explicit_slots2(D &dst, D &c, A16 &a, B8 &b, SB &sb) {
-  NoOperand absent;
+[[gnu::always_inline]] inline void explicit_slots2(D &dst, D &c, A16 &a, B4 &b, SB &sb) {
+  fixp::NoOperand absent;
   TGEMV_MX_ACC<2>(dst, c, b, sb, a, absent, fixp::keep_acc());
 }
 
 }
 ```
 
-输入的有效 K=35，物理 K=64；有效 M=1、N=8。所有 primary 的有效元素取数值1。每侧需要 scale 时，第0组用 UE8M0 `0x7f`（1），第1组用 `0x80`（2）。两组分别覆盖 k=0..31 和 k=32..34。Local SA/SB物理形状均为32×4=128B，分别有M×2和8×2元素有效。C 的有效元素均为2。所有输入已经定义；各输出与数学输入、另一个输出分配独立对象。Options调用额外输出每行最大值row，其物理容量128B、有效M×1；本例各列值相同，因此row等于该行任一D元素。
+输入的有效 K=24，物理 K=32；有效 M=1、N=8。所有 primary 的有效元素取数值1。需要 scale 的一侧使用一个 UE8M0 组，编码为 0x80（2），覆盖 k=0..23。SA、SB 的单平面物理形状均为 32×4，各占 128 B，有效形状分别为 M×1 和 8×1。C 的有效元素均为2。所有输入已经定义；各输出与数学输入、另一个输出分配独立对象。Options调用额外输出每行最大值 row，单个 M16 平面占 128 B，逻辑有效形状 M×1；本例各列值相同，因此row等于该行任一D元素。
 
 | 函数 | scale 存在位 | 每个有效输出的数学预期 |
 | --- | ---: | --- |
-| `scale0` | 0 | 32 + 3 × 1 + 2 = 37 |
-| `scale1` | 1 | 32 + 3 × 2 + 2 = 40 |
-| `scale2` | 2 | 32 + 3 × 2 + 2 = 40 |
-| `scale3` | 3 | 32 + 3 × 4 + 2 = 46 |
+| `scale0` | 0 | 24 × 1 + 2 = 26 |
+| `scale2` | 2 | 24 × 2 + 2 = 50 |
+| `scale3` | 3 | 24 × 4 + 2 = 98 |
 
-`explicit_slots0/1/2` 使用同一组输入，结果分别与 `scale0/1/2` 相同；完整 Options 重载显式提供 `NoOperand` 占位。结果按[矩阵数值规则](../matrix-rules.md#数值规则)计算。
+`explicit_slots0/2` 使用同一组输入，结果分别与 `scale0/2` 相同；完整 Options 重载显式提供 `NoOperand` 占位。结果按[矩阵数值规则](../matrix-rules.md#数值规则)计算。
 
 | 声明序号 | 本节调用函数 |
 | --- | --- |
-| 6 | `scale0` 中的 `by_attr` 调用 |
+| 5 | `scale0` 中的 `by_attr` 调用 |
 | 3 | `scale0` 中的 `by_options` 调用 |
-| 7 | `scale1` 中的 `by_attr` 调用 |
-| 4 | `scale1` 中的 `by_options` 调用 |
-| 8 | `scale2` 中的 `by_attr` 调用 |
-| 5 | `scale2` 中的 `by_options` 调用 |
+| 6 | `scale2` 中的 `by_attr` 调用 |
+| 4 | `scale2` 中的 `by_options` 调用 |
 | 1 | `scale3` 中的 `by_attr` 调用 |
 | 2 | `scale3` 中的 `by_options` 调用 |
 
-`A16`/`A8` 为 vec（Left）、`B16`/`B8` 为 mtx（Right）、`D` 为累加结果且兼作 C 的载体类型、`SA`/`SB` 为 scale 载体，是[Local Tile](../terms.md#常用术语)类型。
+`A16`/`A8` 为 vec（Left）、`B16`/`B4` 为 mtx（Right）、`D` 为累加结果且兼作 C 的载体类型、`SA`/`SB` 为 scale 载体，是[Local Tile](../terms.md#常用术语)类型。
 
 ### 后处理与辅助输出
 
@@ -217,37 +185,34 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 操作数 | 物理/有效描述 |
 | --- | --- |
-| `vec`（Left） | Local CUBE_M16 或 CUBE_M32，与 D 同 M 布局，有效行数为 1，逻辑 1×K |
-| `mtx`（Right） | Local CUBE_N8，逻辑 K×N |
+| `vec`（Left） | Local CUBE_M4/M8/M16/M32，与 D 同 M 布局，有效行数为 1，逻辑 1×K |
+| `mtx`（Right） | Local CUBE_M4/M8/M16/M32，按 B 自身几何推导，逻辑 K×N |
 | `c` / `d` | Local，布局相同、有效形状相同（1×N）；无转换时容量相同 |
-| vec 侧 scale | Local CUBE_M32，有效形状 1×G_A |
-| mtx 侧 scale | Local CUBE_M32，有效形状 N×G_B |
+| vec 侧 scale | Local CUBE_M4/M8/M16/M32，有效形状 1×G_A |
+| mtx 侧 scale | Local CUBE_M4/M8/M16/M32，有效形状 N×G_B |
 
-- MX 的 FP16/BF16 路径不带 scale；E4M3/E5M2/E2M1/E1M2 需要 UE8M0 scale，每 32 个 K 元素一组。两侧独立计算 G=ceil(K/group_size)，尾组合法。
-- 需要 Local scale 时，该 scale 的 M/N 主维度须不超过 32；GEMV 另按其类型域排除 HiF4。
-- UE8M0 一个 CELL 为 32×4，U32 为 32×1；先重复 K-group，再重复行/N 块。B scale 的语义索引是 [g,n]，物理索引是 [n,g]。
-- 普通矩阵的浮点输入产生 FP32 累加；有符号输入产生 S32，无符号输入产生 U32。完整 dtype 配对见 [TMATMUL_ACC dtype 配对](TMATMUL_ACC.md#类型布局与容量)。
-- A/B 可以取同一行内的不同类型，不能跨行混合；S8×U8 不合法。
+- MX 的 FP16/BF16 路径不带 scale；E4M3/E5M2/E2M1/E1M2 需要 UE8M0 scale，每 32 个 K 元素一组。HiF4 每 64 个 K 元素使用一个 U32 scale。两侧独立计算 G=ceil(K/group_size)，尾组合法。
+- Local scale 按自身几何选用 M4、M8、M16 或 M32，主维有效长度以一个平面高度为上限。
+- 以 M32 为例，UE8M0 一个 CELL 为 32×4，U32 为 32×1；先重复 K-group，再重复行/N 块。B scale 的语义索引是 [g,n]，物理索引是 [n,g]。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
 ## 约束
 
 | 约束的对象 | 条件 |
 | --- | --- |
-| `mtx`、`vec` 的数值类 | 可以取同一行内的不同类型，不能跨行混合 |
-| `mtx`、`vec` 的元素类型 | 本接口的矩阵输入类型限于 dtype 配对集合与 MX 类型域；GEMV 排除 HiF4 |
+| `mtx`、`vec` 的元素类型 | vec 为左、mtx 为右，按[MX 输入配对](../matrix-rules.md#mx-输入配对)逐行选择 |
 | `mtx`、`vec` 的有效 K | 必须相同 |
 | `mtx`、`vec` 的内容 | 所有数学输入先初始化 |
 | `c` | 已定义的累加输入，与 `d` 同有效形状（1×N），dtype 为累加类型；与 `d` 不同 Tile 索引 |
-| MX 查询 | `mx_scale_mask_v<Vec, Mtx>` 为编译期类型查询；GEMV 查询顺序为 `<Vec, Mtx>`，任一侧类型不在 MX 域时返回 -1 |
+| MX 查询 | vec 为左、mtx 为右。合法配对的 `mx_scale_mask_v` 取 0（无 scale）、2（仅右侧）或 3（两侧），见 [MX 重载约束](../matrix-rules.md#mx-重载约束) |
 | ScaleMask | 完整 Options 形式的 ScaleMask 必须与类型一致；缺省 3 仅适合两侧均需 scale 的情况 |
-| scale 槽 | 置位的槽传完整 scale Tile，清零的槽传 `NoOperand`；无 scale、仅 A scale、仅 B scale 的公开重载用于符合 dtype 的组合，不能为了省参数删除必要 scale |
+| scale 槽 | 置位的槽传完整 scale Tile，清零的槽传 `fixp::NoOperand`；无 scale、仅右侧 scale 的公开重载用于符合 dtype 的组合，不能为了省参数删除必要 scale |
 | 实际 scale | Local Tile，与对应 primary 配对；dtype、布局、存储配对和形状在重载匹配后继续校验 |
 | 存储 | GEMV 仅 Local，Left 的有效行数为 1；不支持 Shared、transpose 或 CScale |
 | `d` | 不读取旧结果；各输出与数学输入、另一个输出分配独立对象 |
 | `options` 借用的对象 | 可借用参数及辅助输出，必须存活到调用结束 |
-| 必须拒绝的调用 | K 不匹配、非法角色/存储组合、dtype 类冲突、缺失 scale、scale 形状错误、后处理与输出 dtype 不匹配 |
-| 检查方式 | 编译期可判定的 dtype 类、K、布局和 options 冲突由模板检查拒绝；运行时有效维度按本次计算合同校验。运行时地址/Shared 发布错误不统一表现为 C++ 异常 |
+| 必须拒绝的调用 | K 不匹配、非法角色/存储组合、左右输入配对不合法、缺失 scale、scale 形状错误、后处理与输出 dtype 不匹配 |
+| 检查方式 | 编译期可判定的输入配对、K、布局和 options 冲突由模板检查拒绝；运行时有效维度按本次计算合同校验。运行时地址/Shared 发布错误不统一表现为 C++ 异常 |
 
 本接口同时遵守[Matrix 公共规则](../matrix-rules.md)。该页中的规则与本页声明共同构成调用合同。
 

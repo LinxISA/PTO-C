@@ -12,7 +12,7 @@
 
 `dst[r,c] = mask[r,c] ? when_true[r,c] : when_false[r,c]`。输出保留选中源元素的原始位，包括NaN payload；选择不产生numeric flags，默认Null padding未定义。完整预检和输入快照先于目标发布。动态输出有效形状从数值源记录。
 
-GPR 掩码按列存放谓词位。`row`、`column` 为计算视图内从零开始的逻辑坐标；M16 的 `row_bits=16`，M32 的 `row_bits=32`。令 `columns_per_word = 64 / row_bits`，则：
+GPR 掩码按列存放谓词位。`row`、`column` 为计算视图内从零开始的逻辑坐标；`row_bits` 取真值源 when_true 的 M（4、8、16 或 32）。M16 的 32 位元素取 `columns_per_word = 2`，其余组合取 `columns_per_word = 64 / row_bits`，则：
 
 ```text
 word_index = column / columns_per_word
@@ -113,20 +113,24 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 重载 | 操作类型 | 布局 |
 | --- | --- | --- |
-| 谓词 Tile | 操作类型取输出计算视图 dtype；dtype 包括 FP64/32、TF32、HF32、FP16、BF16、E4M3、E5M2、S/U8/16/32/64，RowMajor 源还允许 HiF8、E3M2、E2M3、UE8M0 等宽载体（实现待验证） | 支持非 boxed Local RowMajor、CUBE_M16/M32；元素位宽为 8、16、32、64 位，M16 使用 8、16、32 位 |
-| 单 word GPR | FP32/TF32/HF32/FP16/BF16/S32/S16/U32/U16 使用一个 `uint64_t`，M32 另允许 FP64/S64/U64（实现待验证） | Local CUBE_M16/M32 |
-| 双 word GPR | 8 位操作类型为 U8、S8、E4M3、E5M2，使用 `GPRMask` 两个 word（实现待验证） | Local CUBE_M16/M32 |
+| 谓词 Tile | 操作类型取输出计算视图 dtype；dtype 包括 FP64/32、TF32、HF32、FP16、BF16、E4M3、E5M2、S/U8/16/32/64，RowMajor 源还允许 HiF8、E3M2、E2M3、UE8M0 等宽载体 | 支持非 boxed Local RowMajor、CUBE_M4/M8/M16/M32；元素位宽为 8、16、32、64 位，M4、M8、M16 使用 8、16、32 位 |
+| 单 word GPR | FP32/TF32/HF32/FP16/BF16/S32/S16/U32/U16 使用一个 `uint64_t`，M32 另允许 FP64/S64/U64 | Local CUBE_M4/M8/M16/M32 |
+| 双 word GPR | 8 位操作类型为 U8、S8、E4M3、E5M2，使用 `GPRMask` 两个 word | Local CUBE_M4/M8/M16/M32 |
 
 GPR 掩码的最大有效行列：
 
 | 布局 | 最大有效行 | 8 位列（双 word） | 16 位列 | 32 位列 | 64 位列 |
 | --- | --- | --- | --- | --- | --- |
+| M4 | 4 | 32 | 16 | 16 | — |
+| M8 | 8 | 16 | 8 | 8 | — |
 | M16 | 16 | 8 | 4 | 2 | — |
 | M32 | 32 | 4 | 2 | 2 | 2 |
 
+[谓词列数与行位数](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/predicate-carriers.asl#L36-L66)按数值源的 M 计算。
+
 表中列数为各操作位宽支持的最大有效列数。
 
-- PredicateCell 与数值源具有相同布局和逻辑有效形状，谓词物理列数可以不同。
+- PredicateCell 与各数值视图的逻辑有效形状相同，各自独立推导 M 和物理列数。
 - 比较 basis 与所选数值的类型、位宽独立。
 - 输入 backing 可使用与操作类型等位宽的原始位载体。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
@@ -135,7 +139,7 @@ GPR 掩码的最大有效行列：
 
 | 约束的对象 | 条件 |
 | --- | --- |
-| 数值操作数 | 操作类型取输出计算视图 dtype；两个数值源分别与它等元素位宽，允许异类型原始位载体。数值计算视图的物理形状、布局和有效形状一致 |
+| 数值操作数 | 操作类型取输出计算视图 dtype；两个数值源分别与它等元素位宽，允许异类型原始位载体。各数值计算视图的有效形状一致，物理形状和布局分别推导 |
 | `mask`（谓词 Tile 重载） | 有效谓词须已定义且为规范 0/1 |
 | `mask`（GPR 重载） | 掩码位按本页 GPR 编码公式解释，有效行列不超过 GPR 掩码表所列最大值 |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果 |

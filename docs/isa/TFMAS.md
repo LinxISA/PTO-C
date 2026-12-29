@@ -87,7 +87,7 @@ void example(V &dst, V &x, V &y) {
 
 ### 边界核对
 
-FP32 融合判据：`(1+2⁻²³)×(1−2⁻²³)−1` 的融合结果为 −2⁻⁴⁶，若拆成乘、加两次分别舍入则得 0。整数元素必须有定义；浮点源元素和浮点标量必须具有合法编码。 这些结果由固定规范推导；编译和硬件运行未执行。
+FP32 融合判据：`(1+2⁻²³)×(1−2⁻²³)−1` 的融合结果为 −2⁻⁴⁶，若拆成乘、加两次分别舍入则得 0。整数元素必须有定义；浮点源元素和浮点标量必须具有合法编码。
 
 ## 类型、布局与容量
 
@@ -95,9 +95,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| S16、U16、S32、U32、S64、U64、FP16、BF16、FP32 | 普通 RowMajor 或持久 Local CUBE_M16/M32，各操作数一致 |
+| S16、U16、S32、U32、S64、U64、FP16、BF16、FP32 | 普通 RowMajor 或持久 Local CUBE_M4/M8/M16/M32，两个 Tile 源与目标的有效形状和操作类型一致 |
 
-- [M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
+- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
 - S8、U8、FP64 拒绝。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 

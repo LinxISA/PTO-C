@@ -66,7 +66,7 @@ void example(V &dst) {
 
 ### 边界核对
 
-S32起点INT32_MAX、步长(0,1)，第0行前两项为INT32_MAX、INT32_MIN。 此为固定规范推导；编译及硬件运行未执行。
+S32起点INT32_MAX、步长(0,1)，第0行前两项为INT32_MAX、INT32_MIN。
 
 ## 类型、布局与容量
 
@@ -74,10 +74,10 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 目标布局 |
 | --- | --- |
-| S8、S16、S32、FP16、BF16、FP32 | [Location::Left，CUBE_M16/M32（CubeTileM16/CubeTileM32）](../irregular-rules.md#tcitci_2dtci_rowtci_col) |
+| S8、S16、S32、FP16、BF16、FP32 | [Location::Left，CUBE_M4/M8/M16/M32](../irregular-rules.md#tcitci_2dtci_rowtci_col) |
 
-- [TCI_2D、TCI_ROW、TCI_COL 目标角色为 Location::Left](../irregular-rules.md#tcitci_2dtci_rowtci_col)，布局为 CUBE_M16/M32（CubeTileM16/CubeTileM32），同样支持上述六种 dtype。M16 有效行数≤16，M32 有效区域必须落入合法载体。
-- M16 支持 8、16、32 位序列。
+- [TCI_2D、TCI_ROW、TCI_COL 目标角色为 Location::Left](../irregular-rules.md#tcitci_2dtci_rowtci_col)，布局为 CUBE_M4/M8/M16/M32，同样支持上述六种 dtype。有效行数为 1..M，有效列数为 1..Col。
+- 各 M 布局支持表中对应的序列类型。
 - 这些操作不访问 GM；GM 索引访问见 IndexedMemory 公共规则。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
@@ -85,7 +85,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 约束的对象 | 条件 |
 | --- | --- |
-| 目标有效维度 | M16 有效行数≤16；M32 有效区域必须落入合法载体；动态目标须预先提供本次有效行列 |
+| 目标有效维度 | 有效行数为 1..M，有效列数为 1..Col；动态目标须预先提供本次有效行列 |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果；不需初始化 |
 | `s` | 起始标量，类型与目标计算元素类型一致 |
 | `row_step`、`col_step` | 编译期 -1、0 或 1 |

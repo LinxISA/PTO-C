@@ -8,9 +8,9 @@
 template <class NumericShape> struct PredicateTile;
 ```
 
-NumericShape 指定被比较的数值 dtype（basis）、物理/有效逻辑形状和布局。PredicateTile 保留这组逻辑属性；谓词物理存储由谓词布局计算，不按 NumericShape 的数值字节宽度复制容量。CUBE_M16/M32 使用 U8 PredicateCell 及其 CELL 容量，64 位数值 basis 仅允许 M32。RowMajor 使用对应的架构谓词布局，调用者不能据 sizeof 或普通数值 Tile 的容量计算谓词寻址。
+NumericShape 指定被比较的数值 dtype（basis）、物理/有效逻辑形状和布局。PredicateTile 保留这组逻辑属性；谓词物理存储由谓词布局计算，不按 NumericShape 的数值字节宽度复制容量。CUBE_M4/M8/M16/M32 使用 U8 PredicateCell 及其 CELL 容量，64 位数值 basis 仅允许 M32。RowMajor 使用对应的架构谓词布局，调用者不能据 sizeof 或普通数值 Tile 的容量计算谓词寻址。
 
-Predicate 的每个有效逻辑位置是一个布尔条件。TCMP/TCMPS 产生内容和 basis 元数据；默认构造不初始化内容。不能通过 TLOAD 普通 0/1 数组建立 Predicate 类型的内容。普通算术、数值 TSTORE 和 element_type_t 标量接口不接受 Predicate；MGATHER_MASK/MSCATTER_MASK 通过 IndexedMaskReadable 接受 CUBE PredicateCell；RowMajor 分支使用 Numeric U8。
+Predicate 的每个有效逻辑位置是一个布尔条件。TCMP/TCMPS 产生内容和 basis 元数据；默认构造不初始化内容。不能通过 TLOAD 普通 0/1 数组建立 Predicate 类型的内容。普通算术、数值 TSTORE 和 element_type_t 标量接口不接受 Predicate。
 
 `PredicateReadable` 接受已定义 PredicateTile 或其 Reader 片段；`PredicateWritable` 接受 PredicateTile 目标或其 Writer 输出描述。二者使用独立的谓词操作数协议。Predicate Reader/Writer 的 Parent/Part 都必须为 PredicateTile，basis 和布局一致。CELL 偏移单位仍为 128 B，但按谓词自身的物理容量取片段；禁止复用数值源的 CELL 偏移而不检查逻辑对应。
 
@@ -36,3 +36,7 @@ RowMajor 比较结果是 packed predicate，CUBE 比较结果是 PredicateCell�
 ## 编码依据
 
 RowMajor的低位优先packed bit与CUBE的规范U8字节由固定 [comparison.asl](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/execution/comparison.asl) 和 [predicate-carriers.asl](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/predicate-carriers.asl) 定义。比较输出Zero/Min padding为0、Max为1、Null未定义。比较Mode为EQ=0、NE=1、LT=2、GT=3、LE=4、GE=5。
+
+## 执行掩码的有效范围
+
+TSTORE 及其原子重载使用 `active` 选择写入位置。PredicateCell 和数值源分别满足各自的布局与容量约束，两者的有效行列相同。有效谓词值为 0 或 1。[谓词载体检查](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/predicate-carriers.asl) · [执行掩码绑定](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/block/model/dispatch/execution-mask-schema.asl#L151-L170)

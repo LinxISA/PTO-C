@@ -40,7 +40,7 @@ void swap_rows(Words &dst, Words &src, Words &controls) {
 }
 ```
 
-a word=0x44332211、b word=0x88776655 时 packed=0x66552211，field=0x3322。swap_rows 的 controls 全为 1 时，BFLY 在宽度16的段内互换相邻行。示例未编译执行。
+a word=0x44332211、b word=0x88776655 时 packed=0x66552211，field=0x3322。swap_rows 的 controls 全为 1 时，BFLY 在宽度16的段内互换相邻行。
 
 ## 分片与限制
 

@@ -54,7 +54,7 @@ D/S 独立推导目标与源计算视图；dst 为 out，src 为 in，s 为 in�
 #include <common/pto_tileop.hpp>
 using namespace pto;
 using V = Tile<Location::Vec, float, 32, 32, BankDistribution::Contiguous>;
-void example(V &dst, V &src) {
+[[gnu::always_inline]] inline void example(V &dst, V &src) {
   TADDS(dst, src, 2.0f);
 }
 ```
@@ -65,7 +65,7 @@ void example(V &dst, V &src) {
 
 ### 边界核对
 
-U32 输入 UINT32_MAX 与 1，结果为 0。 这些结果由固定规范推导；编译和硬件运行未执行。
+U32 输入 UINT32_MAX 与 1，结果为 0。
 
 ## 类型、布局与容量
 
@@ -73,9 +73,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| S/U 8、16、32、64、FP16、BF16、FP32（实现待验证） | 一致的 RowMajor 或已支持的 Local CUBE_M16/M32 |
+| S/U 8、16、32、64、FP16、BF16、FP32 | 一致的 RowMajor 或已支持的 Local CUBE_M4/M8/M16/M32 |
 
-- [M16 排除 b64，M32 的 b64 使用双 CELL](../scalar-rules.md#编码发布与边界)。
+- [M4、M8、M16 采用 8/16/32 位载体，M32 的 b64 使用双 CELL](../scalar-rules.md#编码发布与边界)。
 - 输出 dtype 等于操作 dtype；标量按计算 dtype 解释，源可使用合法的等宽非 packed reinterpret 输入。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 

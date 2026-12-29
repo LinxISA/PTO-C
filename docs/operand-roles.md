@@ -51,7 +51,3 @@ Shared Writer 透传同一 Sx 的身份及阶段，同一目标的多个对象�
 完整接口见 [Reader](reader.md)、[Writer](writer.md)。类型检查解决输入输出角色混淆；执行顺序、动态控制流和相对索引生命周期仍需编译器落实，不能用 C++ concept 替代这些保证。
 
 Predicate 输入/输出分别使用 [PredicateReadable / PredicateWritable](predicate.md)，与数值协议分开；不会把 Writer 本身作为输入。
-
-## IndexedMaskReadable
-
-索引内存操作使用此只读掩码协议。它接受 RowMajor Numeric U8，以及 CUBE_M16/M32 的 Numeric U8 或 PredicateCell 普通对象/Reader 片段。每个有效掩码字节须为 0 或 1；PredicateCell basis 不约束 payload dtype。mask 与 index 的布局类和有效形状一致。RowMajor packed Predicate 使用其独立位存储协议。Writer 和输出阶段描述均不能作为此协议的输入。

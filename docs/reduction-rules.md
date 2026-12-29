@@ -16,8 +16,8 @@ D 为结果 Tile 类型，S 为源 Tile 类型。dst(out) 接收结果，不读�
 | --- | --- | --- |
 | TROWMAX | R×1 | dst[r,0] = max(src[r,0..C−1]) |
 | TROWMIN | R×1 | dst[r,0] = min(src[r,0..C−1]) |
-| TCOLSUM | 1×C | dst[0,c] = sum(src[0..R−1,c]) |
-| TCOLMAX | 1×C | dst[0,c] = max(src[0..R−1,c]) |
+| TCOLSUM | Contiguous 为 1×C，Split 为 K×C | 对每列求和，Split 每个非空源 Bank 保留一行 |
+| TCOLMAX | Contiguous 为 1×C，Split 为 K×C | 对每列取最大值，Split 每个非空源 Bank 保留一行 |
 | TCOLMIN | 1×C | dst[0,c] = min(src[0..R−1,c]) |
 | TROWARGMAX | R×1，U16 | 每行最大值的最小列索引 |
 | TROWARGMIN | R×1，U16 | 每行最小值的最小列索引 |
@@ -30,7 +30,7 @@ TCOLSUM、TCOLMAX 的输出有效行数由目标分布决定：目标为 Contigu
 
 ## 合法组合
 
-值归约的源目标 dtype 相同；MAX/MIN 的规范类型为 S/U8、16、32、64、FP16、BF16、FP32，SUM 的规范类型为 S16、U16、S32、U32、S64、U64、FP16、BF16、FP32。SUM 的 S16 输入扩宽为 S32 输出，U16 输入扩宽为 U32 输出。ARG 的输入为 S/U8、16、32、64、FP16、BF16、FP32，输出固定 uint16_t；b64 的 CUBE 形式使用 M32。四 Bank 源/目标的列归约库路径当前支持 S16、U16、S32、U32、FP16、BF16、FP32；S64、U64 仅在非四 Bank 的小 Tile 路径支持，此时目标须为 Contiguous 且与源布局类一致，不支持 Split 目标。TCOLSUM/TCOLMAX 共享列归约库路径不支持 S/U8；TCOLMIN 不经过该共享路径。
+Local M 布局按源、目标各自的几何独立推导，可为 M4、M8、M16 或 M32。库的分片与合并路径另有布局约束。MAX/MIN 的源目标 dtype 相同；MAX/MIN 的规范类型为 S/U8、16、32、64、FP16、BF16、FP32，SUM 的规范类型为 S16、U16、S32、U32、S64、U64、FP16、BF16、FP32。SUM 的 S16 输入扩宽为 S32 输出，U16 输入扩宽为 U32 输出。ARG 的输入为 S/U8、16、32、64、FP16、BF16、FP32，输出固定 uint16_t；b64 的 CUBE 形式使用 M32。四 Bank 源/目标的列归约库路径当前支持 S16、U16、S32、U32、FP16、BF16、FP32；S64、U64 仅在非四 Bank 的小 Tile 路径支持，此时目标须为 Contiguous 且与源布局类一致，不支持 Split 目标。TCOLSUM/TCOLMAX 共享列归约库路径不支持 S/U8；TCOLMIN 不经过该共享路径。
 
 输入为 Local Tile，输出使用可承载相应行/列结果的 Local 布局。逻辑 R×1 或 1×C 不要求物理载体恰好如此窄；尤其不足 128B 的结果仍需合法分配容量。保留布局时不得将输出 padding 当成有效元素。源容量没有专为归约设置的 2048B 上限。
 
@@ -87,7 +87,7 @@ void reduce(RowValue &row_max, ColValue &col_sum,
 }
 ```
 
-若 `x[r,c]=r+c`，row_max[r,0]=r+31，col_sum[0,c]=496+32c，row_index 全为 31，col_index 全为 0。示例输入由调用者预先加载，未编译执行。
+若 `x[r,c]=r+c`，row_max[r,0]=r+31，col_sum[0,c]=496+32c，row_index 全为 31，col_index 全为 0。示例输入由调用者预先加载。
 
 ## Reader/Writer
 

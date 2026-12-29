@@ -8,7 +8,7 @@
 
 ## 算术与位运算合同
 
-D/S 独立推导目标与源计算视图。dst 为 out，src 为 in，s 为 in，标量类型为 `element_type_t<S>`，无独立的“标量类型提升”模板参数。布局采用一致的 RowMajor 或已支持的 Local CUBE_M16/M32；输入有效区域必须已定义，目标有对应容量。
+D/S 独立推导目标与源计算视图。dst 为 out，src 为 in，s 为 in，标量类型为 `element_type_t<S>`，无独立的“标量类型提升”模板参数。布局采用一致的 RowMajor 或已支持的 Local CUBE_M4/M8/M16/M32；输入有效区域必须已定义，目标有对应容量。
 
 | 操作 | 每元素结果 | src=6，s=2 |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ void initialize(U &result) { TEXPANDS(result, uint32_t{7}); }
 void bits(U &result, U &input) { TANDS(result, input, uint32_t{3}); }
 ```
 
-input 全为 3 时 affine 输出全为 7；initialize 将有效区域填成 7。片段未编译执行。普通源/目标同名按操作前源值计算，输入快照先于输出发布。
+input 全为 3 时 affine 输出全为 7；initialize 将有效区域填成 7。普通源/目标同名按操作前源值计算，输入快照先于输出发布。
 
 ## Reader/Writer
 
@@ -74,6 +74,6 @@ input 全为 3 时 affine 输出全为 7；initialize 将有效区域填成 7。
 
 标量通过 B.IOR.RegSrc0 传递一个元素的原始位编码，保留低元素位宽；浮点值按其编码传递。B.IOR 其余字段为零。库签名中的标量必填，值为零时可选择架构零寄存器。操作的有效维度来自 src，TEXPANDS 来自 dst；B.DIM 的 LB0/LB1/LB2 分别绑定有效列/有效行/物理列。
 
-输出 dtype 等于操作 dtype，布局为一致的 Local RowMajor/M16/M32；M16 排除 b64，M32 的 b64 使用双 CELL。标量按计算 dtype 解释；源可使用合法的等宽非 packed reinterpret 输入。TEXPANDS 复制标量的低元素位宽，不转换数值；M16/M32 的有效行数分别至多16/32。
+输出 dtype 等于操作 dtype，布局为一致的 Local RowMajor/M4/M8/M16/M32；M4、M8、M16 采用 8/16/32 位载体，M32 的 b64 使用双 CELL。标量按计算 dtype 解释；源可使用合法的等宽非 packed reinterpret 输入。TEXPANDS 复制标量的低元素位宽，不转换数值；M4/M8/M16/M32 的有效行数分别至多16/32。
 
 默认 Null padding 未定义，Zero/Max/Min 定义对应物理填充值。完整 Tile 的合法性和分配检查在发布前完成，payload、definedness、描述符和适用数值状态一起发布；预检失败无本次输出效果。Writer 描述使用同一计算语义，范围与最终发布遵守 [Writer](writer.md)。

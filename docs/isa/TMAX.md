@@ -71,7 +71,7 @@ void example(V &dst, V &src0, V &src1) {
 
 ### 边界核对
 
-FP32 一个输入为 quiet NaN、另一个为2，结果为2；两输入均为NaN时返回canonical quiet NaN。 这些结果由固定规范推导；编译和硬件运行未执行。
+FP32 一个输入为 quiet NaN、另一个为2，结果为2；两输入均为NaN时返回canonical quiet NaN。
 
 ## 类型、布局与容量
 
@@ -79,9 +79,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| S/U 8、16、32、64、FP16、BF16、FP32（实现待验证） | 普通 RowMajor 或持久 Local CUBE_M16/M32，三个操作数必须一致 |
+| S/U 8、16、32、64、FP16、BF16、FP32 | 普通 RowMajor 或持久 Local CUBE_M4/M8/M16/M32，三个操作数必须一致 |
 
-- [M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
+- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
 - 三者计算视图的物理形状、布局和 dtype 匹配。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
@@ -91,9 +91,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | --- | --- |
 | `UserValidCol`、`UserValidRow` | 按每一轴独立选择有效维度：非零参数为本次覆写，零参数取第一数值输入计算视图的有效维度 |
 | 本次计算区域 | 两轴均须为正，不超过各计算视图的物理行列 |
-| `src0`、`src1` | 输入必须已定义。有效区域须覆盖本次计算区域 |
+| `src0`、`src1` | 输入必须已定义。两个源的实际有效行、有效列须分别等于本次计算行、列 |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果 |
-| `UserPhysicalCol` | 非零值以元素为单位，须覆盖本次有效列且不超过类型 `Cols`，并满足布局及容量规则。它改变本次操作的[寻址几何](../types.md#物理列覆写)，不执行裁剪或布局转换 |
+| `UserPhysicalCol` | 非零值以元素为单位，须覆盖本次有效列且不超过类型 `Cols`，并满足布局及容量规则。取值须匹配两个源视图的[物理列数](../types.md#物理列覆写) |
 | 同名或重复的源 | 同一调用重复使用一个已定义源合法。普通目标与源同名时执行 read-old/write-new |
 | 调用后的 `dst` | 除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状 |
 

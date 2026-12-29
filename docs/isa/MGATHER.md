@@ -10,9 +10,9 @@
 
 ## 数学语义
 
-非 packed 类型中，MGATHER 将 `src.base + offset[r,c]` 处的一个元素写入 dst[r,c]。packed 4-bit 类型每个索引访问一个字节，承载相邻两个 payload 元素。G 的行列步长不参与这个地址计算。MGATHER 的 dst 为 out、其余为 in。均返回 void。
+MGATHER 将 `src.base + offset[r,c]` 处的一个元素写入 dst[r,c]。G 的行列步长不参与这个地址计算。MGATHER 的 dst 为 out、其余为 in。均返回 void。
 
-GM 地址为 `base + offset[r,c]`，offset 的单位为字节。非 packed 访问满足元素自然对齐；packed 4-bit 每个索引访问一个完整字节，对应两个相邻 payload 元素。访问须满足相应内存权限。
+GM 地址为 `base + offset[r,c]`，offset 的单位为字节。访问满足元素自然对齐。访问须满足相应内存权限。
 
 Pad 是编译期常量，默认 Null；本族 Null/Zero 写入已定义零位模式，Max/Min 按 dtype 填充。MGATHER 在成功后将完整物理目标标为已定义；Null 与 Zero 均填入零位模式。UE8M0 的零位模式按该格式解释为 2^-127。
 
@@ -62,8 +62,8 @@ void MGATHER(D &&dst, const G &src, I &&offset, IndexedByteRange range);
 #include <common/pto_tileop.hpp>
 using namespace pto;
 using V = Tile<Location::Vec, uint32_t, 1, 32, BankDistribution::Contiguous>;
-using G = global_tensor<const uint32_t, RowMajor<1, 32>>;
-void example(V &dst, const uint32_t *memory, V &offset) {
+using G = global_tensor<uint32_t, RowMajor<1, 32>>;
+[[gnu::always_inline]] inline void example(V &dst, uint32_t *memory, V &offset) {
   G gm(memory);
   MGATHER(dst, gm, offset);
 }
@@ -81,8 +81,8 @@ memory 指向对齐的 32 个可读 U32；offset 已按上述公式初始化；�
 #include <common/pto_tileop.hpp>
 using namespace pto;
 using V = Tile<Location::Vec, uint32_t, 1, 32, BankDistribution::Contiguous>;
-using G = global_tensor<const uint32_t, RowMajor<1, 32>>;
-void example_with_range(V &dst, const uint32_t *memory, V &offset) {
+using G = global_tensor<uint32_t, RowMajor<1, 32>>;
+[[gnu::always_inline]] inline void example_with_range(V &dst, uint32_t *memory, V &offset) {
   G gm(memory);
   MGATHER(dst, gm, offset, IndexedByteRange{0,124});
 }
@@ -90,21 +90,21 @@ void example_with_range(V &dst, const uint32_t *memory, V &offset) {
 
 ### 边界核对
 
-32个U32访问起点为0,4,…,124，包络完整结束于base+128；range{0,123}不覆盖最后一项，违反调用者合同。range{4,0}在本请求效果前拒绝。 验证方式为固定规范推导；示例未编译或运行硬件。
+32个U32访问起点为0,4,…,124，包络完整结束于base+128；range{0,123}不覆盖最后一项，违反调用者合同。range{4,0}在本请求效果前拒绝。
 
 ## 类型、布局与容量
+
+普通传输按 [TileCarrierOnlyDataTypeSupported](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/legality/dtype-layout.asl) 选择 8、16、32 或 64 位载体。64 位 Local 载体使用 M32。
 
 Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用 CUBE 别名、`SharedTile` 与 `global_tensor` 视图）见[公共类型与单位](../types.md)。
 
 | 数据形式 | payload 有效形状 | offset 有效形状 |
 | --- | --- | --- |
 | 非 packed | R×C | R×C |
-| packed 4-bit | R×(2C) | R×C |
 
-- payload、offset 的布局类应相同（RowMajor、CUBE_M16 或 CUBE_M32），物理列数和容量分别满足各自 dtype 的布局约束，不要求相同。
-- 普通 gather 按位搬运全部已分配的数值 dtype，包括 packed 4-bit；每种 dtype 仍须满足其布局合法性，M16 排除 b64，N8 不属于本族布局。
-- packed 4-bit 的 `offset[r,c]` 指向一个完整字节，按该 dtype 的低/高 nibble 顺序对应 payload 的 `[r,2c]` 和 `[r,2c+1]`。payload 有效列数必须为偶数；不能访问半对元素。例如 payload 有效形状 1×4 的 packed S4：一行四个逻辑元素由两个字节承载，offset 有效形状为 1×2，`offset[0,0]` 的字节对应 `[0,0]`/`[0,1]`，`offset[0,1]` 对应 `[0,2]`/`[0,3]`；1×3 的奇数列尾部无法配对，该形状非法。
-- 每个实际地址须满足非 packed payload 元素自然对齐；packed 对按一个字节访问。地址空间必须可访问且地址运算不溢出。
+- payload 与 offset 有效形状相同。各自按元素类型、容量和物理列数独立推导 M4/M8/M16/M32，64 位载体使用 M32。
+- 普通 gather 按位搬运已分配的 8、16、32、64 位数值载体。64 位 Local 数据使用 M32。
+- 每个实际地址须满足非 packed payload 元素自然对齐。地址空间必须可访问且地址运算不溢出。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
 ## 约束

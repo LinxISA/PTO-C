@@ -14,7 +14,7 @@
 
 浮点 NaN 比较仅 NE 为 true；signaling NaN 记录 invalid，正负零比较相等。Mode 编码 EQ/NE/LT/GT/LE/GE 为 0..5，6/7 保留。输入快照先于谓词、padding 和状态的原子发布，默认 Null padding 未定义。
 
-两个数值源的计算几何须匹配；谓词输出与数值源匹配逻辑有效行列、布局和比较 basis。谓词自身的物理列数、容量及 packing 按 [Predicate 布局](../predicate.md)独立推导。
+数值源与谓词输出的逻辑有效行列一致，M 布局分别推导，谓词 basis 为比较操作类型。谓词自身的物理列数、容量及 packing 按 [Predicate 布局](../predicate.md)独立推导。
 
 ## C++ 接口
 
@@ -74,7 +74,7 @@ S64 和 U64 数值输入支持 RowMajor 布局。使用 CUBE 布局时，仅支�
 
 - 谓词载体使用 [PredicateTile](../predicate.md)，不以普通 U8 Tile 代替。
 - 数值源允许等位宽非 packed backing 重解释；比较的操作数值类型由源合同确定。packed 4-bit 不参与等位宽重解释规则。
-- 两个数值源的计算几何须匹配；谓词输出与数值源匹配逻辑有效行列、布局和比较 basis。
+- 数值源与谓词输出的逻辑有效行列一致，M 布局分别推导，谓词 basis 为比较操作类型。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
 ## 约束

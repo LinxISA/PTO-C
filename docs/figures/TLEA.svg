@@ -33,16 +33,16 @@
   <text x="315" y="184" text-anchor="middle" class="dim">示例 element_bits=16（×2）</text>
   <line x1="384" y1="132" x2="444" y2="132" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <text x="500" y="60" text-anchor="middle" class="lbl">dst · 字节位移（S64）</text>
+  <text x="500" y="60" text-anchor="middle" class="lbl">dst · 字节位移（U64）</text>
   <rect class="dtile" x="450" y="72" width="100" height="120"/>
   <path class="dgrid" d="M 450 112 H 550 M 450 152 H 550"/>
   <g class="num" text-anchor="middle">
-    <text x="500" y="99">-2</text>
+    <text x="500" y="99">2⁶⁴ − 2</text>
     <text x="500" y="139">0</text>
     <text x="500" y="179">6</text>
   </g>
 
   <text x="30" y="232" class="dim">element_bits 必须为 8、16、32、64，不接受 0 或 packed 4-bit</text>
-  <text x="30" y="256" class="dim">S32/S64 源 → S64 目标（符号扩展）；U32/U64 源 → U64 目标（零扩展）</text>
+  <text x="30" y="256" class="dim">S32/S64 先符号扩展，U32/U64 先零扩展；结果均写入 U64</text>
   <text x="30" y="280" class="dim">结果取缩放乘积的低 64 位，不饱和、不产生溢出 fault；不访问 GM</text>
 </svg>

@@ -138,9 +138,11 @@ void cas32_without_range(uint32_t *memory, uint32_t *old_out,
 
 ### 边界核对
 
-32个U32访问起点为0,4,…,124，包络完整结束于base+128；range{0,123}不覆盖最后一项，违反调用者合同。range{4,0}在本请求效果前拒绝。 原值6、expected5、replacement9时返回6且内存保持6。 验证方式为固定规范推导；示例未编译或运行硬件。
+32个U32访问起点为0,4,…,124，包络完整结束于base+128；range{0,123}不覆盖最后一项，违反调用者合同。range{4,0}在本请求效果前拒绝。 原值6、expected5、replacement9时返回6且内存保持6。
 
 ## 类型、布局与容量
+
+本接口提供无符号整数重载。0.60 的[原子操作类型检查](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/memory/gm-atom-red.asl#L134-L182)按载体宽度判断此操作，最小宽度为 16 位。库对每个参数的类型要求见下表。
 
 Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用 CUBE 别名、`SharedTile` 与 `global_tensor` 视图）见[公共类型与单位](../types.md)。
 
@@ -149,7 +151,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | payload | observedOld、expected、replacement 同 dtype：U16、U32 或 U64 |
 | index dtype | S32、U32、S64 或 U64；不要求与 payload 宽度相同 |
 | 形状 | 四个计算视图具有相同逻辑有效行列，所有有效 lane 均有输入；物理列数、容量及各自 LB2 独立，不要求相同 |
-| 布局 | 四个计算视图布局类相同：RowMajor、CUBE_M16 或 CUBE_M32；不支持 N8，各自满足 dtype 对应的物理布局约束 |
+| 布局 | 四个计算视图的 M 布局分别推导；各自满足 dtype 对应的物理布局约束 |
 
 - 每个最终地址满足 payload 自然对齐：U16 为 2 B，U32 为 4 B，U64 为 8 B；完整元素可访问，地址运算不回绕。
 - 使用独立 observedOld；实现用 early-clobber 输出避免覆盖尚未读取的输入。
