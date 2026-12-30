@@ -23,17 +23,28 @@ slot 由 BroadcastByteOffset 选择。ROW 广播源可含多列；仅选择 slot
 声明于 `<common/pto_tileop.hpp>`，命名空间 `pto`：
 
 ```cpp
-template <unsigned BroadcastByteOffset = 0, typename D, typename A, typename B>
+// 普通 Tile 重载
+template <typename D, typename A, typename B, int BroadcastByteOffset = 0>
+void TROWEXPANDMUL(D &dst, A &src0, B &src1,
+        unsigned UserValidCol = 0, unsigned UserValidRow = 0,
+        unsigned UserPhysicalCol = 0);
+
+// Reader / Writer 重载
+template <unsigned BroadcastByteOffset, typename D, typename A, typename B>
+void TROWEXPANDMUL(D &&dst, A &&src0, B &&src1);
+
+// Reader / Writer 零偏移重载
+template <typename D, typename A, typename B>
 void TROWEXPANDMUL(D &&dst, A &&src0, B &&src1);
 ```
 
-BroadcastByteOffset 为编译期字节偏移，默认 0。
+BroadcastByteOffset 为编译期字节偏移，单位为字节。普通 Tile 重载的模板参数顺序为 `D`、`A`、`B`、`int BroadcastByteOffset = 0`，函数实参 `dst`、`src0`、`src1` 必填，`UserValidCol`、`UserValidRow`、`UserPhysicalCol` 可选且默认 0；Reader/Writer 重载的模板参数为无默认值的 `unsigned BroadcastByteOffset`，并另有省略该模板参数的零偏移重载，仅当 `dst` 为 Writer Part 或任一源为 Reader Part 时参与重载，等价于偏移 0。
 
 ### 模板参数
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
-| `BroadcastByteOffset` | ROW 广播字节偏移 | `0` |
+| `BroadcastByteOffset` | ROW 广播字节偏移，单位字节；普通 Tile 重载为 `int`（模板参数末位），Reader/Writer 重载为 `unsigned`（首位，无默认值） | 普通 Tile：`0`；Reader/Writer：显式给出，零偏移重载省略 |
 | `D` | `dst` 的类型，Local Tile；[Writable](../operand-roles.md#三类参数) | 由实参推导 |
 | `A` | `src0` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 | `B` | `src1` 的类型，Local Tile，广播源；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
@@ -47,8 +58,11 @@ D 为输出类型，A 为完整矩形源类型，B 为广播源类型。模板�
 | `dst` | out | 目标，结果存储与布局按本页合同 | 必填 |
 | `src0` | in | 第一数值输入 | 必填 |
 | `src1` | in | 第二数值输入，每行一个广播值 | 必填 |
+| `UserValidCol` | in | 普通 Tile 重载：本次有效列数；`0` 表示取 `src0` 的有效列数 | 普通 Tile：`0`；Reader/Writer：无此参数 |
+| `UserValidRow` | in | 普通 Tile 重载：本次有效行数；`0` 表示取 `src0` 的有效行数 | 普通 Tile：`0`；Reader/Writer：无此参数 |
+| `UserPhysicalCol` | in | 普通 Tile 重载：物理列数；`0` 表示取 `dst` 的物理列数 | 普通 Tile：`0`；Reader/Writer：无此参数 |
 
-所有普通函数实参必填。输出几何由 dst 的有效区域决定。有效形状：dst R×C，src0 R×C，src1 R×Cb（Cb≥1）。
+`dst`、`src0`、`src1` 必填；`UserValidCol`、`UserValidRow`、`UserPhysicalCol` 仅普通 Tile 重载接受，默认 0，非零时覆盖本次有效行列和物理列数（须通过合法性检查）。默认输出几何由 dst 的有效区域决定。有效形状：dst R×C，src0 R×C，src1 R×Cb（Cb≥1）。
 
 维度选择、计算区域校验及输出元数据遵守[公共有效维度规则](../types.md#有效维度与输出元数据)。
 

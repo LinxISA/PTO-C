@@ -23,7 +23,7 @@ dst[r,c] = 2^(src0[r,c] - src1[0,c])
 声明于 `<common/pto_tileop.hpp>`，命名空间 `pto`：
 
 ```cpp
-template <typename D, typename S, typename B>
+template <PadValue Pad = PadValue::Null, typename D, typename S, typename B>
 void TCOLEXPANDEX2DIF(D &&dst, S &&src0, B &&src1);
 ```
 
@@ -31,11 +31,12 @@ void TCOLEXPANDEX2DIF(D &&dst, S &&src0, B &&src1);
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
+| `Pad` | 有效区域外的填充方式：`PadValue::Zero`（0）、`Max`（1）、`Min`（2）、`Null`（3） | `PadValue::Null` |
 | `D` | `dst` 的类型，Local Tile；[Writable](../operand-roles.md#三类参数)，元素类型按配对表 | 由实参推导 |
 | `S` | `src0` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 | `B` | `src1` 的类型，Local Tile，广播源；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 
-D 为输出类型，S 为完整矩形源类型，B 为广播源类型。模板独立是为了容纳不同形状，dtype 配对遵守本页规则。源运算类型在 BSTART 统一指定，广播源与数据源使用同一源运算类型；省略 `B.DATR` 或选 DTYPE_NONE 时目标继承源类型。
+D 为输出类型，S 为完整矩形源类型，B 为广播源类型。模板独立是为了容纳不同形状，dtype 配对遵守本页规则。源运算类型在 BSTART 统一指定，广播源与数据源使用同一源运算类型；省略 `B.DATR` 或选 DTYPE_NONE 时目标继承源类型。`Pad` 为编译期填充方式，默认 `PadValue::Null`（未定义）；`Zero`、`Max`、`Min` 按所选 dtype 定义有效区域外的物理元素。
 
 ### 参数
 
@@ -89,6 +90,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | 掩码读取 | 某列只要有一个活动位置，就要读取广播源第 0 行该列的元素；整列都不活动时跳过这次读取 |
 | `src0`、`src1` | 结果为新目标；src0 及参与计算的广播值须已定义；未选中的广播值不做数值编码检查 |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果 |
+| 填充 | `Pad` 编译期选择有效区域外的填充值，默认 `PadValue::Null`（未定义）；`Zero`、`Max`、`Min` 按所选 dtype 定义有效区域外的物理元素 |
 | 同名源/目标 | 普通同名源/目标按操作前快照计算 |
 | 调用后的 `dst` | 除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状 |
 

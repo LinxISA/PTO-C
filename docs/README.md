@@ -1,6 +1,6 @@
 # PTO-C TileOP 接口规范
 
-本规范以 [PTO-Spec 0.60.0.0](https://github.com/PTO-ISA/pto-spec/tree/v0.60.0.0) 为指令语义基线，定义 TileOP 库接口。119 个操作页逐操作给出数学语义、C++ 接口、类型与约束。`TileReader` / `TileWriter` 分片接口及 `Readable` / `Writable` 操作数协议定义片段的借用与组装；当前库实现提供 Local TADD 的分片读写及非 INIT 阶段的 `TADD_ASS` 续接形式，不提供顺序片段迭代器，Shared 分片执行、运行期校验及其余操作的分片路径尚未实现。示例中的预期结果按接口合同和规范推导。
+本规范以 [PTO-Spec 0.60.0.0](https://github.com/PTO-ISA/pto-spec/tree/v0.60.0.0) 为指令语义基线，定义 TileOP 库接口。120 个操作页逐操作给出数学语义、C++ 接口、类型与约束。`TileReader` / `TileWriter` 分片接口及 `Readable` / `Writable` 操作数协议定义片段的借用与组装；当前库实现提供 Local TADD 的分片读写及非 INIT 阶段的 `TADD_ASS` 续接形式，不提供顺序片段迭代器，Shared 分片执行、运行期校验及其余操作的分片路径尚未实现。示例中的预期结果按接口合同和规范推导。
 
 {% if site.legacy_root %}替换前的旧版单页规范（0.59.1 基线）见[旧版归档](legacy/)，0.59 实现手册见[0.59 归档](0.59/)。旧版单页的页内锚点（如 `#TADD`）自动跳转到本站对应页面。{% endif %}
 
@@ -8,7 +8,7 @@
 
 | 入口 | 内容 |
 | --- | --- |
-| [操作索引](#操作索引) | 按功能查询 119 个操作页及其重载。 |
+| [操作索引](#操作索引) | 按功能查询 120 个操作页及其重载。 |
 | [Reader](reader.md) · [Writer](writer.md) | 公开声明、动态形状、阶段规则和完整示例；Writer 支持的操作清单见 Writer 页。 |
 | [编程模型](programming-model.md) | 单线程算子、Bank 行分布、CUBE 矩阵乘和 FP4 Attention 分片。 |
 | [常用术语](terms.md) | Tile、GM、Bank、存储位置与操作数协议等术语速查。 |
@@ -115,7 +115,7 @@
 
 | 操作 | 用途 |
 | --- | --- |
-| [TCI](isa/TCI.md) | 生成序列 `dst[r,c] = s + r*RowStep + c*ColStep`，不读取旧 dst。 |
+| [TCI](isa/TCI.md) | 生成序列 `dst[r,c] = s + c`（`descending=1` 为 `s - c`），不读取旧 dst。 |
 | [TCI_2D](isa/TCI_2D.md) | 生成序列 `dst[r,c] = s+r*row_step+c*col_step`，不读取旧 dst。 |
 | [TCI_COL](isa/TCI_COL.md) | 生成序列 `dst[r,c] = s+c`，不读取旧 dst。 |
 | [TCI_ROW](isa/TCI_ROW.md) | 生成序列 `dst[r,c] = s+r`，不读取旧 dst。 |
@@ -195,12 +195,13 @@
 | [TLEA](isa/TLEA.md) | 将元素索引转换为 64 位字节位移，不访问 GM。 |
 | [TIMG2COL](isa/TIMG2COL.md) | 从 GM feature-map 提取卷积窗口，输出 Local CUBE 或 Shared ND。 |
 
-### 规则地址原子写回（8 项）
+### 规则地址原子写回（9 项）
 
 | 操作 | 用途 |
 | --- | --- |
 | [TSTORE_ATOMIC_ADD](isa/TSTORE_ATOMIC_ADD.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old + src`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_AND](isa/TSTORE_ATOMIC_AND.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old & src`，无 Local 返回值。 |
+| [TSTORE_ATOMIC_CLR](isa/TSTORE_ATOMIC_CLR.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old & ~src`，清除 `src` 为 1 的位，无 Local 返回值。 |
 | [TSTORE_ATOMIC_DEC](isa/TSTORE_ATOMIC_DEC.md) | 按规则矩形 GM 地址逐元素原子更新：`new = (old == 0 \|\| old > src) ? src : old - 1`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_INC](isa/TSTORE_ATOMIC_INC.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old >= src ? 0 : old + 1`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_MAX](isa/TSTORE_ATOMIC_MAX.md) | 按规则矩形 GM 地址逐元素原子更新：`new = max(old, src)`，无 Local 返回值。 |

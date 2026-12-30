@@ -33,13 +33,13 @@ new = old | src
 | 重载 | `src` | `active` |
 | --- | --- | --- |
 | Local | Local RowMajor/M4/M8/M16/M32 | 无此参数 |
-| 谓词形式 | Local M4/M8/M16/M32 | 必填，Local PredicateReadable |
+| 谓词形式 | Local CUBE_M16/M32 | 必填，Local PredicateReadable |
 
 ```cpp
 template <GlobalMemoryView G, Readable S>
 void TSTORE_ATOMIC_OR(G &dst, S &&src);
 
-template <bool PredInv = false,
+template <auto PredInv = false,
           GlobalMemoryView G, Readable S, PredicateReadable P>
 void TSTORE_ATOMIC_OR(G &dst, S &&src, P &&active);
 ```
@@ -50,14 +50,14 @@ void TSTORE_ATOMIC_OR(G &dst, S &&src, P &&active);
 | --- | --- | --- |
 | `G` | [GlobalMemoryView](../types.md#globalmemoryview) 的元素类型、基址和访问属性 | 由实参推导 |
 | `S` | 对应函数参数的计算视图类型，约束见声明；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
-| `PredInv` | 谓词形式：是否反选 active | false |
+| `PredInv` | 谓词形式：仅接受 `bool` 模板实参且当前只允许 `false`；整型 PE mask 与 `true` 均被拒绝 | `false` |
 | `P` | 对应函数参数的计算视图类型，约束见声明；[PredicateReadable](../predicate.md) | 由实参推导 |
 
 | 参数 | 协议或存储角色 | 普通 Tile |
 | --- | --- | --- |
 | `src`（Local） | `Readable` | Local |
-| `src`（谓词形式） | `Readable` | Local CUBE |
-| `active`（谓词形式） | `PredicateReadable` | Local CUBE Predicate |
+| `src`（谓词形式） | `Readable` | Local CUBE_M16/M32 |
+| `active`（谓词形式） | `PredicateReadable` | Local CUBE_M16/M32 Predicate |
 
 ### 参数
 
@@ -94,13 +94,9 @@ using GM = global_tensor<uint32_t, RowMajor<32, 4>>;
   GM dst(memory);
   TSTORE_ATOMIC_OR<false>(dst, source, active);
 }
-[[gnu::always_inline]] inline void inverted_rows(uint32_t *memory, Cube &source, Pred &active) {
-  GM dst(memory);
-  TSTORE_ATOMIC_OR<true>(dst, source, active);
-}
 ```
 
-每个函数独立调用前将可读写且元素对齐的 `memory[128]` 初始化为 5，`source` 全部有效元素为 2。`active` 由调用者使用 TCMPS 对 U32 M32 输入逐元素与零比较（NE）得到，偶数行全真、奇数行全假。`selected_rows` 仅偶数行变为 7，奇数行保持 5；`inverted_rows` 反转所选行。U32 M32 单平面占 512 B，四 Bank 合计 2048 B，谓词按 PredicateCell 独立推导。
+调用前将可读写且元素对齐的 `memory[128]` 初始化为 5，`source` 全部有效元素为 2。`active` 由调用者使用 TCMPS 对 U32 M32 输入逐元素与零比较（NE）得到，偶数行全真、奇数行全假。`selected_rows` 仅偶数行变为 7，奇数行保持 5。U32 M32 单平面占 512 B，四 Bank 合计 2048 B，谓词按 PredicateCell 独立推导。当前只允许 `PredInv=false`；需要反选活动集合时，应在构造谓词时使用互补比较条件（例如将 `GE` 改为 `LT`），不能写 `PredInv=true`，该写法会在实例化时被拒绝。
 
 ### 边界核对
 
@@ -116,13 +112,13 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | --- | --- |
 | `src` dtype | U32/U64，GM dtype 相同 |
 | Local 源 | RowMajor/M4/M8/M16/M32，b64 使用 RowMajor/M32 |
-| `active` | Local CUBE，有效形状与源匹配，谓词和源分别推导 M 布局 |
+| `active` | Local CUBE_M16/M32，谓词与源的 BFractal 布局、有效行和有效列一致 |
 
 ## 约束
 
 | 约束的对象 | 条件 |
 | --- | --- |
-| `active` 形式 | 只允许 Local CUBE，有效形状与源匹配，谓词和源分别推导 M 布局；`PredInv` 默认 `false`，为 `true` 时反选 |
+| `active` 形式 | `src` 只允许 Local CUBE_M16/M32；谓词与源的 BFractal 布局、有效行和有效列必须一致；`PredInv` 仅接受 `bool` 类型实参且当前只允许 `false`，整型 PE mask 与 `true` 均被拒绝；需要反选时在构造谓词时使用互补条件 |
 | 未活动位置 | 固定 Zero=0，不更新 GM，不做 zero-fill |
 | 失败边界 | 同一请求若最后一个活动地址不可写，在首个原子效果前拒绝 |
 

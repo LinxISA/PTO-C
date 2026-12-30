@@ -23,7 +23,7 @@ dst[r,c] = log2(src[r,c])
 声明于 `<common/pto_tileop.hpp>`，命名空间 `pto`：
 
 ```cpp
-template <typename D, typename S>
+template <PadValue Pad = PadValue::Null, typename D, typename S>
 void TLG2(D &&dst, S &&src);
 ```
 
@@ -31,10 +31,11 @@ void TLG2(D &&dst, S &&src);
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
+| `Pad` | 有效区域外的填充方式：`PadValue::Zero`（0）、`Max`（1）、`Min`（2）、`Null`（3） | `PadValue::Null` |
 | `D` | `dst` 的类型，Local Tile；[Writable](../operand-roles.md#三类参数) | 由实参推导 |
 | `S` | `src` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 
-D/S 独立推导输出与输入视图类型；dst 为 out，src 为 in，均无默认实参。有效计算区域来自 src。源目标计算视图的 dtype、形状与布局须匹配。
+D/S 独立推导输出与输入视图类型；dst 为 out，src 为 in，均无默认实参。有效计算区域来自 src。源目标计算视图的 dtype、形状与布局须匹配。`Pad` 为编译期填充方式，默认 `PadValue::Null`（未定义）；`Zero`、`Max`、`Min` 按所选 dtype 定义有效区域外的物理元素。
 
 ### 参数
 
@@ -86,7 +87,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果 |
 | 目标与源同名 | 普通目标与源同名时执行 read-old/write-new |
 | 调用后的 `dst` | 除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状 |
-| 填充 | 省略 `B.DATR` 时 PadValue 默认 Null |
+| 填充 | `Pad` 编译期选择有效区域外的填充值，默认 `PadValue::Null`（未定义）；`Zero`、`Max`、`Min` 按所选 dtype 定义有效区域外的物理元素 |
 
 输入合法性、definedness、维度、容量和分配检查在发布前完成。[静态非法调用应诊断，动态非法绑定按架构 fault 处理](../elementwise-rules.md#readerwriter-与别名)。
 

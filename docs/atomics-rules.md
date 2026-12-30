@@ -27,6 +27,8 @@
 
 [选择码定义](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/memory/gm-atom-red-execution.asl) · [指令族与选择码组合](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/block/model/dispatch/tlsu-gm-atom-red.asl#L11-L20) · [规则矩形的 TSTORE 原子更新](isa/TSTORE.md#原子更新的约束)
 
+规则矩形的 TSTORE 原子写回使用独立的 CMode 选择，公开入口为 [TSTORE_ATOMIC_ADD](isa/TSTORE_ATOMIC_ADD.md)、[TSTORE_ATOMIC_MIN](isa/TSTORE_ATOMIC_MIN.md)、[TSTORE_ATOMIC_MAX](isa/TSTORE_ATOMIC_MAX.md)、[TSTORE_ATOMIC_CLR](isa/TSTORE_ATOMIC_CLR.md)、[TSTORE_ATOMIC_AND](isa/TSTORE_ATOMIC_AND.md)、[TSTORE_ATOMIC_OR](isa/TSTORE_ATOMIC_OR.md)、[TSTORE_ATOMIC_XOR](isa/TSTORE_ATOMIC_XOR.md)、[TSTORE_ATOMIC_INC](isa/TSTORE_ATOMIC_INC.md)、[TSTORE_ATOMIC_DEC](isa/TSTORE_ATOMIC_DEC.md)。其中 [TSTORE_ATOMIC_CLR](isa/TSTORE_ATOMIC_CLR.md) 直接按 `old & ~src` 清除 `src` 为 1 的位；`TSTORE_ATOMIC_AND` 是 `old & src` 语义入口，0.60 先按元素位宽对源取反再以 CLR 提交。
+
 ## 公共参数合同
 
 | 参数 | 方向/单位 | 要求 |

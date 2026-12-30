@@ -93,7 +93,7 @@
 
 | 操作 | 用途 |
 | --- | --- |
-| [TCI](TCI.md) | 生成序列 `dst[r,c] = s + r*RowStep + c*ColStep`，不读取旧 dst。 |
+| [TCI](TCI.md) | 生成序列 `dst[r,c] = s + c`（`descending=1` 为 `s - c`），不读取旧 dst。 |
 | [TCI_2D](TCI_2D.md) | 生成序列 `dst[r,c] = s+r*row_step+c*col_step`，不读取旧 dst。 |
 | [TCI_COL](TCI_COL.md) | 生成序列 `dst[r,c] = s+c`，不读取旧 dst。 |
 | [TCI_ROW](TCI_ROW.md) | 生成序列 `dst[r,c] = s+r`，不读取旧 dst。 |
@@ -179,6 +179,7 @@
 | --- | --- |
 | [TSTORE_ATOMIC_ADD](TSTORE_ATOMIC_ADD.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old + src`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_AND](TSTORE_ATOMIC_AND.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old & src`，无 Local 返回值。 |
+| [TSTORE_ATOMIC_CLR](TSTORE_ATOMIC_CLR.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old & ~src`，清除 `src` 为 1 的位，无 Local 返回值。 |
 | [TSTORE_ATOMIC_DEC](TSTORE_ATOMIC_DEC.md) | 按规则矩形 GM 地址逐元素原子更新：`new = (old == 0 \|\| old > src) ? src : old - 1`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_INC](TSTORE_ATOMIC_INC.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old >= src ? 0 : old + 1`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_MAX](TSTORE_ATOMIC_MAX.md) | 按规则矩形 GM 地址逐元素原子更新：`new = max(old, src)`，无 Local 返回值。 |
@@ -315,6 +316,7 @@
 | TSTORE | [TSTORE](TSTORE.md) |
 | TSTORE_ATOMIC_ADD | [TSTORE_ATOMIC_ADD](TSTORE_ATOMIC_ADD.md) |
 | TSTORE_ATOMIC_AND | [TSTORE_ATOMIC_AND](TSTORE_ATOMIC_AND.md) |
+| TSTORE_ATOMIC_CLR | [TSTORE_ATOMIC_CLR](TSTORE_ATOMIC_CLR.md) |
 | TSTORE_ATOMIC_DEC | [TSTORE_ATOMIC_DEC](TSTORE_ATOMIC_DEC.md) |
 | TSTORE_ATOMIC_INC | [TSTORE_ATOMIC_INC](TSTORE_ATOMIC_INC.md) |
 | TSTORE_ATOMIC_MAX | [TSTORE_ATOMIC_MAX](TSTORE_ATOMIC_MAX.md) |

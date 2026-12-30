@@ -100,20 +100,21 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 ## 原子更新
 
-`TSTORE_ATOMIC_ADD`、`TSTORE_ATOMIC_MIN`、`TSTORE_ATOMIC_MAX`、`TSTORE_ATOMIC_AND`、`TSTORE_ATOMIC_OR`、`TSTORE_ATOMIC_XOR`、`TSTORE_ATOMIC_INC`、`TSTORE_ATOMIC_DEC` 按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。地址由 GM base、行距和逻辑列计算，不接受 indexed offset。
+`TSTORE_ATOMIC_ADD`、`TSTORE_ATOMIC_MIN`、`TSTORE_ATOMIC_MAX`、`TSTORE_ATOMIC_CLR`、`TSTORE_ATOMIC_AND`、`TSTORE_ATOMIC_OR`、`TSTORE_ATOMIC_XOR`、`TSTORE_ATOMIC_INC`、`TSTORE_ATOMIC_DEC` 按规则矩形 GM 地址逐元素原子更新，无 Local 返回值。地址由 GM base、行距和逻辑列计算，不接受 indexed offset。
 
 | 接口 | 每个活动位置以旧 GM 值 `old` 执行 | `src` dtype（GM dtype 相同） |
 | --- | --- | --- |
 | `TSTORE_ATOMIC_ADD` | `new = old + src` | FP16/BF16/FP32/S32/U32/U64 |
 | `TSTORE_ATOMIC_MIN` | `new = min(old, src)` | S32/S64/U32/U64 |
 | `TSTORE_ATOMIC_MAX` | `new = max(old, src)` | S32/S64/U32/U64 |
+| `TSTORE_ATOMIC_CLR` | `new = old & ~src` | U32/U64 |
 | `TSTORE_ATOMIC_AND` | `new = old & src` | U32/U64 |
 | `TSTORE_ATOMIC_OR` | `new = old \| src` | U32/U64 |
 | `TSTORE_ATOMIC_XOR` | `new = old ^ src` | U32/U64 |
 | `TSTORE_ATOMIC_INC` | `new = old >= src ? 0 : old + 1` | U32 |
 | `TSTORE_ATOMIC_DEC` | `new = (old == 0 \|\| old > src) ? src : old - 1` | U32 |
 
-INC/DEC 的 `src` 表示 limit。
+INC/DEC 的 `src` 表示 limit。`TSTORE_ATOMIC_CLR` 直接以 `src` 为清位掩码，清除 `old` 中 `src` 为 1 的位；`TSTORE_ATOMIC_AND` 按 `old & src` 语义由库先对 `src` 按元素位宽取反（`TNOT`），再调用 `TSTORE_ATOMIC_CLR` 提交，两个入口的调用者均传入原始 `src`。
 
 - 整数 ADD 按目标位宽取模，MIN/MAX 按 dtype 符号比较，位运算仅使用目标有效位。
 - INC 以 `src` 为 limit，`old≥limit` 时写 0；DEC 在 `old=0` 或 `old>limit` 时写 limit，否则写 `old−1`。INC 的 limit0 始终写 0，DEC 的 old0 写 limit。
@@ -122,13 +123,13 @@ INC/DEC 的 `src` 表示 limit。
 
 ### 重载
 
-规则地址原子写回见 [TSTORE_ATOMIC_ADD](TSTORE_ATOMIC_ADD.md) 及其同族入口：[TSTORE_ATOMIC_MIN](TSTORE_ATOMIC_MIN.md)、[TSTORE_ATOMIC_MAX](TSTORE_ATOMIC_MAX.md)、[TSTORE_ATOMIC_AND](TSTORE_ATOMIC_AND.md)、[TSTORE_ATOMIC_OR](TSTORE_ATOMIC_OR.md)、[TSTORE_ATOMIC_XOR](TSTORE_ATOMIC_XOR.md)、[TSTORE_ATOMIC_INC](TSTORE_ATOMIC_INC.md)、[TSTORE_ATOMIC_DEC](TSTORE_ATOMIC_DEC.md)。
+规则地址原子写回见 [TSTORE_ATOMIC_ADD](TSTORE_ATOMIC_ADD.md) 及其同族入口：[TSTORE_ATOMIC_MIN](TSTORE_ATOMIC_MIN.md)、[TSTORE_ATOMIC_MAX](TSTORE_ATOMIC_MAX.md)、[TSTORE_ATOMIC_CLR](TSTORE_ATOMIC_CLR.md)、[TSTORE_ATOMIC_AND](TSTORE_ATOMIC_AND.md)、[TSTORE_ATOMIC_OR](TSTORE_ATOMIC_OR.md)、[TSTORE_ATOMIC_XOR](TSTORE_ATOMIC_XOR.md)、[TSTORE_ATOMIC_INC](TSTORE_ATOMIC_INC.md)、[TSTORE_ATOMIC_DEC](TSTORE_ATOMIC_DEC.md)。
 
 ```cpp
 template <GlobalMemoryView G, Readable S>
 void TSTORE_ATOMIC_ADD(G &dst, S &&src);
 
-template <bool PredInv = false,
+template <auto PredInv = false,
           GlobalMemoryView G, Readable S, PredicateReadable P>
 void TSTORE_ATOMIC_ADD(G &dst, S &&src, P &&active);
 ```
@@ -136,20 +137,20 @@ void TSTORE_ATOMIC_ADD(G &dst, S &&src, P &&active);
 | 重载 | `src` | `active` |
 | --- | --- | --- |
 | Local | Local RowMajor/M4/M8/M16/M32 | 无此参数 |
-| 谓词形式 | Local M4/M8/M16/M32 | 必填，Local PredicateReadable |
+| 谓词形式 | Local CUBE_M16/M32 | 必填，Local PredicateReadable |
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
 | `G` | GlobalMemoryView 的元素类型、基址和访问属性 | 由实参推导 |
 | `S` | 对应函数参数的计算视图类型，约束见声明 | 由实参推导 |
-| `PredInv` | 谓词形式：是否反选 active | false |
+| `PredInv` | 谓词形式：仅接受 `bool` 模板实参且当前只允许 `false`；整型 PE mask 与 `true` 均被拒绝 | `false` |
 | `P` | 对应函数参数的计算视图类型，约束见声明 | 由实参推导 |
 
 | 参数 | 协议或存储角色 | 普通 Tile |
 | --- | --- | --- |
 | `src`（Local） | `Readable` | Local |
-| `src`（谓词形式） | `Readable` | Local CUBE |
-| `active`（谓词形式） | `PredicateReadable` | Local CUBE Predicate |
+| `src`（谓词形式） | `Readable` | Local CUBE_M16/M32 |
+| `active`（谓词形式） | `PredicateReadable` | Local CUBE_M16/M32 Predicate |
 
 | 参数 | 方向 | 含义及单位 | 默认值 |
 | --- | --- | --- | --- |
@@ -164,7 +165,7 @@ Predicate 的每个有效逻辑位置是一个布尔条件，规则见 [Predicat
 - 普通写回使用 `Canonicalize=0, CMode=0`。原子写回由 B.DATR 的 `Canonicalize=1` 与 CMode 选择，B.CATR 省略或设置 `atom=0`。LB2 表示 GM 物理列数，默认 1，必须覆盖 ValidCol。B.IOR 行距以字节为单位。源的 CELL 排列由 Local 描述符决定。
 - 对相同地址的每个活动位置分别执行一次读改写，按实际执行次序取旧值。不同宽度的部分重叠访问会被拒绝。预检失败时本 Core 的本次请求没有原子副作用。首个更新提交后，剩余更新须各完成一次。[指令合同](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/memory-and-data-movement/regular/TSTORE.asl#L35-L59)
 - Local 源支持 RowMajor/M4/M8/M16/M32，b64 使用 RowMajor/M32；原子族同样只接收 Local 源。
-- `active` 形式只允许 Local CUBE，有效形状与源匹配，谓词和源分别推导 M 布局；`PredInv` 默认 `false`，为 `true` 时反选。未活动位置不更新 GM，不做 zero-fill。
+- `active` 形式只允许 Local CUBE_M16/M32；谓词与源的 BFractal 布局、有效行和有效列必须一致。`PredInv` 仅接受 `bool` 模板实参且当前只允许 `false`；整型 PE mask 与 `true` 均被拒绝。需要反选时在构造谓词时使用互补条件（例如将 `GE` 改为 `LT`）。未活动位置不更新 GM，不做 zero-fill。
 - 有效行列来自源计算视图。GM 元素类型与源相同，访问地址须满足该元素的读写权限和对齐。
 - 本请求先快照源并探测全部活动地址，成功后逐元素提交原子更新。谓词关闭的位置不访问 GM。一个请求的失败不撤回其他执行者已经提交的更新。
 - 同一请求若最后一个活动地址不可写，在首个原子效果前拒绝该请求。
@@ -194,10 +195,6 @@ using GM = global_tensor<uint32_t, RowMajor<32, 4>>;
   GM dst(memory);
   TSTORE_ATOMIC_ADD<false>(dst, source, active);
 }
-[[gnu::always_inline]] inline void inverted_rows(uint32_t *memory, Cube &source, Pred &active) {
-  GM dst(memory);
-  TSTORE_ATOMIC_ADD<true>(dst, source, active);
-}
 ```
 
-每个函数独立调用前将可读写且元素对齐的 `memory[128]` 初始化为 5，`source` 全部有效元素为 1。`active` 由调用者使用 TCMPS 对 U32 M32 输入逐元素与零比较（NE）得到，偶数行全真、奇数行全假。`selected_rows` 仅偶数行变为 6，奇数行保持 5；`inverted_rows` 反转所选行。U32 M32 单平面占 512 B，四 Bank 合计 2048 B，谓词按 PredicateCell 独立推导。
+调用前将可读写且元素对齐的 `memory[128]` 初始化为 5，`source` 全部有效元素为 1。`active` 由调用者使用 TCMPS 对 U32 M32 输入逐元素与零比较（NE）得到，偶数行全真、奇数行全假。`selected_rows` 仅偶数行变为 6，奇数行保持 5。U32 M32 单平面占 512 B，四 Bank 合计 2048 B，谓词按 PredicateCell 独立推导。当前只允许 `PredInv=false`；需要反选活动集合时，应在构造谓词时使用互补比较条件（例如将 `GE` 改为 `LT`），不能写 `PredInv=true`，该写法会在实例化时被拒绝。

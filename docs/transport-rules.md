@@ -29,7 +29,7 @@ Shared 转换源接受合法 Reader 描述，Shared 目标接受 Writer 描述�
 
 ## MCOPY
 
-GM 与当前 Core 的 Shared Memory 之间的按字节矩形搬运，入口与方向由 [MCOPY_LD](isa/MCOPY_LD.md)、[MCOPY_ST](isa/MCOPY_ST.md) 定义。不绑定 Tile 操作数，不分配 Local 容量，不做类型转换；两侧行距独立，行间间隙保持原值。实参类型区分地址空间，两个实参同属一个地址空间时拒绝。维度、绑定与失败合同见两操作页。
+GM 与当前 Core 的 Shared Memory 之间的按字节矩形搬运，ISA 操作名为 `MCOPY`，C++ 入口与方向由 [MCOPY_LD](isa/MCOPY_LD.md)、[MCOPY_ST](isa/MCOPY_ST.md) 定义。两个入口均按 `row_bytes, rows, gm_base, shared_base, gm_row_pitch, shared_row_pitch` 接收六个普通函数实参，两个基址均为字节地址，`row_bytes` 与两个行距均以字节为单位；方向仅由入口名及 ISA 操作的 `B.DATR.C` 选择，参数类型不区分地址空间。调用者须传入合法 GM/Shared 字节地址和行距。不绑定 Tile 操作数，不分配 Local 容量，不做类型转换；两侧行距独立，行间间隙保持原值。维度、绑定与失败合同见两操作页。
 
 ## TPREFETCH
 

@@ -1,6 +1,6 @@
 # PTO-C TileOP 接口规范 · GitHub Pages
 
-- [Reader / Writer 接口规范](https://linxisa.github.io/PTO-C/)：119 个操作页、公共参考与编程模型；逐操作给出数学语义、C++ 接口、类型与约束，含全站搜索。旧版单页的页内锚点（如 `#TADD`）自动跳转到对应页面。
+- [Reader / Writer 接口规范](https://linxisa.github.io/PTO-C/)：120 个操作页、公共参考与编程模型；逐操作给出数学语义、C++ 接口、类型与约束，含全站搜索。旧版单页的页内锚点（如 `#TADD`）自动跳转到对应页面。
 - [旧版归档](https://linxisa.github.io/PTO-C/legacy/)：替换前的单页规范（0.59.1 基线）原样归档。
 - [0.59 (old) 实现手册](https://linxisa.github.io/PTO-C/0.59/)：归档原主站页面，保留操作正文和章节锚点。
 

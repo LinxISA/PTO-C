@@ -8,7 +8,7 @@
 
 ## 参数约定
 
-ROW 族提供编译期 BroadcastByteOffset，默认 0，单位为字节；COL 族不提供该参数。所有普通函数实参必填。偏移选择及布局约束见 [广播偏移](#广播偏移)。
+ROW 族提供编译期 BroadcastByteOffset，单位为字节；COL 族不提供该参数。TROWEXPAND 与 TROWEXPANDADD/SUB/MUL/MAX/MIN 的普通 Tile 重载使用 `int BroadcastByteOffset = 0`（位于模板参数末尾），`dst` 与源必填；其中 TROWEXPANDADD/SUB/MUL/MAX/MIN 另接受可选的 `unsigned UserValidCol = 0, UserValidRow = 0, UserPhysicalCol = 0`。这些入口的 Reader/Writer 重载使用无默认值的 `unsigned BroadcastByteOffset`，所有函数实参必填，并另有省略偏移的零偏移重载（仅在目标为 Writer Part 或源含 Reader Part 时参与匹配）。TROWEXPANDEX2DIF 使用 SFU 入口 `int BroadcastByteOffset = 0`，函数实参均必填。偏移选择及布局约束见 [广播偏移](#广播偏移)。
 
 ## 参数、形状和运算
 
@@ -64,9 +64,9 @@ dst 为 Writable，所有源为 Readable，但广播源必须保留其行/列语
 
 ## 广播偏移
 
-ROW 族七个入口（TROWEXPAND、ADD、SUB、MUL、MAX、MIN、EX2DIF）均使用首个模板参数 `unsigned BroadcastByteOffset = 0`。例如 `TROWEXPANDADD<2>(dst, matrix, row_values)` 在 FP16 CUBE 布局中选取 row_values 每行的第 1 列。COL 族没有这一参数。
+ROW 族的偏移参数在各公开路径中形式不同：TROWEXPAND 与 TROWEXPANDADD/SUB/MUL/MAX/MIN 的普通 Tile 重载为模板参数末位的 `int BroadcastByteOffset = 0`，Reader/Writer 重载为首位且无默认值的 `unsigned BroadcastByteOffset`，另有省略偏移的 Reader/Writer 零偏移重载；TROWEXPANDEX2DIF 为 SFU 入口的 `int BroadcastByteOffset = 0`（后接 `PadValue Pad = PadValue::Null`）。例如 `TROWEXPANDADD<2>(dst, matrix, row_values)` 经 Reader/Writer 的 `unsigned BroadcastByteOffset` 重载，在 FP16 CUBE 布局中选取 row_values 每行的第 1 列。COL 族没有这一参数。
 
-RowMajor 视图取偏移 0。Local M 布局用 B.DATR.RMode 的三位编码字节偏移，范围为 0..7。偏移须小于 128/M 字节，并按元素宽度 E 对齐。所选列 slot = offset/E 须小于广播源有效列数和 CELL 列数。M4、M8、M16 的编码上限均为 7，M32 为 3。64 位元素在 M32 中按双 CELL 存储，只能取偏移 0。[行广播合同](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/reduce-and-expand/row-expansion/TROWEXPANDADD.asl#L5-L12)
+RowMajor 视图取偏移 0。Local M 布局用 B.DATR.RMode 的三位编码字节偏移，范围为 0..7。偏移须小于 128/M 字节，并按元素宽度 E 对齐。所选列 slot = offset/E 须小于广播源有效列数和 CELL 列数。M4、M8、M16 的编码上限均为 7，M32 为 3。64 位元素在 M32 中按双 CELL 存储，只能取偏移 0。普通 Tile 与 Reader/Writer ROW 展开路径的偏移上界、对齐与广播源形状检查由库侧 `PTO_ROW_EXPAND_OFFSET_CHECK` 实施。[行广播合同](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/reduce-and-expand/row-expansion/TROWEXPANDADD.asl#L5-L12)
 
 该偏移只选择已绑定广播源的首个逻辑 CELL 组内的位置；读取更后面的组时先使用 Reader 的 CELL 偏移。两个偏移单位不同：Reader 偏移为 128 B，BroadcastByteOffset 为 CELL 组内每行的字节偏移。输入可用 Reader，输出可用 Writer，偏移规则作用于各自 Part。偏移非法的静态调用应诊断。
 

@@ -25,7 +25,7 @@ dst[r,c] = 2^(src0[r,c] - src1[r,c])
 声明于 `<common/pto_tileop.hpp>`，命名空间 `pto`：
 
 ```cpp
-template <typename D, typename A, typename B>
+template <PadValue Pad = PadValue::Null, typename D, typename A, typename B>
 void TEX2DIF(D &&dst, A &&src0, B &&src1);
 ```
 
@@ -33,11 +33,12 @@ void TEX2DIF(D &&dst, A &&src0, B &&src1);
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
+| `Pad` | 有效区域外的填充方式：`PadValue::Zero`（0）、`Max`（1）、`Min`（2）、`Null`（3） | `PadValue::Null` |
 | `D` | `dst` 的类型，Local Tile；[Writable](../operand-roles.md#三类参数)，元素类型按配对表 | 由实参推导 |
 | `A` | `src0` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 | `B` | `src1` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 
-D/A/B 分别是输出/左输入/右输入的计算视图；dst 为 out，src0/1 为 in，无默认参数。两个源使用相同的源运算类型；省略 `B.DATR` 或选 DTYPE_NONE 时目标继承源类型。
+D/A/B 分别是输出/左输入/右输入的计算视图；dst 为 out，src0/1 为 in，无默认参数。两个源使用相同的源运算类型；省略 `B.DATR` 或选 DTYPE_NONE 时目标继承源类型。`Pad` 为编译期填充方式，默认 `PadValue::Null`（未定义）；`Zero`、`Max`、`Min` 按所选 dtype 定义有效区域外的物理元素。
 
 ### 参数
 
@@ -91,6 +92,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | 本次计算区域 | 两轴均须为正，不超过各计算视图的物理行列 |
 | src0、src1 | 普通 Local 形式匹配逻辑有效形状。四 Bank 同类型执行路径还逐片匹配容量、有效行数、物理列和有效列，结果继承主源分布 |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果 |
+| 填充 | `Pad` 编译期选择有效区域外的填充值，默认 `PadValue::Null`（未定义）；`Zero`、`Max`、`Min` 按所选 dtype 定义有效区域外的物理元素 |
 | 同名源/目标 | 普通同名源/目标按操作前快照计算 |
 | 调用后的 `dst` | 除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状 |
 

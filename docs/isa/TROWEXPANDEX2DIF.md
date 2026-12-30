@@ -23,17 +23,19 @@ dst[r,c] = 2^(src0[r,c] - src1[r,slot])
 声明于 `<common/pto_tileop.hpp>`，命名空间 `pto`：
 
 ```cpp
-template <unsigned BroadcastByteOffset = 0, typename D, typename S, typename B>
+template <int BroadcastByteOffset = 0, PadValue Pad = PadValue::Null,
+          typename D, typename S, typename B>
 void TROWEXPANDEX2DIF(D &&dst, S &&src0, B &&src1);
 ```
 
-BroadcastByteOffset 为编译期字节偏移，默认 0。
+BroadcastByteOffset 为编译期字节偏移（`int`），默认 0；Pad 为编译期填充方式，默认 `PadValue::Null`。
 
 ### 模板参数
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
-| `BroadcastByteOffset` | ROW 广播字节偏移 | `0` |
+| `BroadcastByteOffset` | ROW 广播字节偏移，单位字节；编译期 0..7，非零仅 CUBE | `0` |
+| `Pad` | 有效区域外的填充方式：`PadValue::Zero`（0）、`Max`（1）、`Min`（2）、`Null`（3） | `PadValue::Null` |
 | `D` | `dst` 的类型，Local Tile；[Writable](../operand-roles.md#三类参数)，元素类型按配对表 | 由实参推导 |
 | `S` | `src0` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 | `B` | `src1` 的类型，Local Tile，广播源；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
@@ -46,7 +48,7 @@ D 为输出类型，S 为完整矩形源类型，B 为广播源类型。模板�
 | --- | --- | --- | --- |
 | `dst` | out | 目标，Local Tile；有效形状与 src0 相同，可为扩宽的 FP32 | 必填 |
 | `src0` | in | 第一数值输入，被减数 | 必填 |
-| `src1` | in | 第二数值输入，广播源 M×1；有效行数等于目标有效行数 | 必填 |
+| `src1` | in | 第二数值输入，广播源 R×Cb（Cb≥1）；有效行数等于目标有效行数，有效列数须覆盖所选 slot | 必填 |
 
 维度选择、计算区域校验及输出元数据遵守[公共有效维度规则](../types.md#有效维度与输出元数据)。
 
@@ -79,7 +81,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | FP16→FP16、FP16→FP32、BF16→BF16、BF16→FP32、FP32→FP32 | 各 Local 操作数独立推导 M4/M8/M16/M32 布局、物理列和容量，广播关系按有效形状确定 |
 
 - 每个源可使用等位宽的非打包载体；物理容量按各自 dtype 推导。
-- [广播偏移规则与 ROW 广播源形状合同见广播规则](../broadcast-rules.md#广播偏移)：偏移须为元素字节数的倍数，slot 落在广播源有效列数及每 CELL 逻辑列数内。
+- [广播偏移规则与 ROW 广播源形状合同见广播规则](../broadcast-rules.md#广播偏移)：`BroadcastByteOffset` 须在 0..7 内且为元素字节数的倍数，非零仅限 CUBE；slot 须落在广播源有效列数及每 CELL 逻辑列数内。
 - 不接受 Shared handle 代替 Local 数学输入。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
@@ -88,11 +90,12 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | 约束的对象 | 条件 |
 | --- | --- |
 | 本次计算区域 | 两轴均须为正，不超过各计算视图的物理行列 |
-| 广播源形状 | 广播源的有效行数必须等于目标的有效行数 |
-| 广播列选择 | BroadcastByteOffset 须按元素对齐、小于每行的可用字节，且所选列同时落在本 CELL 与有效列范围内 |
+| 广播源形状 | 广播源有效行数等于目标有效行数；有效形状 R×Cb（Cb≥1），有效列数须大于所选 slot |
+| 广播列选择 | `BroadcastByteOffset` 在 0..7 内、按元素字节对齐，非零仅限 CUBE 布局；slot = `BroadcastByteOffset` / 元素字节数，须小于广播源 `CubeCellCols` 与有效列数，且有效列数不超过物理列数；运行时 `ValidCol > slot`，否则 trap |
 | 掩码读取 | 某行没有活动位置时，不读取该行的广播值 |
 | `src0`、`src1` | 结果为新目标；src0 及被选中的广播值须已定义；未选中的广播值不做数值编码检查 |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果 |
+| 填充 | `Pad` 编译期选择有效区域外的填充值，默认 `PadValue::Null`（未定义）；`Zero`、`Max`、`Min` 按所选 dtype 定义有效区域外的物理元素 |
 | 同名源/目标 | 普通同名源/目标按操作前快照计算 |
 | 调用后的 `dst` | 除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状 |
 

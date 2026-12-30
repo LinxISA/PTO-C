@@ -10,7 +10,7 @@
 
 ## 数学语义
 
-LB0、LB1、LB2 分别绑定 ValidCol、ValidRow、TotalCol。Local 重载以显式 groupRows 或省略时的 dst.ValidRow 作为本次 ValidRow，范围为 1..M。Shared 重载按完整 parent 的有效行列和物理列数提交。
+LB0、LB1、LB2 分别绑定 ValidCol、ValidRow、TotalCol。Local 重载以显式 groupRows 或省略时的 dst.ValidRow 作为本次 ValidRow，范围为 1..M。Shared 直接输出与 TIMG2COL_SPART 重载按完整 parent 的有效行列和物理列数提交；Shared Writer 重载按 Writer 分片绑定的有效行列与 parent 物理列数提交，并遵守 `B.VIEW.DST` 阶段协议。
 
 Shared 的 TotalCol 是持久化 ND 行距。Local 的 TotalCol 表示等价 ND 中间矩阵的行距。[Local 目标检查](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/block/model/dispatch/timg2col-execution.asl#L169-L180)按容量、TotalCol 和元素类型推导 M，ValidCol 给出每行实际写入的列数。下例两者均为 16。
 
@@ -37,35 +37,51 @@ K = KH * KW * C1 * C0
 声明于 `<common/pto_tileop.hpp>`，命名空间 `pto`：
 
 ```cpp
-struct TIMG2COLParams { uint64_t param0, param1, param2; };
+struct TIMG2COLParams {
+  uint64_t param0 = 0, param1 = 0, param2 = 0;
+};
 
-template <LayoutCvtEnum SourceOrder = NORM,
-          FullLocalCube D, GlobalMemoryView G>
-[[gnu::always_inline]] inline void TIMG2COL(D &dst, const G &src,
+// Local：TIMG2COLParams 形式（无 SourceOrder）
+template <typename D, typename G>
+void TIMG2COL(D &dst, const G &src, TIMG2COLParams params);
+
+// Local：三参数字形式（SourceOrder 默认 NORM，且仅支持 NORM）
+template <LayoutCvtEnum SourceOrder = NORM, typename D, typename G>
+void TIMG2COL(D &dst, const G &src,
               uint64_t param0, uint64_t param1, uint64_t param2);
 
-template <LayoutCvtEnum SourceOrder = NORM,
-          FullLocalCube D, GlobalMemoryView G>
-[[gnu::always_inline]] inline void TIMG2COL(D &dst, const G &src, uint64_t param0,
-              uint64_t param1, uint64_t param2, size_t groupRows);
+// Local：显式 groupRows 形式（无 SourceOrder）
+template <typename D, typename G>
+void TIMG2COL(D &dst, const G &src, uint64_t param0, uint64_t param1,
+              uint64_t param2, size_t groupRows);
 
-template <LayoutCvtEnum SourceOrder, typename Shape, GlobalMemoryView G>
-[[gnu::always_inline]] inline void TIMG2COL(SharedTile<Shape> &dst, const G &src, TIMG2COLParams params);
+// Shared：Writer 输出形式（SourceOrder 默认 NORM）
+template <LayoutCvtEnum SourceOrder = NORM, typename D, typename G>
+void TIMG2COL(D &&dst, const G &src, TIMG2COLParams params);
+
+// Shared：直接输出形式（SourceOrder 默认 NORM，src 为非常量引用）
+template <LayoutCvtEnum SourceOrder = NORM, typename Shape, typename G>
+void TIMG2COL(SharedTile<Shape> &dst, G &src, TIMG2COLParams params);
 ```
 
-| 重载 | 输出 | 参数形式 | 本次有效行数 |
+另有 `TIMG2COL_SPART(SharedTile<Shape> &dst, G &src, TIMG2COLParams params)`，模板参数与 Shared 直接输出形式相同（`SourceOrder` 默认 `NORM`，`src` 为非常量引用），以单条 `B.IOS` 发布完整 Shared parent；Shared Writer 分片输出使用上方 `TIMG2COL` 重载。
+
+| 重载 | 输出 | 模板/参数形式 | 本次有效行数 |
 | --- | --- | --- | --- |
-| Local 隐式行数 | 完整 Local CUBE | 三个参数字 | dst 的 ValidRow |
-| Local 显式行数 | 完整 Local CUBE | 三个参数字及 groupRows | groupRows |
-| Shared | 完整 SharedTile | TIMG2COLParams | 目标的 ValidRow |
+| Local，TIMG2COLParams | 完整 Local CUBE | 无 `SourceOrder`；`params` | dst 的 ValidRow |
+| Local，三参数字 | 完整 Local CUBE | `SourceOrder = NORM`，仅支持 NORM；`param0`、`param1`、`param2` | dst 的 ValidRow |
+| Local，显式 groupRows | 完整 Local CUBE | 无 `SourceOrder`；`param0`、`param1`、`param2`、`groupRows` | groupRows |
+| Shared，Writer 输出 | Shared Writer Part | `SourceOrder = NORM`（可选 `DN2ND`）；`params` | Writer 分片有效行数 |
+| Shared，直接输出 | 完整 SharedTile | `SourceOrder = NORM`（可选 `DN2ND`）；`src` 为非常量引用；`params` | 目标的 ValidRow |
+| TIMG2COL_SPART | 完整 SharedTile | `SourceOrder = NORM`（可选 `DN2ND`）；`src` 为非常量引用；`params` | 目标的 ValidRow |
 
 ### 模板参数
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
-| `SourceOrder` | GM 图像顺序 NORM=NHWC、DN2ND=NCHW | Local 重载默认 `NORM`；Shared 重载显式指定 |
-| `D` | Local 目标 Tile 类型 | 由实参推导 |
-| `G` | GM 视图的元素类型、基址和访问属性；[GlobalMemoryView](../types.md#globalmemoryview) | 由实参推导 |
+| `SourceOrder` | GM 图像顺序 NORM=NHWC、DN2ND=NCHW；Local 的 TIMG2COLParams 与 groupRows 重载无此模板参数，三参数字重载仅支持 NORM；Shared Writer、Shared 直接输出与 TIMG2COL_SPART 可选 NORM 或 DN2ND | 带该参数的重载默认 `NORM` |
+| `D` | Local 目标 Tile 或 Shared Writer Part 类型 | 由实参推导 |
+| `G` | GM 视图的元素类型、基址和访问属性；Shared 直接输出与 TIMG2COL_SPART 的 `src` 形参为非常量 `G &`；[GlobalMemoryView](../types.md#globalmemoryview) | 由实参推导 |
 | `Shape` | 完整 Shared 形状类型 | 由实参推导 |
 
 ### 参数
@@ -73,7 +89,7 @@ template <LayoutCvtEnum SourceOrder, typename Shape, GlobalMemoryView G>
 | 参数 | 方向 | 含义及单位 | 默认值 |
 | --- | --- | --- | --- |
 | `dst` | out | 目标，结果存储与布局按本页合同 | 必填 |
-| `src` | in | 已定义源或可读 GM 视图，依重载 | 必填 |
+| `src` | in | 已定义源或可读 GM 视图，依重载；Shared 直接输出与 TIMG2COL_SPART 形参为非常量引用 | 必填 |
 | `param0` | in | TIMG2COL 输入与核形状参数字 | 必填 |
 | `param1` | in | TIMG2COL padding、stride、dilation 参数字 | 必填 |
 | `param2` | in | TIMG2COL 窗口/列起点参数字 | 必填 |
@@ -94,9 +110,9 @@ template <LayoutCvtEnum SourceOrder, typename Shape, GlobalMemoryView G>
 | param1 | 54 / 58:55 / 62:59 / 63 | 保留位 / ParamVersion / ExtensionClass / 保留位，基础合同全部为 0 |
 | param2 | 31:0 / 63:32 | row_start / col_start，各 0..2^32−1 |
 
-D 在 Local 重载中必须是完整 Local CUBE；`Shape` 是完整 Shared RowMajor 的形状类型。块内绑定从 BSTART.TLS TIMG2COL 起：连续两条只提供源的 B.IOR，第一条绑定 GM 基址并补两个零，第二条依次绑定三个参数字；目标由一条 B.IOS（Shared）或 B.IOT（Local）绑定。宏汇编签名显式列出 Param0GPR 与 Param1GPR，执行时第二条 B.IOR 还读取提供 row_start、col_start 的第三源；C++ 接口的 `param2` 对应该源。
+D 在 Local 重载中必须是完整 Local CUBE，在 Shared Writer 重载中须为 Writer Part；`Shape` 是完整 Shared RowMajor 的形状类型。块内绑定从 BSTART.TLS TIMG2COL 起：连续两条只提供源的 B.IOR，第一条绑定 GM 基址并补两个零，第二条依次绑定三个参数字；目标由一条 B.IOS（Shared）或 B.IOT（Local）绑定。宏汇编签名显式列出 Param0GPR 与 Param1GPR，执行时第二条 B.IOR 还读取提供 row_start、col_start 的第三源；C++ 接口的 `param2` 对应该源。
 
-`SourceOrder` 指定 GM 存储顺序：NORM 表示 NHWC，DN2ND 表示 NCHW。库按源顺序选择 ISA 布局码，映射见[类型、布局与容量](#类型布局与容量)。
+`SourceOrder` 指定 GM 存储顺序：NORM 表示 NHWC，DN2ND 表示 NCHW。库按源顺序选择 ISA 布局码，映射见[类型、布局与容量](#类型布局与容量)。Local 形式仅支持 NORM：三参数字重载对非 NORM 的 `SourceOrder` 进行编译期拒绝，TIMG2COLParams 与 groupRows 重载没有 `SourceOrder` 模板参数；DN2ND 仅 Shared 输出（Writer、直接输出与 TIMG2COL_SPART）支持。
 
 ## 示例
 

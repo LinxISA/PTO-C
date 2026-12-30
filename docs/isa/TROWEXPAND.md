@@ -25,17 +25,26 @@ EXPAND 复制所选源位模式，保持 NaN 位且不产生数值状态。
 声明于 `<common/pto_tileop.hpp>`，命名空间 `pto`：
 
 ```cpp
-template <unsigned BroadcastByteOffset = 0, typename D, typename S>
+// 普通 Tile 重载
+template <typename D, typename S, int BroadcastByteOffset = 0>
+void TROWEXPAND(D &dst, S &src);
+
+// Reader / Writer 重载
+template <unsigned BroadcastByteOffset, typename D, typename S>
+void TROWEXPAND(D &&dst, S &&src);
+
+// Reader / Writer 零偏移重载
+template <typename D, typename S>
 void TROWEXPAND(D &&dst, S &&src);
 ```
 
-BroadcastByteOffset 为编译期字节偏移，默认 0。
+BroadcastByteOffset 为编译期字节偏移，单位为字节。普通 Tile 重载的模板参数顺序为 `D`、`S`、`int BroadcastByteOffset = 0`，函数实参均必填；Reader/Writer 重载的首个模板参数为无默认值的 `unsigned BroadcastByteOffset`，另有省略该模板参数的零偏移重载，仅当 `dst` 为 Writer Part 或 `src` 为 Reader Part 时参与重载，等价于偏移 0。
 
 ### 模板参数
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
-| `BroadcastByteOffset` | ROW 广播字节偏移 | `0` |
+| `BroadcastByteOffset` | ROW 广播字节偏移，单位字节；普通 Tile 重载为 `int`（模板参数末位），Reader/Writer 重载为 `unsigned`（首位，无默认值） | 普通 Tile：`0`；Reader/Writer：显式给出，零偏移重载省略 |
 | `D` | `dst` 的类型，Local Tile；[Writable](../operand-roles.md#三类参数) | 由实参推导 |
 | `S` | `src` 的类型，Local Tile，广播源；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 
@@ -46,7 +55,7 @@ BroadcastByteOffset 为编译期字节偏移，默认 0。
 | `dst` | out | 目标，结果存储与布局按本页合同 | 必填 |
 | `src` | in | 已定义的输入计算视图，每行一个广播值 | 必填 |
 
-所有普通函数实参必填。输出几何由 dst 的有效区域决定。有效形状：dst R×C，src R×Cb（Cb≥1）。
+两种重载的函数实参均必填。输出几何由 dst 的有效区域决定。有效形状：dst R×C，src R×Cb（Cb≥1）。
 
 维度选择、计算区域校验及输出元数据遵守[公共有效维度规则](../types.md#有效维度与输出元数据)。
 
