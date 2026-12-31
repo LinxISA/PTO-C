@@ -19,7 +19,7 @@ GM[dst.base + r * row_stride_bytes + c * sizeof(element)] = src[r,c]
 - `R`、`C` 是 `src` 的有效行数和有效列数，`0 <= r < R`，`0 <= c < C`。
 - `dst.base` 是 GM 视图的起始地址，`row_stride_bytes` 是相邻两行起点之间的字节距离，`sizeof(element)` 是单个元素的字节数。
 
-`global_tensor` 构造器的 stride 按**元素**表达，wrapper 的 `GetStrideBytes(3)` 换算为汇编所需**字节**跨度。传入 pitched 子矩阵时不能提前再乘一次元素字节数。普通传输的子视图基址按元素指针 `base + row * stride + col` 计算。
+`global_tensor` 构造器的 stride 按**元素**表达，wrapper 的 `GetStrideBytes(3)` 换算为汇编所需**字节**跨度。传入 pitched 子矩阵时不能提前再乘一次元素字节数。访问子区域时按元素指针 `base + row * stride + col` 计算新视图基址并重新构造 `global_tensor`。
 
 写入有效矩形，GM 地址与行距来自 `global_tensor`，写入元素数由有效矩形确定。CUBE 形式按逻辑元素转换到 GM ND 布局；不能把 CUBE 原始 CELL 排列当作普通连续矩阵。GM dtype、可访问范围与源有效矩形必须匹配；不承诺把 padding 写入 GM。传输保留 dtype，不执行算术转换。
 
@@ -92,7 +92,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | `src` | 已定义 Local 输入；Shared 源不可直接写回 |
 | `dst` | 可写 GlobalMemoryView。目标 GM 必须可写，元素类型与存储源匹配 |
 | GM 范围 | GM dtype、可访问范围与源有效矩形必须匹配。GM 形状和步长约束仍按本页传输规则检查，不能仅凭满足类型协议省略地址、范围和权限要求 |
-| GM 视图 | 运行时构造的 rows/cols 必须与 Layout 的非 DYNAMIC 维度相等；行距不得小于 cols，视图跨度须有底层存储覆盖。`subview` 的矩形必须在父视图内 |
+| GM 视图 | 构造器须与 Layout 的 DYNAMIC 维度匹配：全静态用单参、单维动态用两参 `(base, stride)`、双维动态用三参 `(base, dynamicRow, dynamicCol)`；静态行距由 `RowMajor<Rows, Cols, RowStride>` 给出，不得小于 cols，视图跨度须有底层存储覆盖 |
 | `src` 的来源 | Normal 区 Shared 值经 `TMOV` 落到 Local；Right 区（S24–S31）无 TMOV 出口。本操作不接收 SharedReadable |
 | 内存故障 | 普通 `TSTORE` 在首个内存故障处停止，先前完成的写入和事件可保留 |
 

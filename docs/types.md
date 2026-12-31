@@ -332,32 +332,36 @@ Readable/Writable 约束解决角色合法性；算子仍须独立检查存储�
 
 ## GM 视图构造与子区域
 
-新接口将元素 const 属性保留在类型中：可读输入使用 `global_tensor<const float, ...>`，可写目标使用 `global_tensor<float, ...>`，禁止构造时去掉指针 const。下面给出 RowMajor 视图的构造和子区域接口；所有行列、起点与 stride 均为逻辑元素单位。
+API 另提供 `global_tensor(const Element *base)` 重载接受只读指针，内部以 `const_cast` 保存基址；调用者须只在只读路径使用由 const 指针构造的视图。下面给出 RowMajor 视图的构造接口；所有行列与 stride 均为逻辑元素单位。
 
 ```cpp
 template <typename Element, typename Layout>
 class global_tensor {
 public:
   using DType = Element;
-  explicit global_tensor(Element *base); // 静态形状及静态布局步长
-  global_tensor(Element *base, size_t rows, size_t cols,
-                size_t row_stride_elements); // 显式运行时形状和行距
-  auto subview(size_t row, size_t col, size_t rows, size_t cols) const
-      -> global_tensor<Element, RowMajor<DYNAMIC, DYNAMIC>>;
+  global_tensor(Element *base); // Rows、Cols 均非 DYNAMIC，形状和行距来自 Layout
+  global_tensor(const Element *base);
+  global_tensor(Element *base, int stride); // Rows、Cols 恰有一维为 DYNAMIC
+  global_tensor(Element *base, int dynamicRow, int dynamicCol); // Rows、Cols 均为 DYNAMIC
 };
 ```
 
-运行时构造的 rows/cols 必须与 Layout 的非 DYNAMIC 维度相等；行距不得小于 cols，视图跨度须有底层存储覆盖。subview 的矩形必须在父视图内，保留行距和元素 const 属性，只移动基址并改变逻辑形状，不分配或复制数据。父视图描述可销毁，底层存储仍须保持有效。GM subview 是内存视图操作，与 TileReader 的 CELL 分片不同。
+- 全静态布局：单参构造，形状与行距来自 `Layout`；`RowMajor<Rows, Cols, RowStride>` 的第三参默认等于 `Cols`，取更大值时描述父矩阵中行距更大的子区域。
+- 单维动态：`Rows`、`Cols` 恰有一维为 `DYNAMIC` 时用两参构造，第二参按 API 形参名 `stride` 传入该动态维度的取值。
+- 双维动态：`Rows`、`Cols` 均为 `DYNAMIC` 时用三参构造 `(base, dynamicRow, dynamicCol)`，按 `dynamicRow` 行、`dynamicCol` 列建立稠密 RowMajor 视图，每行元素跨度等于 `dynamicCol`。
+- API 不提供四参数运行时行距构造器，也不提供 `global_tensor` 成员 `subview`。
 
-普通非 packed 类型的子视图基址为 `base + row * stride + col`。packed 类型的起点必须落在可表示的完整存储单元边界；不允许通过截断字节地址静默舍弃半元素偏移。
+访问 GM 子区域时不复制数据：对普通非 packed 类型，按元素指针 `base + row * row_stride + col` 计算新基址，再用对应逻辑形状和布局重新构造 `global_tensor`；新视图的行距和底层存储覆盖由调用者保证。packed 类型的起点必须落在可表示的完整存储单元边界，不允许通过截断字节地址静默舍弃半元素偏移。
 
 ```cpp
-using In = global_tensor<const float, RowMajor<DYNAMIC, DYNAMIC>>;
-using Out = global_tensor<float, RowMajor<DYNAMIC, DYNAMIC>>;
-In input(in_ptr, 64, 128, 160);   // in_ptr: const float*
-Out output(out_ptr, 32, 32, 32);  // out_ptr: float*
-auto window = input.subview(16, 32, 32, 32); // 保留 160 元素行距
-// TLOAD(tile, window); TSTORE(output, tile);
+using GM = global_tensor<float, RowMajor<16, 8>>;
+using Pitched = global_tensor<float, RowMajor<4, 32, 160>>; // 逻辑 4×32，行距 160 个 float
+GM input(input_ptr); // input_ptr: const float* 或 float*
+Pitched window(input_ptr + 16 * 160 + 32); // 父矩阵 (16, 32) 起的 4×32 子区域
+// TLOAD(tile, window);
+
+using DynamicGM = global_tensor<float, RowMajor<DYNAMIC, DYNAMIC>>;
+DynamicGM output(out_ptr, 32, 32); // 32 行、32 列，稠密 RowMajor
 ```
 
 谓词的公开类型、basis 和分片协议见 [PredicateTile](predicate.md)。Shared 与矩阵是否接收分片见 [操作边界](storage-boundaries.md)。

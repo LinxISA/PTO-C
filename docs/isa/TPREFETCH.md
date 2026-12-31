@@ -10,14 +10,14 @@
 
 ## 数学语义
 
-当前 Core 请求 GM 矩形预取，没有 Tile 输出，也不更新有效区元数据。新库接受可读 RowMajor GlobalMemoryView，包括 global_tensor 的动态视图及 subview；按视图绑定基址、物理列数和元素行距。物理列数须为非零二次幂且覆盖 valid_col，行距须覆盖所访问列。valid_col、valid_row 均为元素数量，无默认值，正值且不超过源形状。调用不替代 TLOAD 或同步；不能把预取完成当作数据已装入 Tile。
+当前 Core 请求 GM 矩形预取，没有 Tile 输出，也不更新有效区元数据。新库接受可读 RowMajor GlobalMemoryView；`src` 须为列数在类型中静态可知的 `global_tensor<..., RowMajor<Rows, Cols>>` 本体，不接受动态列数视图或子视图对象；按视图绑定基址、物理列数和元素行距。物理列数须为非零二次幂且覆盖 valid_col，行距须覆盖所访问列。valid_col、valid_row 均为元素数量，无默认值，正值且不超过源形状。调用不替代 TLOAD 或同步；不能把预取完成当作数据已装入 Tile。
 
 ## C++ 接口
 
 声明于 `<common/pto_tileop.hpp>`，命名空间 `pto`：
 
 ```cpp
-template <typename G>
+template <GlobalMemoryView G>
 void TPREFETCH(const G &src, uint32_t valid_col, uint32_t valid_row);
 ```
 
@@ -44,7 +44,7 @@ void TPREFETCH(const G &src, uint32_t valid_col, uint32_t valid_row);
 ```cpp
 #include <common/pto_tileop.hpp>
 using namespace pto;
-using G = global_tensor<const float, RowMajor<32, 32>>;
+using G = global_tensor<float, RowMajor<32, 32>>;
 void example(const float *input) {
   G src(input);
   TPREFETCH(src, 32, 16);
@@ -65,7 +65,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 载体 | 约束 |
 | --- | --- |
-| `src` | [可读 RowMajor GlobalMemoryView，包括 global_tensor 的动态视图及 subview](../transport-rules.md#tprefetch) |
+| `src` | [可读 RowMajor GlobalMemoryView，列数须静态可知](../transport-rules.md#tprefetch) |
 | 数值 dtype | 已分配的非 packed 数值载体，含 64 位；packed4 不属于本路径 |
 
 - 物理列数须为非零二次幂且覆盖 valid_col，行距须覆盖所访问列。
