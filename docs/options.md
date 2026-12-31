@@ -355,7 +355,7 @@ FixpAttr::encoding() 只编码 B.FPATR：PreQuant[31:26]、Relu[25:23]、GroupNC
 
 固定执行函数先处理 SHIFT 12/13：按code+1算术右移并饱和为S16；该分支直接返回。其他模式先选择激活乘数，再处理特殊值和编码。None且未激活直接保留累加器位值。
 
-在当前Sat=0接口下，进入后处理的NaN转整数得到目标最小值并置NV；转浮点得到该格式canonical NaN，sNaN置NV。无穷转整数得到目标最小值并置NV；转浮点使用目标的无穷/特殊编码，E4M3路径置OF|NX。负无穷且激活乘数为0时进入零值计算路径。负零、非零乘数、零offset且浮点输出时保留负零。矩阵乘积遵守[矩阵数值规则](matrix-rules.md#数值规则)。
+在当前Sat=0接口下，进入后处理的NaN转整数得到目标最小值并置NV；转浮点得到该格式canonical NaN，sNaN置NV。无穷转整数得到目标最小值并置NV；转浮点使用目标的无穷/特殊编码，E4M3路径置OF\|NX。负无穷且激活乘数为0时进入零值计算路径。负零、非零乘数、零offset且浮点输出时保留负零。矩阵乘积遵守[矩阵数值规则](matrix-rules.md#数值规则)。
 
 Local源绑定顺序为数学输入（ACC先C，之后A及可选scaleA、B及可选scaleB，BIAS最后bias），随后可选CScale、RowMaxIn、vector quant、vector PReLU；Shared输入组从Local流移到独立Shared绑定流。输出顺序为D、RowMaxOut、GroupMaxOut。RowMax/GroupMax逐列归约最终D，并使用相同输出dtype；MaxAbs先对候选值取绝对值。
 

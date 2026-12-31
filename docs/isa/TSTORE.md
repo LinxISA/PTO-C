@@ -109,10 +109,10 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | `TSTORE_ATOMIC_MAX` | `new = max(old, src)` | S32/S64/U32/U64 |
 | `TSTORE_ATOMIC_CLR` | `new = old & ~src` | U32/U64 |
 | `TSTORE_ATOMIC_AND` | `new = old & src` | U32/U64 |
-| `TSTORE_ATOMIC_OR` | `new = old \| src` | U32/U64 |
+| `TSTORE_ATOMIC_OR` | `new = old | src` | U32/U64 |
 | `TSTORE_ATOMIC_XOR` | `new = old ^ src` | U32/U64 |
 | `TSTORE_ATOMIC_INC` | `new = old >= src ? 0 : old + 1` | U32 |
-| `TSTORE_ATOMIC_DEC` | `new = (old == 0 \|\| old > src) ? src : old - 1` | U32 |
+| `TSTORE_ATOMIC_DEC` | `new = (old == 0 || old > src) ? src : old - 1` | U32 |
 
 INC/DEC 的 `src` 表示 limit。`TSTORE_ATOMIC_CLR` 直接以 `src` 为清位掩码，清除 `old` 中 `src` 为 1 的位；`TSTORE_ATOMIC_AND` 按 `old & src` 语义由库先对 `src` 按元素位宽取反（`TNOT`），再调用 `TSTORE_ATOMIC_CLR` 提交，两个入口的调用者均传入原始 `src`。
 

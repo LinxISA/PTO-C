@@ -1,6 +1,6 @@
 # PTO-C TileOP 接口规范
 
-本规范以 [PTO-Spec 0.60.0.0](https://github.com/PTO-ISA/pto-spec/tree/v0.60.0.0) 为指令语义基线，定义 TileOP 库接口。120 个操作页逐操作给出数学语义、C++ 接口、类型与约束。`TileReader` / `TileWriter` 分片接口及 `Readable` / `Writable` 操作数协议定义片段的借用与组装；当前库实现提供 Local TADD 的分片读写及非 INIT 阶段的 `TADD_ASS` 续接形式，不提供顺序片段迭代器，Shared 分片执行、运行期校验及其余操作的分片路径尚未实现。示例中的预期结果按接口合同和规范推导。
+本规范以 [PTO-Spec 0.60.0.0](https://github.com/PTO-ISA/pto-spec/tree/v0.60.0.0) 为指令语义基线，定义 TileOP 库接口。122 个操作页逐操作给出数学语义、C++ 接口、类型与约束。`TileReader` / `TileWriter` 分片接口及 `Readable` / `Writable` 操作数协议定义片段的借用与组装；`linx-0.60` 已为 69 项操作提供 Local Writer/Reader 分片重载（含非 INIT 阶段的 `TADD_ASS` 续接形式，详见 [Writer](writer.md#支持的操作)），不提供顺序片段迭代器，Shared 分片执行、运行期校验及 17 项待实现操作的分片路径尚未实现。示例中的预期结果按接口合同和规范推导。
 
 {% if site.legacy_root %}替换前的旧版单页规范（0.59.1 基线）见[旧版归档](legacy/)，0.59 实现手册见[0.59 归档](0.59/)。旧版单页的页内锚点（如 `#TADD`）自动跳转到本站对应页面。{% endif %}
 
@@ -8,7 +8,7 @@
 
 | 入口 | 内容 |
 | --- | --- |
-| [操作索引](#操作索引) | 按功能查询 120 个操作页及其重载。 |
+| [操作索引](#操作索引) | 按功能查询 122 个操作页及其重载。 |
 | [Reader](reader.md) · [Writer](writer.md) | 公开声明、动态形状、阶段规则和完整示例；Writer 支持的操作清单见 Writer 页。 |
 | [编程模型](programming-model.md) | 单线程算子、Bank 行分布、CUBE 矩阵乘和 FP4 Attention 分片。 |
 | [常用术语](terms.md) | Tile、GM、Bank、存储位置与操作数协议等术语速查。 |
@@ -24,7 +24,7 @@
 
 ## 操作索引
 
-### 逐元素（23 项）
+### 逐元素（22 项）
 
 | 操作 | 用途 |
 | --- | --- |
@@ -34,14 +34,13 @@
 | [TEX2](isa/TEX2.md) | 逐元素计算 `dst[r,c] = 2^x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
 | [TEX2DIF](isa/TEX2DIF.md) | 逐元素计算 `dst[r,c] = 2^(src0[r,c]-src1[r,c])`，不读取旧 `dst`。 |
 | [TFMA](isa/TFMA.md) | 逐元素计算 `dst[r,c] = src0[r,c]*src1[r,c]+src2[r,c]`，不读取旧 dst。 |
-| [TFMAS](isa/TFMAS.md) | 带一个标量的融合乘加：两个同形 Tile 源加一个标量，标量位置决定其在 `dst[r,c] = a×b+c` 中的角色；三个 Tile 源用 TFMA。 |
 | [TLG2](isa/TLG2.md) | 逐元素计算 `dst[r,c] = log2(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
 | [TMAX](isa/TMAX.md) | 对有效区域逐元素计算 `dst[r,c] = max(x,y)`，其中 x=src0[r,c]、y=src1[r,c]。 |
 | [TMIN](isa/TMIN.md) | 对有效区域逐元素计算 `dst[r,c] = min(x,y)`，其中 x=src0[r,c]、y=src1[r,c]。 |
 | [TMUL](isa/TMUL.md) | 对有效区域逐元素计算 `dst[r,c] = x*y`，其中 x=src0[r,c]、y=src1[r,c]。 |
 | [TNEG](isa/TNEG.md) | 逐元素计算 `dst[r,c] = -x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
 | [TNOT](isa/TNOT.md) | 逐元素计算 `dst[r,c] = ~x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
-| [TOR](isa/TOR.md) | 对有效区域逐元素计算 `dst[r,c] = x \| y`，其中 x=src0[r,c]、y=src1[r,c]。 |
+| [TOR](isa/TOR.md) | 对有效区域逐元素计算 `dst[r,c] = x | y`，其中 x=src0[r,c]、y=src1[r,c]。 |
 | [TRECIP](isa/TRECIP.md) | 逐元素计算 `dst[r,c] = 1/x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
 | [TRELU](isa/TRELU.md) | 逐元素计算 `dst[r,c] = max(x,0)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
 | [TRSQRT](isa/TRSQRT.md) | 逐元素计算 `dst[r,c] = 1/sqrt(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
@@ -52,17 +51,18 @@
 | [TSUB](isa/TSUB.md) | 对有效区域逐元素计算 `dst[r,c] = x-y`，其中 x=src0[r,c]、y=src1[r,c]。 |
 | [TXOR](isa/TXOR.md) | 对有效区域逐元素计算 `dst[r,c] = x ^ y`，其中 x=src0[r,c]、y=src1[r,c]。 |
 
-### 标量（12 项）
+### 标量（13 项）
 
 | 操作 | 用途 |
 | --- | --- |
 | [TADDS](isa/TADDS.md) | 计算 `dst[r,c] = x+s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TANDS](isa/TANDS.md) | 计算 `dst[r,c] = x & s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TEXPANDS](isa/TEXPANDS.md) | 将目标有效区域的每个元素设为 s，不读取旧 dst；这是标量填充。 |
+| [TFMAS](isa/TFMAS.md) | 带一个标量的融合乘加：两个同形 Tile 源加一个标量，标量位置决定其在 `dst[r,c] = a×b+c` 中的角色；三个 Tile 源用 TFMA。 |
 | [TMAXS](isa/TMAXS.md) | 计算 `dst[r,c] = max(x,s)`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TMINS](isa/TMINS.md) | 计算 `dst[r,c] = min(x,s)`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TMULS](isa/TMULS.md) | 计算 `dst[r,c] = x*s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
-| [TORS](isa/TORS.md) | 计算 `dst[r,c] = x \| s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
+| [TORS](isa/TORS.md) | 计算 `dst[r,c] = x | s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TSELS](isa/TSELS.md) | 计算 `dst[r,c] = predicate[r,c] ? src_true[r,c] : false_scalar`，不读取旧 dst。 |
 | [TSHLS](isa/TSHLS.md) | 计算 `dst[r,c] = x << s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TSHRS](isa/TSHRS.md) | 计算 `dst[r,c] = x >> s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
@@ -147,27 +147,29 @@
 | [MGATHER](isa/MGATHER.md) | 对每个活动索引，将 `src.base + offset[r,c]` 处的元素读入 dst。 |
 | [MSCATTER](isa/MSCATTER.md) | 对每个活动索引，将 src[r,c] 写入 `dst.base + offset[r,c]`。 |
 
-### 原子（19 项）
+### 原子（21 项）
 
 | 操作 | 用途 |
 | --- | --- |
 | [MGATHER_ADD](isa/MGATHER_ADD.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old + value`。old 输出更新前的 GM 值。 |
 | [MGATHER_AND](isa/MGATHER_AND.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old & value`。old 输出更新前的 GM 值。 |
 | [MGATHER_CAS](isa/MGATHER_CAS.md) | 在每个 lane 指定的 GM 地址执行原子比较交换，将观察到的旧值写入结果 Tile。 |
-| [MGATHER_DEC](isa/MGATHER_DEC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 \|\| old > limit) ? limit : old-1`。old 输出更新前的 GM 值。 |
+| [MGATHER_CLR](isa/MGATHER_CLR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old & ~value`。old 输出更新前的 GM 值。 |
+| [MGATHER_DEC](isa/MGATHER_DEC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 || old > limit) ? limit : old-1`。old 输出更新前的 GM 值。 |
 | [MGATHER_EXCH](isa/MGATHER_EXCH.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = value`。old 输出更新前的 GM 值。 |
 | [MGATHER_INC](isa/MGATHER_INC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old >= limit ? 0 : old+1`。old 输出更新前的 GM 值。 |
 | [MGATHER_MAX](isa/MGATHER_MAX.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = max(old,value)`。old 输出更新前的 GM 值。 |
 | [MGATHER_MIN](isa/MGATHER_MIN.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = min(old,value)`。old 输出更新前的 GM 值。 |
-| [MGATHER_OR](isa/MGATHER_OR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old \| value`。old 输出更新前的 GM 值。 |
+| [MGATHER_OR](isa/MGATHER_OR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old | value`。old 输出更新前的 GM 值。 |
 | [MGATHER_XOR](isa/MGATHER_XOR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old ^ value`。old 输出更新前的 GM 值。 |
 | [MSCATTER_ADD](isa/MSCATTER_ADD.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old + value`。不产生 Local 旧值输出。 |
 | [MSCATTER_AND](isa/MSCATTER_AND.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old & value`。不产生 Local 旧值输出。 |
-| [MSCATTER_DEC](isa/MSCATTER_DEC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 \|\| old > limit) ? limit : old-1`。不产生 Local 旧值输出。 |
+| [MSCATTER_CLR](isa/MSCATTER_CLR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old & ~value`。不产生 Local 旧值输出。 |
+| [MSCATTER_DEC](isa/MSCATTER_DEC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 || old > limit) ? limit : old-1`。不产生 Local 旧值输出。 |
 | [MSCATTER_INC](isa/MSCATTER_INC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old >= limit ? 0 : old+1`。不产生 Local 旧值输出。 |
 | [MSCATTER_MAX](isa/MSCATTER_MAX.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = max(old,value)`。不产生 Local 旧值输出。 |
 | [MSCATTER_MIN](isa/MSCATTER_MIN.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = min(old,value)`。不产生 Local 旧值输出。 |
-| [MSCATTER_OR](isa/MSCATTER_OR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old \| value`。不产生 Local 旧值输出。 |
+| [MSCATTER_OR](isa/MSCATTER_OR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old | value`。不产生 Local 旧值输出。 |
 | [MSCATTER_POPC](isa/MSCATTER_POPC.md) | 按每个活动索引对目标 U32 原子加一，不返回旧值。 |
 | [MSCATTER_XOR](isa/MSCATTER_XOR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old ^ value`。不产生 Local 旧值输出。 |
 
@@ -202,11 +204,11 @@
 | [TSTORE_ATOMIC_ADD](isa/TSTORE_ATOMIC_ADD.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old + src`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_AND](isa/TSTORE_ATOMIC_AND.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old & src`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_CLR](isa/TSTORE_ATOMIC_CLR.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old & ~src`，清除 `src` 为 1 的位，无 Local 返回值。 |
-| [TSTORE_ATOMIC_DEC](isa/TSTORE_ATOMIC_DEC.md) | 按规则矩形 GM 地址逐元素原子更新：`new = (old == 0 \|\| old > src) ? src : old - 1`，无 Local 返回值。 |
+| [TSTORE_ATOMIC_DEC](isa/TSTORE_ATOMIC_DEC.md) | 按规则矩形 GM 地址逐元素原子更新：`new = (old == 0 || old > src) ? src : old - 1`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_INC](isa/TSTORE_ATOMIC_INC.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old >= src ? 0 : old + 1`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_MAX](isa/TSTORE_ATOMIC_MAX.md) | 按规则矩形 GM 地址逐元素原子更新：`new = max(old, src)`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_MIN](isa/TSTORE_ATOMIC_MIN.md) | 按规则矩形 GM 地址逐元素原子更新：`new = min(old, src)`，无 Local 返回值。 |
-| [TSTORE_ATOMIC_OR](isa/TSTORE_ATOMIC_OR.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old \| src`，无 Local 返回值。 |
+| [TSTORE_ATOMIC_OR](isa/TSTORE_ATOMIC_OR.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old | src`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_XOR](isa/TSTORE_ATOMIC_XOR.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old ^ src`，无 Local 返回值。 |
 
 {% if site.legacy_root %}

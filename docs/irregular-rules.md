@@ -8,11 +8,11 @@
 
 ## TCI、TCI_2D、TCI_ROW、TCI_COL
 
-D 为输出目标类型，T 为起始标量类型；dst(out) 不需初始化，s(in) 是起始值，**没有默认实参**。
+D 为输出目标类型，T 为起始标量类型；dst(out) 不需初始化，s(in) 是起始值。Local Tile 的 `TCI` 二参形式有默认实参 `T start = T{}`，`T` 默认取 `typename D::DType`，`descending` 默认 0；三参形式显式传入 `uint64_t steps`，高 32 位为有符号 RowStep、低 32 位为有符号 ColStep，各取 -1、0 或 1。Writer 目标重载只使用二参形式，起始标量 `s` 必填。TCI_2D、TCI_ROW、TCI_COL 的起始标量同为必填。
 
-TCI 的声明为 `template <typename D, typename T, int descending = 0>`，第三个模板参数只能取 0 或 1：`descending=0` 对应列步长 `(0,1)`，`descending=1` 对应 `(0,-1)`，不提供独立的 `RowStep`/`ColStep`。结果按 `s+r*row_step+c*col_step` 计算，支持多行。任意编译期步长 `row_step`/`col_step`（各取 -1、0、1）由 TCI_2D 提供；TCI_ROW 等价于步长 (1,0)，TCI_COL 等价于 (0,1)。
+TCI 二参形式中 `descending=0` 对应列步长 `(0,1)`，`descending=1` 对应 `(0,-1)`；三参形式与 TCI_2D 的编译期步长都按 `s+r*row_step+c*col_step` 计算，支持多行。TCI_2D 的 `row_step`/`col_step` 为编译期 -1、0 或 1；TCI_ROW 等价于步长 (1,0)，TCI_COL 等价于 (0,1)。
 
-TCI 目标为 Local RowMajor（旧 Local 接口），TEPL 入口接受 Writable 目标，dtype 为 S8、S16、S32、FP16、BF16、FP32。TCI_2D、TCI_ROW、TCI_COL 目标角色为 Location::Left，布局为 CUBE_M4/M8/M16/M32，同样支持上述六种 dtype；TCI_2D 的 `row_step`/`col_step` 同为编译期 -1、0 或 1，结果为 `s+r*row_step+c*col_step`。有效行数为 1..M，有效列数为 1..Col。
+TCI、TCI_2D、TCI_ROW、TCI_COL 的目标支持 Local RowMajor 与 CUBE_M4/M8/M16/M32，dtype 为 S8、S16、S32、FP16、BF16、FP32；有效行数为 1..M，有效列数为 1..Col，M 按目标物理几何推导。Writer 阶段描述经 `Writable` 目标重载接受，其 Part 须具有正的有效行列并落在 Part 物理行列内，`CUBE_M16` 时还要求 `ValidRow <= 16`。TCI 家族没有 Tile 输入，因此不使用 `Readable`。
 
 ```cpp
 #include <common/pto_tileop.hpp>

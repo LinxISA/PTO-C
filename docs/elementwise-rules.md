@@ -47,8 +47,8 @@ AND/OR/XOR/NOT 接受 8、16、32、64 位非 packed Tile（含浮点载体）�
 | TOR | 6 \| 3 = 7 |
 | TXOR | 6 ^ 3 = 5 |
 | TNOT | ~0 = 0xffffffff |
-| TSHL | 3 << 1 = 6 |
-| TSHR | 6 >> 1 = 3 |
+| TSHL | `3 << 1 = 6` |
+| TSHR | `6 >> 1 = 3` |
 
 ## 一元算术与数学函数
 
@@ -65,7 +65,7 @@ AND/OR/XOR/NOT 接受 8、16、32、64 位非 packed Tile（含浮点载体）�
 | TSQRT | sqrt(x) | FP16、BF16、FP32 | 4→约 2 |
 | TRSQRT | 1/sqrt(x) | FP16、BF16、FP32 | 4→约 0.5 |
 
-整数 ABS/NEG 按元素位宽取模，有符号最小值取绝对值或取负后仍为原位模式；无符号 ABS 保持原值。浮点 ABS 清除符号位，NEG 翻转符号位，二者仅因该变换不产生浮点 invalid。LOG/SQRT/RECIP/RSQRT 的零、负数和无穷按 [数值参考](numerics.md#数学函数边界) 处理。
+整数 ABS/NEG 按元素位宽取模，有符号最小值取绝对值或取负后仍为原位模式。浮点 ABS 清除符号位，NEG 翻转符号位，二者仅因该变换不产生浮点 invalid。LOG/SQRT/RECIP/RSQRT 的零、负数和无穷按 [数值参考](numerics.md#数学函数边界) 处理。
 
 ## TFMA：三个输入
 

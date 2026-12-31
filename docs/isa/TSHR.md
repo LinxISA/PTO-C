@@ -37,7 +37,7 @@ void TSHR(D &&dst, A &&src0, B &&src1,
 | `A` | `src0` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 | `B` | `src1` 的类型，Local Tile；[Readable](../operand-roles.md#三类参数) | 由实参推导 |
 
-三者计算视图的物理形状与布局匹配；src0 与 dst 的 dtype 相同，src1 使用按 src0 位宽指定的无符号移位量类型。
+`dst` 与 `src0` 的计算视图物理形状与布局须匹配；`src1` 仅需有效行列数与 `src0` 相同，其物理几何与布局可不同。src0 与 dst 的 dtype 相同，src1 使用按 src0 位宽指定的无符号移位量类型。
 
 ### 参数
 
@@ -79,10 +79,10 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 布局 |
 | --- | --- |
-| src0 与 dst：S/U 8、16、32、64；src1：位宽 8/16/32/64 分别配 U8/U16/U32/U32 | 普通 RowMajor 或持久 Local CUBE_M4/M8/M16/M32，三个操作数必须一致 |
+| src0 与 dst：S/U 8、16、32、64；src1：位宽 8/16/32/64 分别配 U8/U16/U32/U32 | 普通 RowMajor 或持久 Local CUBE_M4/M8/M16/M32；src0 与 dst 须布局一致，src1 仅需有效行列与 src0 相同 |
 
 - [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
-- 三者计算视图的物理形状与布局匹配；src0 与 dst 的 dtype 相同，src1 使用按 src0 位宽指定的无符号移位量类型。
+- `dst` 与 `src0` 的计算视图物理形状与布局须匹配；`src1` 仅需有效行列数与 `src0` 相同，其物理几何与布局可不同。src0 与 dst 的 dtype 相同，src1 使用按 src0 位宽指定的无符号移位量类型。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 
 ## 约束

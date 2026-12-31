@@ -56,7 +56,7 @@
   <text x="30" y="310" class="dim">k=24..31 为填充区，计算仅使用前 24 项</text>
   <text x="30" y="326" class="mid">scale0 / 2 / 3 → 24 / 48 / 96</text>
   <text x="30" y="348" class="dim">（24×1 / 24×2 / 24×4）</text>
-  <text x="30" y="370" class="dim">E8M0 每 32 个 K 元素一组；两侧独立成组</text>
+  <text x="30" y="370" class="dim">UE8M0 每 32 个 K 元素一组；两侧独立成组</text>
   <text x="430" y="246" class="lbl">GEMV 要点</text>
   <text x="440" y="272" class="mid">数学为 vec[1,K] × mtx[K,N]，D 为 1×N</text>
   <text x="440" y="296" class="mid">仅 Local：Left（vec）有效行数为 1</text>

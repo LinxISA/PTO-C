@@ -18,7 +18,7 @@ new = old & value
 
 old 输出更新前的 GM 值。
 
-0.60 的 MGATHER 原子操作由 B.CATR 选择操作。ISA 仅提供 CLR，按 `old & ~value` 更新低元素位；库的 AND 兼容接口先按元素位宽对 `value` 取反，再以清位形式提交，调用者传入原始 `value`。U32 中 `old=0xF0`、`value=0xCC` 时 AND 得 `0xC0`，直接 CLR 得 `0x30`。
+0.60 的 MGATHER 原子操作由 B.CATR 选择操作。ISA 仅提供 CLR，按 `old & ~value` 更新低元素位；库的 AND 兼容接口先按元素位宽对 `value` 取反，再以清位形式提交，调用者传入原始 `value`。U32 中 `old=0xF0`、`value=0xCC` 时 AND 得 `0xC0`，直接 CLR 得 `0x30`。直接清位语义见 [MGATHER_CLR](MGATHER_CLR.md)。
 
 原子性属于单 lane，各 lane 分别提交更新。重复地址的 lane 全部执行，以未指定顺序逐个原子更新；old 各项不构成同一时刻的 GM 快照。没有 memory_order 参数，不能从 C++ memory clobber 推断系统级 C++ 原子同步。ISA 在提交前探测所有 active lane 的地址/读写权限并保存输入；本请求的探测错误发生在首个原子事件前，不发布旧值。已经提交的其他执行者请求不回滚。非法类型/部分形状有编译期检查；错误地址可能触发架构 fault。
 
@@ -126,5 +126,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | 调用后的 `old` | 除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状 |
 
 本接口同时遵守[Atomics 公共规则](../atomics-rules.md#mgather_and--mscatter_and)。该页中的规则与本页声明共同构成调用合同。
+
+## 实现现状
+
+`linx-0.60` 已公开 `MGATHER_AND` 的普通重载与 range 重载，接受普通 Local Tile 实参（`is_tile_data_v`）。Writer/Reader 分片重载尚未在 `linx-0.60` 落地；本页模板参数表中的 `Writable`/`Readable` 角色为接口设计声明。
 
 编译期已知的类型与常量条件可在实例化时检查；运行时维度、偏移、地址及资源状态由调用者满足相应调用合同，见[类型与调用检查](../types.md#类型与调用检查)。

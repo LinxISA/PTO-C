@@ -12,16 +12,16 @@ src 为已定义 Local 输入。Normal 区 Shared 数据先经 TMOV 转到 Local
 
 ## TMOV
 
-dst(out)、src(in) 独立推导，计算视图匹配，复制 payload 和 definedness。location、dtype、物理形状、有效形状、布局和容量一致。支持 unboxed RowMajor、CUBE_M4/M8/M16/M32；本 Local→Local 重载不接受 ColumnMajor、boxed；Shared 方向另见下节。复制不把未定义 padding 变成可读数据。不要通过引用别名假设一定免分配。
+dst(out)、src(in) 独立推导，计算视图匹配，复制 payload 和 definedness。location、dtype、物理形状、有效形状、布局、BankDistribution 和容量一致。支持 unboxed RowMajor、CUBE_M16/M32；本 Local→Local 重载不接受 ColumnMajor、boxed；Shared 方向另见下节。复制不把未定义 padding 变成可读数据。不要通过引用别名假设一定免分配。0B PAD 形式由 `TMOV_PAD()` 发起，无源、无参数。
 
 ## Local CUBE / Shared ND 转换
 
-两种形式都要求 dtype 相同；Local 为 M4/M8/M16/M32，Shared 为 unboxed RowMajor。转换保持逻辑坐标及元素原始编码。RCPE6M2 不支持。
+两种形式都要求 dtype 相同；Local 为 M16/M32，Shared 为 unboxed RowMajor。转换保持逻辑坐标及元素原始编码。RCPE6M2 不支持。
 
 | 方向 | 容量/形状 | 参与规则 |
 | --- | --- | --- |
-| CUBE→ND | 整块输出：源容量等于 Shared parent；Writer 输出：源容量等于 Part 容量。两者的目标列距均等于源精确物理列数 | 普通单次形式必须显式指定单 bit mask；组装形式也显式指定，无默认值 |
-| ND→CUBE | 选中连续的 M 个完整物理行，M 为 4、8、16 或 32，所选范围的容量等于目标 | 一次调用获得完整 Local 结果，不自动分片 |
+| CUBE→ND | 整块输出：源容量等于 Shared parent；Writer 输出：源容量等于 Part 容量。两者的目标列距均等于源精确物理列数 | 整块形式由一次调用发布完整 parent；组装形式经 Writer 输出描述分片提交 |
+| ND→CUBE | 选中连续的 M 个完整物理行，M 为 16 或 32，所选范围的容量等于目标 | 一次调用获得完整 Local 结果，不自动分片 |
 
 ND→CUBE 的 64 位元素使用 M32 双 CELL 映射。Shared 源必须已发布。目标有效形状按源描述符及转换规则确定。输出 padding 写原始零，但仍不属于有效区域。
 

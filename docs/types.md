@@ -49,7 +49,7 @@ Split 只对支持该分布的 Local 创建路径开放：创建时在 B.DIM 的
 
 ### 元素类型写法
 
-规范正文以 dtype（FP16、E4M3、S4 等）描述数值类型。`__` 前缀类型的 C++ 类型名由 Linx 编译器内建头 [linx_blkc.h](https://github.com/LinxISA/llvm-project/blob/dev-llvm15_56/clang/lib/Headers/linx_blkc.h) 定义；`double`、`float` 与定宽整型为 C++ 标准类型。规范示例代码统一包含 `<common/pto_tileop.hpp>`。示例列给出规范示例中使用该写法的页面，未出现者标 —。
+规范正文以 dtype（FP16、E4M3、S4 等）描述数值类型。`__` 前缀类型的 C++ 类型名由 Linx 编译器内建头 [linx_blkc.h](https://github.com/LinxISA/llvm-project/blob/main/clang/lib/Headers/linx_blkc.h) 定义；`double`、`float` 与定宽整型为 C++ 标准类型。规范示例代码统一包含 `<common/pto_tileop.hpp>`。示例列给出规范示例中使用该写法的页面，未出现者标 —。
 
 | dtype | C++ 类型名 | 示例 |
 | --- | --- | --- |
@@ -260,6 +260,23 @@ using BShared = SharedTile<BShape>;
 
 A物理1024B、有效20×16，B物理256B、有效8×16；发布后参与groupM=20、K=16、N=8的矩阵计算。默认构造建立目标描述；payload由合法producer发布后消费。scale使用独立SharedTile并按[MX scale](matrix-rules.md#mx-scale)准备M/N×groups几何。此别名定义对应固定PTO-C `include/common/pto_tile.hpp`，新库保留其形状与角色含义。
 
+### SharedTileSlot
+
+```cpp
+template <unsigned Slot, typename LocalTile>
+class SharedTileSlot;
+```
+
+`SharedTileSlot` 是命名架构 Shared 槽位 S1..S31 的空载体：它不分配存储，也不是可构造的 C++ 值，而是复用 `LocalTile` 的 dtype、几何、布局与容量描述；接受槽位的操作直接在 `B.IOS` 操作数中输出 `S<Slot>`。
+
+| 约束项 | 条件 |
+| --- | --- |
+| `Slot` | 1..31；不存在 S0 |
+| `LocalTile` | 须为 Tile 类型，且 `Loc != Location::Shared`；不能包装 SharedTile |
+| `Slot` 24..31 | 仅允许 `LocalTile::Loc == Location::Right` 且元素类型为 FP16（S24..S31 保留给 FP16 Right 矩阵） |
+
+`SharedTileSlot<Slot, LocalTile>` 对外暴露 `LocalTileType = LocalTile`、`Slot`、`Loc = Location::Shared` 与 `Role = LocalTile::Loc`，并转发 `LocalTile` 的 `DType`、Rows/Cols、ValidRow/ValidCol、BFractal/SFraction、Distribution、容量与布局属性。`is_shared_tile_v` 将槽位载体视为 Shared 类型，`is_shared_tile_slot_v` 单独识别该载体。
+
 ## 单位、padding 与掩码
 
 | 项目 | 单位/意义 |
@@ -301,7 +318,7 @@ TmaPadValue 的枚举为 Zero=0、Max=1、Min=2、Null=3。具体操作对 Null 
 
 `element_type_t<O>` 提取操作数 O 的计算元素类型，查询前移除 C++ 引用及顶层 cv 限定。普通 Tile 取其 DType；Reader 片段和 Writer 输出描述取 Part 的 DType，不取 Parent 的类型。该查询只决定标量参数类型，不意味着可以读取 Writer 的数据。
 
-Readable/Writable 约束解决角色合法性；算子仍须独立检查存储位置、布局、有效形状、容量和 dtype 配对。各页保留的 `is_tile_data_v` / `is_local_tile_v` 表示完整 Local Tile 类型约束，`is_shared_tile_v` 表示 SharedTile 类型约束，二者本身均不包含分片描述。`is_local_or_shared_left/right` 进一步限定矩阵左/右输入角色；几何条件见 [矩阵规则](matrix-rules.md)。
+Readable/Writable 约束解决角色合法性；算子仍须独立检查存储位置、布局、有效形状、容量和 dtype 配对。各页保留的 `is_tile_data_v` / `is_local_tile_v` 表示完整 Local Tile 类型约束，`is_shared_tile_v` 表示 SharedTile 类型约束（含 `SharedTileSlot` 槽位载体），二者本身均不包含分片描述。`is_local_or_shared_left/right` 进一步限定矩阵左/右输入角色；几何条件见 [矩阵规则](matrix-rules.md)。
 
 ## 有效维度与输出元数据
 

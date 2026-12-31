@@ -2,7 +2,7 @@
 ---
 # GM 原子更新与归约：公共规则
 
-**算子声明：** [MGATHER_ADD](isa/MGATHER_ADD.md)、[MGATHER_AND](isa/MGATHER_AND.md)、[MGATHER_DEC](isa/MGATHER_DEC.md)、[MGATHER_EXCH](isa/MGATHER_EXCH.md)、[MGATHER_INC](isa/MGATHER_INC.md)、[MGATHER_MAX](isa/MGATHER_MAX.md)、[MGATHER_MIN](isa/MGATHER_MIN.md)、[MGATHER_OR](isa/MGATHER_OR.md)、[MGATHER_XOR](isa/MGATHER_XOR.md)、[MSCATTER_ADD](isa/MSCATTER_ADD.md)、[MSCATTER_AND](isa/MSCATTER_AND.md)、[MSCATTER_DEC](isa/MSCATTER_DEC.md)、[MSCATTER_INC](isa/MSCATTER_INC.md)、[MSCATTER_MAX](isa/MSCATTER_MAX.md)、[MSCATTER_MIN](isa/MSCATTER_MIN.md)、[MSCATTER_OR](isa/MSCATTER_OR.md)、[MSCATTER_POPC](isa/MSCATTER_POPC.md)、[MSCATTER_XOR](isa/MSCATTER_XOR.md)。
+**算子声明：** [MGATHER_ADD](isa/MGATHER_ADD.md)、[MGATHER_AND](isa/MGATHER_AND.md)、[MGATHER_CLR](isa/MGATHER_CLR.md)、[MGATHER_DEC](isa/MGATHER_DEC.md)、[MGATHER_EXCH](isa/MGATHER_EXCH.md)、[MGATHER_INC](isa/MGATHER_INC.md)、[MGATHER_MAX](isa/MGATHER_MAX.md)、[MGATHER_MIN](isa/MGATHER_MIN.md)、[MGATHER_OR](isa/MGATHER_OR.md)、[MGATHER_XOR](isa/MGATHER_XOR.md)、[MSCATTER_ADD](isa/MSCATTER_ADD.md)、[MSCATTER_AND](isa/MSCATTER_AND.md)、[MSCATTER_CLR](isa/MSCATTER_CLR.md)、[MSCATTER_DEC](isa/MSCATTER_DEC.md)、[MSCATTER_INC](isa/MSCATTER_INC.md)、[MSCATTER_MAX](isa/MSCATTER_MAX.md)、[MSCATTER_MIN](isa/MSCATTER_MIN.md)、[MSCATTER_OR](isa/MSCATTER_OR.md)、[MSCATTER_POPC](isa/MSCATTER_POPC.md)、[MSCATTER_XOR](isa/MSCATTER_XOR.md)。
 
 头文件 `<common/pto_tileop.hpp>`，命名空间 `pto`。每个有效 lane 对 `base + index[r,c]` 执行一次原子更新。MGATHER 族把观察到的旧值写入 Local 输出；MSCATTER 族仅更新 GM。二者均返回 void，不能将 MSCATTER 当作有旧值输出的接口。比较交换单独见 [MGATHER_CAS](isa/MGATHER_CAS.md)。
 
@@ -20,7 +20,7 @@
 | ADD | 12 | 21 |
 | INC | 14 | 22 |
 | DEC | 15 | 23 |
-| CLR（AND 接口先按位取反） | 16 | 24 |
+| CLR | 16 | 24 |
 | OR | 17 | 25 |
 | XOR | 18 | 26 |
 | POPC | — | 27 |
@@ -67,11 +67,15 @@ payload dtype：U32。原子更新规则：`new = old >= limit ? 0 : old+1`。
 
 payload dtype：U32。原子更新规则：`new = (old == 0 || old > limit) ? limit : old-1`。
 
+## MGATHER_CLR / MSCATTER_CLR
+
+payload dtype：U32/U64。原子更新规则：`new = old & ~value`，B.CATR 选择码分别为 16、24。`value` 为清位掩码，`~value` 按 payload 元素位宽取反。U32 中 `old=0xF0`、`value=0xCC` 时得 `0x30`。
+
 ## MGATHER_AND / MSCATTER_AND
 
 payload dtype：U32/U64。原子更新规则：`new = old & value`。
 
-0.60 的 MGATHER/MSCATTER 原子操作由 B.CATR 选择操作。ISA 仅提供 CLR，按 `old & ~value` 更新低元素位；库的 AND 兼容接口先按元素位宽对 `value` 取反，再以清位形式提交，调用者传入原始 `value`。U32 中 `old=0xF0`、`value=0xCC` 时 AND 得 `0xC0`，直接 CLR 得 `0x30`。
+0.60 的 MGATHER/MSCATTER 原子操作由 B.CATR 选择操作。ISA 仅提供 CLR，按 `old & ~value` 更新低元素位；库的 [MGATHER_AND](isa/MGATHER_AND.md)/[MSCATTER_AND](isa/MSCATTER_AND.md) 兼容接口先按元素位宽对 `value` 取反，再以 [MGATHER_CLR](isa/MGATHER_CLR.md)/[MSCATTER_CLR](isa/MSCATTER_CLR.md) 的清位形式提交，调用者传入原始 `value`。U32 中 `old=0xF0`、`value=0xCC` 时 AND 得 `0xC0`，直接 CLR 得 `0x30`。
 
 ## MGATHER_OR / MSCATTER_OR
 
@@ -107,7 +111,7 @@ offset 已初始化为 `4*i`，increment 全为 1，GM 原值全为 7 时，prev
 
 ## Reader / Writer
 
-所有 Local 输入为 Readable；MGATHER 的旧值结果为 Writable，支持 Writer 组装。MSCATTER 没有 Local 输出。遵守 [索引操作分片合同](indexed-memory-rules.md#reader--writer-分片合同)，包括独立 Part 几何、字节索引、GM 更新与 finish 的关系。
+所有 Local 输入为 Readable；MGATHER（普通索引读）的旧值结果为 Writable，支持 Writer 组装。MGATHER_* 原子族的 old 为独立 Local 结果，其 Writable 角色与 Writer/Reader 分片重载尚未在 `linx-0.60` 落地，`linx-0.60` 的原子入口仅接受普通 Local Tile。MSCATTER 没有 Local 输出。遵守 [索引操作分片合同](indexed-memory-rules.md#reader--writer-分片合同)，包括独立 Part 几何、字节索引、GM 更新与 finish 的关系。
 
 固定依据：[GMAtomicOperationDataTypeLegal、GMReductionOperationDataTypeLegal、GMIncValue、GMDecValue](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/memory/gm-atom-red.asl)、[旧值/输入类型和独立几何](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/memory/gm-atom-red-values.asl)。整数更新按 payload 位宽取模；浮点 ADD 按 `GMFloatingAddPTX` 使用相应格式的原子加法数值规则。
 

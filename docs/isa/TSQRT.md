@@ -74,7 +74,6 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | --- | --- |
 | FP16、BF16、FP32 | 普通 RowMajor 或持久 Local CUBE_M4/M8/M16/M32，两个操作数必须一致 |
 
-- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
 - 源目标计算视图的 dtype、形状与布局须匹配。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
 

@@ -132,15 +132,17 @@ TADD 等按输入选择计算维度的操作使用输入视图及 UserValidCol/R
 
 ## 支持的操作
 
-用对应的操作名传入 Writer 输出描述，再检查该操作页的重载、参数角色和专用约束。各分类的全部操作见[操作索引](README.md#操作索引)；下表列出模板参数接受 Writable 角色的 93 个操作。`TADD_ASS` 是 TADD 的 Writer 续接形式，仅接受非 INIT 阶段的输出描述（middle、last），不接受 first、single 或完整 Writer。
+用对应的操作名传入 Writer 输出描述，再检查该操作页的重载、参数角色和专用约束。各分类的全部操作见[操作索引](README.md#操作索引)；下表列出接口设计中模板参数接受 Writable 角色的 86 项（85 个操作页与 TIMG2COL 的 Shared Writer 入口）。`TADD_ASS` 是 TADD 的 Writer 续接形式，仅接受非 INIT 阶段的输出描述（middle、last），不接受 first、single 或完整 Writer。
+
+未标注的 69 项已在 `linx-0.60` 落地 Writer/Reader 重载；标注“待实现”的 17 项属于接口设计声明，其 Writer/Reader 分片重载尚未在 `linx-0.60` 提供，包括 5 个 SFU 操作（TEX2、TLG2、TEX2DIF、TROWEXPANDEX2DIF、TCOLEXPANDEX2DIF）、标量融合乘加 TFMAS，以及 11 个 MGATHER_* 原子的 Local 输出重载。待实现项的具体可用入口见各操作页“实现现状”：其中 MGATHER_* 原子在 `linx-0.60` 仅接受普通 Local Tile 目标，MSCATTER_* 无 Local 输出。
 
 ### 逐元素
 
-[TABS](isa/TABS.md)、[TADD](isa/TADD.md)、[TAND](isa/TAND.md)、[TEX2](isa/TEX2.md)、[TEX2DIF](isa/TEX2DIF.md)、[TFMA](isa/TFMA.md)、[TFMAS](isa/TFMAS.md)、[TLG2](isa/TLG2.md)、[TMAX](isa/TMAX.md)、[TMIN](isa/TMIN.md)、[TMUL](isa/TMUL.md)、[TNEG](isa/TNEG.md)、[TNOT](isa/TNOT.md)、[TOR](isa/TOR.md)、[TRECIP](isa/TRECIP.md)、[TRELU](isa/TRELU.md)、[TRSQRT](isa/TRSQRT.md)、[TSEL](isa/TSEL.md)、[TSHL](isa/TSHL.md)、[TSHR](isa/TSHR.md)、[TSQRT](isa/TSQRT.md)、[TSUB](isa/TSUB.md)、[TXOR](isa/TXOR.md)
+[TABS](isa/TABS.md)、[TADD](isa/TADD.md)、[TAND](isa/TAND.md)、[TEX2](isa/TEX2.md)（待实现）、[TEX2DIF](isa/TEX2DIF.md)（待实现）、[TFMA](isa/TFMA.md)、[TLG2](isa/TLG2.md)（待实现）、[TMAX](isa/TMAX.md)、[TMIN](isa/TMIN.md)、[TMUL](isa/TMUL.md)、[TNEG](isa/TNEG.md)、[TNOT](isa/TNOT.md)、[TOR](isa/TOR.md)、[TRECIP](isa/TRECIP.md)、[TRELU](isa/TRELU.md)、[TRSQRT](isa/TRSQRT.md)、[TSEL](isa/TSEL.md)、[TSHL](isa/TSHL.md)、[TSHR](isa/TSHR.md)、[TSQRT](isa/TSQRT.md)、[TSUB](isa/TSUB.md)、[TXOR](isa/TXOR.md)
 
 ### 标量
 
-[TADDS](isa/TADDS.md)、[TANDS](isa/TANDS.md)、[TEXPANDS](isa/TEXPANDS.md)、[TMAXS](isa/TMAXS.md)、[TMINS](isa/TMINS.md)、[TMULS](isa/TMULS.md)、[TORS](isa/TORS.md)、[TSELS](isa/TSELS.md)、[TSHLS](isa/TSHLS.md)、[TSHRS](isa/TSHRS.md)、[TSUBS](isa/TSUBS.md)、[TXORS](isa/TXORS.md)
+[TADDS](isa/TADDS.md)、[TANDS](isa/TANDS.md)、[TEXPANDS](isa/TEXPANDS.md)、[TFMAS](isa/TFMAS.md)（待实现）、[TMAXS](isa/TMAXS.md)、[TMINS](isa/TMINS.md)、[TMULS](isa/TMULS.md)、[TORS](isa/TORS.md)、[TSELS](isa/TSELS.md)、[TSHLS](isa/TSHLS.md)、[TSHRS](isa/TSHRS.md)、[TSUBS](isa/TSUBS.md)、[TXORS](isa/TXORS.md)
 
 ### 规约
 
@@ -148,7 +150,7 @@ TADD 等按输入选择计算维度的操作使用输入视图及 UserValidCol/R
 
 ### 广播
 
-[TCOLEXPAND](isa/TCOLEXPAND.md)、[TCOLEXPANDADD](isa/TCOLEXPANDADD.md)、[TCOLEXPANDEX2DIF](isa/TCOLEXPANDEX2DIF.md)、[TCOLEXPANDMAX](isa/TCOLEXPANDMAX.md)、[TCOLEXPANDMIN](isa/TCOLEXPANDMIN.md)、[TCOLEXPANDMUL](isa/TCOLEXPANDMUL.md)、[TCOLEXPANDSUB](isa/TCOLEXPANDSUB.md)、[TROWEXPAND](isa/TROWEXPAND.md)、[TROWEXPANDADD](isa/TROWEXPANDADD.md)、[TROWEXPANDEX2DIF](isa/TROWEXPANDEX2DIF.md)、[TROWEXPANDMAX](isa/TROWEXPANDMAX.md)、[TROWEXPANDMIN](isa/TROWEXPANDMIN.md)、[TROWEXPANDMUL](isa/TROWEXPANDMUL.md)、[TROWEXPANDSUB](isa/TROWEXPANDSUB.md)
+[TCOLEXPAND](isa/TCOLEXPAND.md)、[TCOLEXPANDADD](isa/TCOLEXPANDADD.md)、[TCOLEXPANDEX2DIF](isa/TCOLEXPANDEX2DIF.md)（待实现）、[TCOLEXPANDMAX](isa/TCOLEXPANDMAX.md)、[TCOLEXPANDMIN](isa/TCOLEXPANDMIN.md)、[TCOLEXPANDMUL](isa/TCOLEXPANDMUL.md)、[TCOLEXPANDSUB](isa/TCOLEXPANDSUB.md)、[TROWEXPAND](isa/TROWEXPAND.md)、[TROWEXPANDADD](isa/TROWEXPANDADD.md)、[TROWEXPANDEX2DIF](isa/TROWEXPANDEX2DIF.md)（待实现）、[TROWEXPANDMAX](isa/TROWEXPANDMAX.md)、[TROWEXPANDMIN](isa/TROWEXPANDMIN.md)、[TROWEXPANDMUL](isa/TROWEXPANDMUL.md)、[TROWEXPANDSUB](isa/TROWEXPANDSUB.md)
 
 ### 比较与转换
 
@@ -160,7 +162,7 @@ TADD 等按输入选择计算维度的操作使用输入视图及 UserValidCol/R
 
 ### 重排
 
-[TPACK](isa/TPACK.md)、[TPERMUTE](isa/TPERMUTE.md)、[TSHUFFLE](isa/TSHUFFLE.md)、[TUNPACK](isa/TUNPACK.md)
+[TPACK](isa/TPACK.md)、[TPERMUTE](isa/TPERMUTE.md)、[TSHUFFLE](isa/TSHUFFLE.md)（Writer/Reader 入口为 TSHUF）、[TUNPACK](isa/TUNPACK.md)
 
 ### 传输
 
@@ -172,8 +174,10 @@ TADD 等按输入选择计算维度的操作使用输入视图及 UserValidCol/R
 
 ### 原子
 
-[MGATHER_ADD](isa/MGATHER_ADD.md)、[MGATHER_AND](isa/MGATHER_AND.md)、[MGATHER_CAS](isa/MGATHER_CAS.md)、[MGATHER_DEC](isa/MGATHER_DEC.md)、[MGATHER_EXCH](isa/MGATHER_EXCH.md)、[MGATHER_INC](isa/MGATHER_INC.md)、[MGATHER_MAX](isa/MGATHER_MAX.md)、[MGATHER_MIN](isa/MGATHER_MIN.md)、[MGATHER_OR](isa/MGATHER_OR.md)、[MGATHER_XOR](isa/MGATHER_XOR.md)
+[MGATHER_ADD](isa/MGATHER_ADD.md)（待实现）、[MGATHER_AND](isa/MGATHER_AND.md)（待实现）、[MGATHER_CAS](isa/MGATHER_CAS.md)（待实现）、[MGATHER_CLR](isa/MGATHER_CLR.md)（待实现）、[MGATHER_DEC](isa/MGATHER_DEC.md)（待实现）、[MGATHER_EXCH](isa/MGATHER_EXCH.md)（待实现）、[MGATHER_INC](isa/MGATHER_INC.md)（待实现）、[MGATHER_MAX](isa/MGATHER_MAX.md)（待实现）、[MGATHER_MIN](isa/MGATHER_MIN.md)（待实现）、[MGATHER_OR](isa/MGATHER_OR.md)（待实现）、[MGATHER_XOR](isa/MGATHER_XOR.md)（待实现）
 
 ### 地址与块操作
 
-[TLEA](isa/TLEA.md)
+[TLEA](isa/TLEA.md)、[TIMG2COL](isa/TIMG2COL.md)（仅 Shared Writer）
+
+`TIMG2COL` 只提供 Shared Writer 入口（目标须满足 `SharedAssemblyOutput`）；其 Local 输出不接收 Writer 阶段描述。

@@ -16,13 +16,17 @@
 dst[r,c] = s + r
 ```
 
-TCI_ROW 等价于步长 (1,0)。dst(out) 不需初始化，s(in) 是起始值，没有默认实参。整数起点按目标宽度解释，结果按目标元素位宽取模。[padding](../terms.md#常用术语) 不作为有效序列。
+TCI_ROW 等价于步长 (1,0)。dst(out) 不需初始化，s(in) 是起始值，必填。整数起点按目标宽度解释，结果按目标元素位宽取模。[padding](../terms.md#常用术语) 不作为有效序列。
 
 ## C++ 接口
 
 声明于 `<common/pto_tileop.hpp>`，命名空间 `pto`：
 
 ```cpp
+template <typename D, typename T>
+void TCI_ROW(D &dst, T s);
+
+// Writer 阶段描述
 template <typename D, typename T>
 void TCI_ROW(D &&dst, T s);
 ```
@@ -31,7 +35,7 @@ void TCI_ROW(D &&dst, T s);
 
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
-| `D` | `dst` 的类型，Local Tile；[Writable](../operand-roles.md#三类参数) | 由实参推导 |
+| `D` | `dst` 的类型，Local Tile 或 Writer 阶段描述；[Writable](../operand-roles.md#三类参数) | 由实参推导 |
 | `T` | 起始标量类型，由 s 推导 | 由实参推导 |
 
 ### 参数
@@ -41,7 +45,7 @@ void TCI_ROW(D &&dst, T s);
 | `dst` | out | 目标，结果存储与布局按本页合同 | 必填 |
 | `s` | in | 标量值，类型与声明中的计算元素类型匹配 | 必填 |
 
-动态目标/Part须预先提供本次有效行列；起点标量T与目标计算元素类型一致。输出有效维度按目标描述绑定。
+动态目标/Part须预先提供本次有效行列；起点标量 T 与目标计算元素类型一致。Writer 描述经 `Writable` 目标重载接受，Part 须具有正的有效行列并落在 Part 物理行列内；`CUBE_M16` 时还要求 `ValidRow <= 16`。输出有效维度按目标描述绑定。
 
 维度选择、计算区域校验及输出元数据遵守[公共有效维度规则](../types.md#有效维度与输出元数据)。
 
@@ -70,9 +74,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 | 元素类型 | 目标布局 |
 | --- | --- |
-| S8、S16、S32、FP16、BF16、FP32 | [Location::Left，CUBE_M4/M8/M16/M32](../irregular-rules.md#tcitci_2dtci_rowtci_col) |
+| S8、S16、S32、FP16、BF16、FP32 | [Local RowMajor 或 CUBE_M4/M8/M16/M32](../irregular-rules.md#tcitci_2dtci_rowtci_col) |
 
-- [TCI_2D、TCI_ROW、TCI_COL 目标角色为 Location::Left](../irregular-rules.md#tcitci_2dtci_rowtci_col)，布局为 CUBE_M4/M8/M16/M32，同样支持上述六种 dtype。TCI_ROW 等价于步长 (1,0)，TCI_COL 等价于 (0,1)。有效行数为 1..M，有效列数为 1..Col。
+- [TCI_2D、TCI_ROW、TCI_COL 支持 Local RowMajor 与 CUBE_M4/M8/M16/M32](../irregular-rules.md#tcitci_2dtci_rowtci_col)，同样支持上述六种 dtype。TCI_ROW 等价于步长 (1,0)，TCI_COL 等价于 (0,1)。有效行数为 1..M，有效列数为 1..Col，M 按目标物理几何推导。
 - 各 M 布局支持表中对应的序列类型。
 - 这些操作不访问 GM；GM 索引访问见 IndexedMemory 公共规则。
 - Local 单对象[分配容量](../types.md#local-与-shared-分配容量) 128 B～64 KiB。
@@ -84,6 +88,7 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | 目标有效维度 | 有效行数为 1..M，有效列数为 1..Col；动态目标须预先提供本次有效行列 |
 | `dst` | 输出有效区域为本次结果形状，物理容量须容纳结果；不需初始化 |
 | `s` | 起始标量，类型与目标计算元素类型一致 |
+| Writer `CUBE_M16` | Part 的 `ValidRow <= 16`，有效行列须为正并落在 Part 物理行列内 |
 | 调用后的 `dst` | 除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状 |
 
 本接口同时遵守[序列合同](../irregular-rules.md#tcitci_2dtci_rowtci_col)。该页中的规则与本页声明共同构成调用合同。

@@ -125,4 +125,8 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 本接口同时遵守[Atomics 公共规则](../atomics-rules.md#mgather_or--mscatter_or)。该页中的规则与本页声明共同构成调用合同。
 
+## 实现现状
+
+`linx-0.60` 已公开 `MGATHER_OR` 的普通重载与 range 重载，接受普通 Local Tile 实参（`is_tile_data_v`）。Writer/Reader 分片重载尚未在 `linx-0.60` 落地；本页模板参数表中的 `Writable`/`Readable` 角色为接口设计声明。
+
 编译期已知的类型与常量条件可在实例化时检查；运行时维度、偏移、地址及资源状态由调用者满足相应调用合同，见[类型与调用检查](../types.md#类型与调用检查)。

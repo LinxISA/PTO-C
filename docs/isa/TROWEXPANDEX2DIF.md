@@ -101,4 +101,8 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 
 合法性、容量、分配和全部源快照先于结果发布；完整结果与状态一起发布，见[广播合法组合与数值](../broadcast-rules.md#合法组合与数值)。
 
+## 实现现状
+
+`linx-0.60` 已公开该操作的普通 Local 重载（声明见 `jcore/sfu.hpp`，经 `<common/pto_tileop.hpp>` 引入），接受满足 `LocalInput` 的源与满足 `LocalOutput` 的目标；目标排除 Shared、分片范围载体与 `SubTileView`。Writer/Reader 分片重载尚未在 `linx-0.60` 落地；本页模板参数表中的 `Writable`/`Readable` 角色为接口设计声明。
+
 编译期已知的类型与常量条件可在实例化时检查；运行时维度、偏移、地址及资源状态由调用者满足相应调用合同，见[类型与调用检查](../types.md#类型与调用检查)。

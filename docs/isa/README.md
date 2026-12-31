@@ -12,14 +12,13 @@
 | [TEX2](TEX2.md) | 逐元素计算 `dst[r,c] = 2^x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
 | [TEX2DIF](TEX2DIF.md) | 逐元素计算 `dst[r,c] = 2^(src0[r,c]-src1[r,c])`，不读取旧 `dst`。 |
 | [TFMA](TFMA.md) | 逐元素计算 `dst[r,c] = src0[r,c]*src1[r,c]+src2[r,c]`，不读取旧 dst。 |
-| [TFMAS](TFMAS.md) | 带一个标量的融合乘加：两个同形 Tile 源加一个标量，标量位置决定其在 `dst[r,c] = a×b+c` 中的角色；三个 Tile 源用 TFMA。 |
 | [TLG2](TLG2.md) | 逐元素计算 `dst[r,c] = log2(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
 | [TMAX](TMAX.md) | 对有效区域逐元素计算 `dst[r,c] = max(x,y)`，其中 x=src0[r,c]、y=src1[r,c]。 |
 | [TMIN](TMIN.md) | 对有效区域逐元素计算 `dst[r,c] = min(x,y)`，其中 x=src0[r,c]、y=src1[r,c]。 |
 | [TMUL](TMUL.md) | 对有效区域逐元素计算 `dst[r,c] = x*y`，其中 x=src0[r,c]、y=src1[r,c]。 |
 | [TNEG](TNEG.md) | 逐元素计算 `dst[r,c] = -x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
 | [TNOT](TNOT.md) | 逐元素计算 `dst[r,c] = ~x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
-| [TOR](TOR.md) | 对有效区域逐元素计算 `dst[r,c] = x \| y`，其中 x=src0[r,c]、y=src1[r,c]。 |
+| [TOR](TOR.md) | 对有效区域逐元素计算 `dst[r,c] = x | y`，其中 x=src0[r,c]、y=src1[r,c]。 |
 | [TRECIP](TRECIP.md) | 逐元素计算 `dst[r,c] = 1/x`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
 | [TRELU](TRELU.md) | 逐元素计算 `dst[r,c] = max(x,0)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
 | [TRSQRT](TRSQRT.md) | 逐元素计算 `dst[r,c] = 1/sqrt(x)`，其中 x=src[r,c]；结果写入新目标，不读取旧 dst。 |
@@ -37,10 +36,11 @@
 | [TADDS](TADDS.md) | 计算 `dst[r,c] = x+s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TANDS](TANDS.md) | 计算 `dst[r,c] = x & s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TEXPANDS](TEXPANDS.md) | 将目标有效区域的每个元素设为 s，不读取旧 dst；这是标量填充。 |
+| [TFMAS](TFMAS.md) | 带一个标量的融合乘加：两个同形 Tile 源加一个标量，标量位置决定其在 `dst[r,c] = a×b+c` 中的角色；三个 Tile 源用 TFMA。 |
 | [TMAXS](TMAXS.md) | 计算 `dst[r,c] = max(x,s)`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TMINS](TMINS.md) | 计算 `dst[r,c] = min(x,s)`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TMULS](TMULS.md) | 计算 `dst[r,c] = x*s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
-| [TORS](TORS.md) | 计算 `dst[r,c] = x \| s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
+| [TORS](TORS.md) | 计算 `dst[r,c] = x | s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TSELS](TSELS.md) | 计算 `dst[r,c] = predicate[r,c] ? src_true[r,c] : false_scalar`，不读取旧 dst。 |
 | [TSHLS](TSHLS.md) | 计算 `dst[r,c] = x << s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
 | [TSHRS](TSHRS.md) | 计算 `dst[r,c] = x >> s`，其中 x=src[r,c]；标量 s 应用于每个有效元素，不读取旧 dst。 |
@@ -132,20 +132,22 @@
 | [MGATHER_ADD](MGATHER_ADD.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old + value`。old 输出更新前的 GM 值。 |
 | [MGATHER_AND](MGATHER_AND.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old & value`。old 输出更新前的 GM 值。 |
 | [MGATHER_CAS](MGATHER_CAS.md) | 在每个 lane 指定的 GM 地址执行原子比较交换，将观察到的旧值写入结果 Tile。 |
-| [MGATHER_DEC](MGATHER_DEC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 \|\| old > limit) ? limit : old-1`。old 输出更新前的 GM 值。 |
+| [MGATHER_CLR](MGATHER_CLR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old & ~value`。old 输出更新前的 GM 值。 |
+| [MGATHER_DEC](MGATHER_DEC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 || old > limit) ? limit : old-1`。old 输出更新前的 GM 值。 |
 | [MGATHER_EXCH](MGATHER_EXCH.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = value`。old 输出更新前的 GM 值。 |
 | [MGATHER_INC](MGATHER_INC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old >= limit ? 0 : old+1`。old 输出更新前的 GM 值。 |
 | [MGATHER_MAX](MGATHER_MAX.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = max(old,value)`。old 输出更新前的 GM 值。 |
 | [MGATHER_MIN](MGATHER_MIN.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = min(old,value)`。old 输出更新前的 GM 值。 |
-| [MGATHER_OR](MGATHER_OR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old \| value`。old 输出更新前的 GM 值。 |
+| [MGATHER_OR](MGATHER_OR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old | value`。old 输出更新前的 GM 值。 |
 | [MGATHER_XOR](MGATHER_XOR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old ^ value`。old 输出更新前的 GM 值。 |
 | [MSCATTER_ADD](MSCATTER_ADD.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old + value`。不产生 Local 旧值输出。 |
 | [MSCATTER_AND](MSCATTER_AND.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old & value`。不产生 Local 旧值输出。 |
-| [MSCATTER_DEC](MSCATTER_DEC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 \|\| old > limit) ? limit : old-1`。不产生 Local 旧值输出。 |
+| [MSCATTER_CLR](MSCATTER_CLR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old & ~value`。不产生 Local 旧值输出。 |
+| [MSCATTER_DEC](MSCATTER_DEC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = (old == 0 || old > limit) ? limit : old-1`。不产生 Local 旧值输出。 |
 | [MSCATTER_INC](MSCATTER_INC.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old >= limit ? 0 : old+1`。不产生 Local 旧值输出。 |
 | [MSCATTER_MAX](MSCATTER_MAX.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = max(old,value)`。不产生 Local 旧值输出。 |
 | [MSCATTER_MIN](MSCATTER_MIN.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = min(old,value)`。不产生 Local 旧值输出。 |
-| [MSCATTER_OR](MSCATTER_OR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old \| value`。不产生 Local 旧值输出。 |
+| [MSCATTER_OR](MSCATTER_OR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old | value`。不产生 Local 旧值输出。 |
 | [MSCATTER_POPC](MSCATTER_POPC.md) | 按每个活动索引对目标 U32 原子加一，不返回旧值。 |
 | [MSCATTER_XOR](MSCATTER_XOR.md) | 对 `base + index[r,c]` 处的 GM 元素执行原子更新：`new = old ^ value`。不产生 Local 旧值输出。 |
 
@@ -180,11 +182,11 @@
 | [TSTORE_ATOMIC_ADD](TSTORE_ATOMIC_ADD.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old + src`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_AND](TSTORE_ATOMIC_AND.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old & src`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_CLR](TSTORE_ATOMIC_CLR.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old & ~src`，清除 `src` 为 1 的位，无 Local 返回值。 |
-| [TSTORE_ATOMIC_DEC](TSTORE_ATOMIC_DEC.md) | 按规则矩形 GM 地址逐元素原子更新：`new = (old == 0 \|\| old > src) ? src : old - 1`，无 Local 返回值。 |
+| [TSTORE_ATOMIC_DEC](TSTORE_ATOMIC_DEC.md) | 按规则矩形 GM 地址逐元素原子更新：`new = (old == 0 || old > src) ? src : old - 1`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_INC](TSTORE_ATOMIC_INC.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old >= src ? 0 : old + 1`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_MAX](TSTORE_ATOMIC_MAX.md) | 按规则矩形 GM 地址逐元素原子更新：`new = max(old, src)`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_MIN](TSTORE_ATOMIC_MIN.md) | 按规则矩形 GM 地址逐元素原子更新：`new = min(old, src)`，无 Local 返回值。 |
-| [TSTORE_ATOMIC_OR](TSTORE_ATOMIC_OR.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old \| src`，无 Local 返回值。 |
+| [TSTORE_ATOMIC_OR](TSTORE_ATOMIC_OR.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old | src`，无 Local 返回值。 |
 | [TSTORE_ATOMIC_XOR](TSTORE_ATOMIC_XOR.md) | 按规则矩形 GM 地址逐元素原子更新：`new = old ^ src`，无 Local 返回值。 |
 
 ## 公共参考
@@ -214,6 +216,7 @@
 | MGATHER_ADD | [MGATHER_ADD](MGATHER_ADD.md) |
 | MGATHER_AND | [MGATHER_AND](MGATHER_AND.md) |
 | MGATHER_CAS | [MGATHER_CAS](MGATHER_CAS.md) |
+| MGATHER_CLR | [MGATHER_CLR](MGATHER_CLR.md) |
 | MGATHER_DEC | [MGATHER_DEC](MGATHER_DEC.md) |
 | MGATHER_EXCH | [MGATHER_EXCH](MGATHER_EXCH.md) |
 | MGATHER_INC | [MGATHER_INC](MGATHER_INC.md) |
@@ -224,6 +227,7 @@
 | MSCATTER | [MSCATTER](MSCATTER.md) |
 | MSCATTER_ADD | [MSCATTER_ADD](MSCATTER_ADD.md) |
 | MSCATTER_AND | [MSCATTER_AND](MSCATTER_AND.md) |
+| MSCATTER_CLR | [MSCATTER_CLR](MSCATTER_CLR.md) |
 | MSCATTER_DEC | [MSCATTER_DEC](MSCATTER_DEC.md) |
 | MSCATTER_INC | [MSCATTER_INC](MSCATTER_INC.md) |
 | MSCATTER_MAX | [MSCATTER_MAX](MSCATTER_MAX.md) |

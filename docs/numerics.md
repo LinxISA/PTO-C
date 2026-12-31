@@ -66,11 +66,11 @@ TEX2/TLG2/TRECIP/TSQRT/TRSQRT 的近似精度、NaN 传播、浮点规约次序�
 
 ## 逐元素执行合同
 
-下列定义以本页固定 PTO 提交为准。逐元素及标量操作采用相同的元素函数；广播仅改变源坐标。计算使用所选操作 dtype；整数加减乘按该位宽取模，逻辑运算保留低位且不产生数值状态。浮点加减乘除由 `TileProfileBinaryWithFlags` 调用 `ScalarFPBinaryProfile`，默认控制使用 RNE。浮点 REM 采用 `ReferenceTileFloatingModulo`。MIN/MAX 通过 `TileFloatingMinMaxValue` 使用 `HardwareNumericFloatingMinMax` 的 NaN、符号零和 invalid 选择规则。
+下列定义以本页固定 PTO 提交为准。逐元素及标量操作采用相同的元素函数；广播仅改变源坐标。计算使用所选操作 dtype；整数运算按该位宽取模，逻辑运算保留低位且不产生数值状态。MIN/MAX 通过 `TileFloatingMinMaxValue` 使用 `HardwareNumericFloatingMinMax` 的 NaN、符号零和 invalid 选择规则；浮点舍入与融合规则见下文及固定 profile。
 
 这些函数同时定义结果与状态位，具体 profile 的编码规则构成本接口的逐位数值依据。低精度计算逐元素使用其操作 dtype，不隐式提升为 FP32；TEX2DIF 的显式混合精度配对单独规定。
 
-依据：[TileProfileBinaryWithFlags、TileIntegerDivRemValue、TileSignedModulo](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/execution/elementwise.asl)；[TileFloatingMinMaxValue](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/execution/minmax.asl).
+依据：[elementwise.asl](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/execution/elementwise.asl)；[TileFloatingMinMaxValue](https://github.com/PTO-ISA/pto-spec/blob/v0.60.0.0/asl/tile/model/execution/minmax.asl).
 
 ## 数学函数边界
 

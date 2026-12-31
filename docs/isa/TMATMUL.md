@@ -55,10 +55,10 @@ void TMATMUL(tile_shape_d &d, tile_shape_a &a,
 | 模板参数 | 含义或约束 | 默认值 / 推导 |
 | --- | --- | --- |
 | `Attr` | 不需额外 operand 的 FixpAttr 后处理配置 | `FixpAttr{}` |
-| `tile_shape_c` | `c` 的类型，Local 或 Shared 矩阵 Tile | 由实参推导 |
+| `tile_shape_c` | `c` 的类型，Local CUBE 矩阵 Tile | 由实参推导 |
 | `tile_shape_a` | `a` 的类型，Local 或 Shared 矩阵 Tile（Left 输入） | 由实参推导 |
 | `tile_shape_b` | `b` 的类型，Local 或 Shared 矩阵 Tile（Right 输入） | 由实参推导 |
-| `tile_shape_d` | `d` 的类型，Local 或 Shared 矩阵 Tile | 由实参推导 |
+| `tile_shape_d` | `d` 的类型，Local CUBE 矩阵 Tile | 由实参推导 |
 | `Options` | 后处理与累加选项类型 | 由实参推导 |
 
 ### 参数

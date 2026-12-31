@@ -27,7 +27,7 @@ auto tail = reader.read<Part>(6, 32, 1);
 
 Parent 与 Part 须具有相同 dtype；需要不同元素解释时，仅 Local Reader 片段可使用 [reinterpret_tile](types.md#reinterpret_tile)。Part 须为完整普通 Tile 形状，BFractal、SFractal 与 Parent 一致，容量须为 128 B～256 KiB 的精确二次幂且不超过 Parent 容量。
 
-布局还决定片段可以从哪些 CELL 开始。例如 M32 的 64 位元素用两个 CELL 表示一列，片段的起点和跨度均须以两个 CELL 为单位。CUBE Parent 的 Part 须保持与 Parent 相同的 `Rows`；RowMajor Parent 的 Part 行列不超出 Parent 物理行列，起点不得跨行折行，多行片段须保持 Parent 行距。Reader 对 Parent 的借用条件及省略有效维度时的取值见 [Reader](reader.md)。
+布局还决定片段可以从哪些 CELL 开始。例如 M32 的 64 位元素用两个 CELL 表示一列，片段的起点和跨度均须以两个 CELL 为单位。CUBE Parent 的 Part 须保持与 Parent 相同的 `Rows`；RowMajor Parent 的 Part 行列不超出 Parent 物理行列，起点不得跨行折行，多行片段须保持 Parent 行距。RowMajor Parent 的 Part 规则仅适用于 Shared Reader 或 Local Writer；Local Reader 拒绝 RowMajor Parent，只接受 CUBE Parent。Reader 对 Parent 的借用条件及省略有效维度时的取值见 [Reader](reader.md)。
 
 ## 写入同一位置
 

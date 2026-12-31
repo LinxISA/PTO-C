@@ -77,7 +77,6 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | --- | --- |
 | FP16→FP16、FP16→FP32、BF16→BF16、BF16→FP32、FP32→FP32 | 逻辑有效形状相同，各操作数按自身 dtype 独立推导 M4/M8/M16/M32 布局及容量 |
 
-- [M4、M8、M16 使用非 b64 backing，M32 的 b64 每逻辑列占两个 CELL](../elementwise-rules.md#readerwriter-与别名)。
 - 两个输入使用相同的源运算类型；每个源可使用等位宽的非打包载体。
 - 源计算视图的操作类型与 backing 类型可通过等宽 [reinterpret_tile](../types.md#reinterpret_tile) 显式关联，须满足非 packed 及架构 carrier 兼容条件。
 - 物理容量按各自 dtype 推导。
@@ -97,5 +96,9 @@ Tile 类型与布局的编写（`Tile` 模板参数与 `BLayout` 取值、常用
 | 调用后的 `dst` | 除操作页明确规定库侧元数据更新外，输出对象的库侧维度保持原值，getter 不自动读回硬件形状 |
 
 输入合法性、definedness、维度、容量和分配检查在发布前完成。[静态非法调用应诊断，动态非法绑定按架构 fault 处理](../elementwise-rules.md#readerwriter-与别名)。
+
+## 实现现状
+
+`linx-0.60` 已公开该操作的普通 Local 重载（声明见 `jcore/sfu.hpp`，经 `<common/pto_tileop.hpp>` 引入），接受满足 `LocalInput` 的源与满足 `LocalOutput` 的目标；目标排除 Shared、分片范围载体与 `SubTileView`。Writer/Reader 分片重载尚未在 `linx-0.60` 落地；本页模板参数表中的 `Writable`/`Readable` 角色为接口设计声明。
 
 编译期已知的类型与常量条件可在实例化时检查；运行时维度、偏移、地址及资源状态由调用者满足相应调用合同，见[类型与调用检查](../types.md#类型与调用检查)。
